@@ -16,6 +16,8 @@ website:
         text: Home
       - text: Vignettes
         menu:
+          - href: vignettes/How_EV-Net_works.html
+            text: How EV-Net works
           - href: vignettes/Use_case_1_Effect_of_gut_EVs_in_KC_TabulaMurisAtlas.html
             text: Use case 1
           - href: vignettes/Use_case_2_Effect_of_LPC_treated_microglia_EVs_on_microglia.html
