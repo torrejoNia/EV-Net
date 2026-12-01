@@ -63,6 +63,7 @@ installed with:
 
 ``` r
 install.packages(c("tidyverse", "here", "scales", "cowplot", "DiagrammeRsvg"))
+BiocManager::install("DESeq2")   # use case 3
 ```
 
 Alternatively,

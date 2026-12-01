@@ -109,6 +109,7 @@ EV-Net installs Seurat and SeuratObject, so Seurat objects can be used directly.
 
 ```{r tutorial-packages, eval = FALSE}
 install.packages(c("tidyverse", "here", "scales", "cowplot", "DiagrammeRsvg"))
+BiocManager::install("DESeq2")   # use case 3
 ```
 
 Alternatively, `devtools::install_github("torrejoNia/EV-Net", dependencies = TRUE)` installs EV-Net together with these packages.
