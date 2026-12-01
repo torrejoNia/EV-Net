@@ -1,3 +1,15 @@
+# This file is part of EVNet.
+#
+# Functions adapted from nichenetr v2.2.0 (R/supporting_functions.R),
+# https://github.com/saeyslab/nichenetr (commit f9906f3, 5 September 2024).
+# Copyright (C) 2018-2024 the nichenetr authors (Robin Browaeys, Chananchida Sang-aram et al.).
+# Modifications copyright (C) 2024-2026 Estefania Torrejon and the EVNet authors.
+# Changes: identifiers renamed from "ligand" to "EV_cargo"; functions not used by EVNet
+# removed; classification_evaluation_continuous_pred() returns NA scores for constant
+# predictions. See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
+#
+# Distributed under the GNU General Public License version 3 (see LICENSE).
+
 
 evaluate_target_prediction_strict = function(response,prediction,continuous = TRUE, prediction_response_df = FALSE){
   response_df = tibble(gene = names(response), response = response)
@@ -26,7 +38,11 @@ evaluate_target_prediction_strict = function(response,prediction,continuous = TR
 
 classification_evaluation_continuous_pred = function(prediction,response, iregulon = TRUE){
 
-  if ((sd(response) == 0 & sd(prediction) == 0) | is.null(prediction) | is.null(response)){ # problems can occur otherwise in these leave-one-in models
+  # EVNet change: nichenetr returns NA only when both vectors are constant. When only the
+  # prediction is constant (e.g. an EV cargo whose column is all zeros), the precision-recall
+  # curve gets precision = 1 at recall = 0 and the AUPR becomes about 0.5, ranking that EV
+  # cargo first. A constant prediction carries no information, so return NA instead.
+  if (is.null(prediction) | is.null(response) || sd(response) == 0 || sd(prediction) == 0){ # problems can occur otherwise in these leave-one-in models
     return(dplyr::tibble(auroc = NA,
                          aupr = NA,
                          aupr_corrected = NA,

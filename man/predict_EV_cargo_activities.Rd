@@ -4,7 +4,8 @@
 \alias{predict_EV_cargo_activities}
 \title{Predict activities of EV_cargo in regulating expression of a gene set of interest}
 \usage{
-predict_EV_cargo_activities(geneset, background_expressed_genes,EV_cargo_target_matrix, potential_EV_cargo, single = TRUE,...)
+predict_EV_cargo_activities(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo,
+                            single = TRUE, n_iter = 0, seed = NULL, n_cores = 1, ...)
 }
 \arguments{
 \item{geneset}{Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo from the interacting cell.}
@@ -17,23 +18,44 @@ predict_EV_cargo_activities(geneset, background_expressed_genes,EV_cargo_target_
 
 \item{single}{TRUE if you want to calculate EV_cargo activity scores by considering every EV_cargo individually (recommended). FALSE if you want to calculate EV_cargo activity scores as variable importances of a multi-EV_cargo classification model.}
 
+\item{n_iter}{Number of random gene sets used to compute p-values (see \code{\link{bootstrap_EV_cargo_activity_analysis}}). Default: 0, no p-values. Use at least 1000 when p-values are wanted. Only available with \code{single = TRUE}.}
+
+\item{seed}{Optional integer seed for the random gene sets, to make the p-values reproducible.}
+
+\item{n_cores}{Number of cores used to compute the p-values (with "mclapply" on Linux and macOS, "parLapply" on Windows). Default: 1.}
+
 \item{...}{Additional parameters for get_multi_EV_cargo_importances if single = FALSE.}
 }
 \value{
-A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr and $pearson.
+A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value).
 }
 \description{
-\code{predict_EV_cargo_activities} Predict activities of EV_cargo in regulating expression of a gene set of interest. Ligand activities are defined as how well they predict the observed transcriptional response (i.e. gene set) according to the NicheNet model.
+\code{predict_EV_cargo_activities} Predict activities of EV_cargo in regulating expression of a gene set of interest. EV_cargo activities are defined as how well they predict the observed transcriptional response (i.e. gene set) according to the NicheNet model.
+}
+\details{
+Some EV cargo have no predicted target genes: their column in the
+EV_cargo-target matrix is all zeros (they never reach a gene regulator in the
+network), or it is constant across the background genes. Their activity cannot
+be estimated, so all their scores are \code{NA} and they are placed last when
+sorting by score. A message lists them.
+
+A warning is given when even the highest AUROC among the EV cargo is below 0.6
+(0.5 means random prediction): the gene set is then poorly explained by any of
+the EV cargo, and the ranking should be interpreted with caution. The 0.6
+threshold is a rule of thumb, not a statistical test. \code{n_iter} asks
+whether an EV cargo explains the gene set better than random gene sets of the
+same size; with large gene sets, or gene sets rich in well-connected genes, many
+EV cargo can pass this test.
 }
 \examples{
 \dontrun{
-weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-EV_cargo = list("TNF","BMP2","IL4")
-EV_cargo_target_matrix = construct_EV_cargo_target_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0, algorithm = "PPR", damping_factor = 0.5, secondary_targets = FALSE)
+EV_cargo_target_matrix = load_EV_cargo_target_matrix(organism = "human")
 potential_EV_cargo = c("TNF","BMP2","IL4")
 geneset = c("SOCS2","SOCS3", "IRF1")
 background_expressed_genes = c("SOCS2","SOCS3","IRF1","ICAM1","ID1","ID2","ID3")
 EV_cargo_activities = predict_EV_cargo_activities(geneset = geneset, background_expressed_genes = background_expressed_genes, EV_cargo_target_matrix = EV_cargo_target_matrix, potential_EV_cargo = potential_EV_cargo)
+# with p-values from 1000 random gene sets
+EV_cargo_activities = predict_EV_cargo_activities(geneset = geneset, background_expressed_genes = background_expressed_genes, EV_cargo_target_matrix = EV_cargo_target_matrix, potential_EV_cargo = potential_EV_cargo, n_iter = 1000, seed = 1, n_cores = 4)
 }
 
 }
