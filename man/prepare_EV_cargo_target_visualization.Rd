@@ -21,11 +21,9 @@ A matrix giving the EV_cargo-target regulatory potential scores between EV_cargo
 }
 \examples{
 \dontrun{
-weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-EV_cargo = list("TNF","BMP2","IL4")
-EV_cargo_target_matrix = construct_EV_cargo_target_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0, algorithm = "PPR", damping_factor = 0.5, secondary_targets = FALSE)
+EV_cargo_target_matrix = load_EV_cargo_target_matrix(organism = "human")
 geneset = c("SOCS2","SOCS3", "IRF1")
-background_expressed_genes = c("SOCS2","SOCS3","IRF1","ICAM1","ID1","ID2","ID3")
+potential_EV_cargo = c("TNF","BMP2","IL4")
 active_EV_cargo_target_links_df = potential_EV_cargo \%>\% lapply(get_weighted_EV_cargo_target_links, geneset = geneset, EV_cargo_target_matrix = EV_cargo_target_matrix, n = 250) \%>\% bind_rows()
 active_EV_cargo_target_links = prepare_EV_cargo_target_visualization(EV_cargo_target_df = active_EV_cargo_target_links_df, EV_cargo_target_matrix = EV_cargo_target_matrix, cutoff = 0.25)
 }

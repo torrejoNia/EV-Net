@@ -1,0 +1,109 @@
+# This file is part of EVNet. Copyright (C) 2026 Estefania Torrejon and the EVNet authors.
+# Distributed under the GNU General Public License version 3 (see LICENSE).
+
+# Zenodo files of the EV cargo-target matrices (CC-BY 4.0).
+EV_cargo_target_matrix_files <- list(
+  mouse = list(
+    file = "EV_cargo_target_matrix.rds",
+    url  = "https://zenodo.org/records/15019664/files/EV_cargo_target_matrix.rds",
+    doi  = "10.5281/zenodo.15019664",
+    size = 2616105165,
+    md5  = "68ae967bfaba55942c018d1bc1e97593"
+  ),
+  human = list(
+    file = "EV_cargo_target_matrix_human.rds",
+    url  = "https://zenodo.org/records/19673145/files/EV_cargo_target_matrix_human.rds",
+    doi  = "10.5281/zenodo.19673145",
+    size = 4595104468,
+    md5  = "0b184542d25afef75e7361e853c8cb98"
+  )
+)
+
+#' @title Download and load an EV cargo-target matrix
+#'
+#' @description \code{load_EV_cargo_target_matrix} downloads the mouse or human
+#' EV cargo-target matrix from Zenodo (only the first time), checks its MD5
+#' checksum, stores it in a local cache folder and loads it.
+#'
+#' @usage
+#' load_EV_cargo_target_matrix(organism = c("mouse", "human"),
+#'                             cache_dir = tools::R_user_dir("EVNet", which = "cache"),
+#'                             timeout = 14400)
+#'
+#' @param organism \code{"mouse"} or \code{"human"}.
+#' @param cache_dir Folder where the downloaded file is stored. If you already
+#' downloaded the file, give the folder that contains it (keeping the original
+#' file name) and it will not be downloaded again.
+#' @param timeout Maximum time in seconds allowed for the download. Default: 14400 (4 hours); the human file is 4.6 GB.
+#'
+#' @return A numeric matrix of regulatory potential scores, with target genes in
+#' rows and EV cargo in columns.
+#'
+#' @details The matrices were built with the NicheNet procedure on the NicheNet
+#' v2 networks (Zenodo record 7074291), using every node of the ligand-receptor +
+#' signalling network and every gene regulator as a seed, with
+#' \code{damping_factor = 0.5} and \code{ltf_cutoff = 0.99}. How they were built
+#' is documented in the vignettes "Building the EV cargo-target matrix (mouse)"
+#' and "(human)".
+#'
+#' \itemize{
+#'   \item Mouse: \code{EV_cargo_target_matrix.rds}, 2.6 GB, 22,521 target genes
+#'   x 19,790 EV cargo, \doi{10.5281/zenodo.15019664}.
+#'   \item Human: \code{EV_cargo_target_matrix_human.rds}, 4.6 GB, 33,354 target
+#'   genes x 24,845 EV cargo, \doi{10.5281/zenodo.19673145}.
+#' }
+#'
+#' \strong{Memory.} The whole matrix is loaded into RAM: about 3.6 GB for mouse
+#' and 6.6 GB for human, plus the memory needed by the analysis. We recommend
+#' 16 GB of RAM, with a minimum of 8 GB. With 8 GB, filter the matrix after loading to the genes expressed in the
+#' recipient cells and to your EV cargo (as shown in the use-case vignettes), and
+#' free memory with \code{gc()}.
+#'
+#' Some columns contain only zeros (106 in each matrix: 0.5\% of the mouse and 0.4\%
+#' of the human columns): these seeds never
+#' reach a gene regulator in the network, so no target genes can be predicted for
+#' them, and they cannot be meaningfully ranked by
+#' \code{\link{predict_EV_cargo_activities}}, which gives them \code{NA} scores
+#' and lists them in a message when they are among the potential EV cargo.
+#'
+#' @examples
+#' \dontrun{
+#' EV_cargo_target_matrix = load_EV_cargo_target_matrix(organism = "mouse")
+#' }
+#'
+#' @export
+#'
+load_EV_cargo_target_matrix <- function(organism = c("mouse", "human"),
+                                        cache_dir = tools::R_user_dir("EVNet", which = "cache"),
+                                        timeout = 14400) {
+  organism <- match.arg(organism)
+  info <- EV_cargo_target_matrix_files[[organism]]
+  path <- file.path(cache_dir, info$file)
+
+  # Download only when the file is missing or incomplete
+  if (!file.exists(path) || file.size(path) != info$size) {
+    dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
+    message("Downloading the ", organism, " EV cargo-target matrix (",
+            round(info$size / 1e9, 1), " GB) from Zenodo (doi:", info$doi, ") to ", cache_dir)
+    old_options <- options(timeout = max(timeout, getOption("timeout")))
+    on.exit(options(old_options), add = TRUE)
+    tmp <- paste0(path, ".part")
+    status <- tryCatch(utils::download.file(info$url, tmp, mode = "wb"),
+                       error = function(e) { message(conditionMessage(e)); 1L })
+    if (status != 0) {
+      unlink(tmp)
+      stop("The download failed. Try again, or download the file manually from ",
+           info$url, " into ", cache_dir)
+    }
+    if (unname(tools::md5sum(tmp)) != info$md5) {
+      unlink(tmp)
+      stop("The downloaded file is incomplete or corrupted (MD5 checksum mismatch). Please try again.")
+    }
+    file.rename(tmp, path)
+  }
+
+  EV_cargo_target_matrix <- readRDS(path)
+  message("Loaded the ", organism, " EV cargo-target matrix: ", nrow(EV_cargo_target_matrix),
+          " target genes x ", ncol(EV_cargo_target_matrix), " EV cargo.")
+  EV_cargo_target_matrix
+}

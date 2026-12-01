@@ -23,9 +23,7 @@ A tibble with columns EV_cargo, target and weight (i.e. regulatory potential sco
 }
 \examples{
 \dontrun{
-weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-EV_cargo = list("TNF","BMP2","IL4")
-EV_cargo_target_matrix = construct_EV_cargo_target_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0, algorithm = "PPR", damping_factor = 0.5, secondary_targets = FALSE)
+EV_cargo_target_matrix = load_EV_cargo_target_matrix(organism = "human")
 potential_EV_cargo = "TNF"
 geneset = c("SOCS2","SOCS3", "IRF1")
 active_EV_cargo_target_links_df = get_weighted_EV_cargo_target_links(EV_cargo = potential_EV_cargo, geneset = geneset, EV_cargo_target_matrix = EV_cargo_target_matrix, n = 250)

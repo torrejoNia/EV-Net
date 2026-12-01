@@ -36,9 +36,7 @@ A ggplot object displaying a heatmap
 \examples{
 \dontrun{
 library(dplyr)
-weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-EV_cargo = list("TNF","BMP2",c("IL4","IL13"))
-EV_cargo_target_matrix = construct_EV_cargo_target_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0.99, algorithm = "PPR", damping_factor = 0.5,EV_cargo_as_cols = TRUE)
+EV_cargo_target_matrix = load_EV_cargo_target_matrix(organism = "human")
 p = make_heatmap_ggplot(EV_cargo_target_matrix[1:50,] \%>\% t(), y_name = "EV_cargo", x_name = "target")
 }
 }

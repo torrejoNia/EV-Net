@@ -27,13 +27,18 @@ A tibble with columns from, to, source and layer
 }
 \examples{
 \dontrun{
-weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-EV_cargo = list("TNF","BMP2",c("IL4","IL13"))
-EV_cargo_tf_matrix = construct_EV_cargo_tf_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0.99, algorithm = "PPR", damping_factor = 0.5,EV_cargo_as_cols = TRUE)
+weighted_networks = readRDS(url("https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final.rds"))
+# EV cargo-TF matrix (EV cargo in columns): t(ltf_matrix) from the vignette
+# "Building the EV cargo-target matrix"
+EV_cargo_tf_matrix = t(ltf_matrix)
 all_EV_cargo = c("BMP2")
 all_targets = c("HEY1")
 top_n_regulators = 2
 EV_cargo_target_signaling_list = get_EV_cargo_signaling_path(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)
+zenodo = "https://zenodo.org/records/7074291/files/"
+lr_network = readRDS(url(paste0(zenodo, "lr_network_human_21122021.rds")))
+sig_network = readRDS(url(paste0(zenodo, "signaling_network_human_21122021.rds")))
+gr_network = readRDS(url(paste0(zenodo, "gr_network_human_21122021.rds")))
 data_source_info_network = infer_supporting_datasources(EV_cargo_target_signaling_list, lr_network, sig_network, gr_network)
 }
 }

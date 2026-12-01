@@ -15,6 +15,23 @@ vesicles-mediated communication.** EV-Net enables the identification and
 prioritization of EV cargo molecules with high regulatory potential in a
 recipient tissue of interest.
 
+## Relationship to NicheNet
+
+EV-Net is built on [NicheNet](https://github.com/saeyslab/nichenetr)
+(Browaeys, Saelens & Saeys, 2020, *Nature Methods*,
+[doi:10.1038/s41592-019-0667-5](https://doi.org/10.1038/s41592-019-0667-5)).
+The EVNet package is a fork of nichenetr v2.2.0 (GPL-3): its functions
+and bundled datasets are adapted from nichenetr, with `ligand` renamed
+to `EV_cargo`, and its EV cargo-target matrices are built with the
+NicheNet procedure, using every node of the NicheNet prior knowledge
+networks as a seed instead of only ligands. We thank the nichenetr
+authors, Robin Browaeys and Chananchida Sang-aram, whose code is
+credited in `DESCRIPTION` and `inst/COPYRIGHTS`.
+
+What was kept, renamed and left out, and why, is described in
+[NICHENET_DIFFERENCES.md](NICHENET_DIFFERENCES.md). If you use EV-Net,
+please also cite NicheNet.
+
 ## Installation
 
 EV-Net is an R package that requires R version 4.3.2 or higher for
@@ -38,6 +55,35 @@ library(EVNet)
 EV-Net has been tested on Windows, Linux and MacOS. Most recently tested
 with R version 4.5.2.
 
+## EV cargo-target matrices
+
+EV-Net relies on precomputed EV cargo-target matrices (target genes in
+rows, EV cargo in columns), deposited on Zenodo:
+
+| Organism | File | Size | Zenodo |
+|----|----|----|----|
+| Mouse | `EV_cargo_target_matrix.rds` | 2.6 GB | [10.5281/zenodo.15019664](https://doi.org/10.5281/zenodo.15019664) |
+| Human | `EV_cargo_target_matrix_human.rds` | 4.6 GB | [10.5281/zenodo.19673145](https://doi.org/10.5281/zenodo.19673145) |
+
+`load_EV_cargo_target_matrix()` downloads the matrix the first time
+(checking its MD5 checksum), keeps it in a local cache folder and loads
+it:
+
+``` r
+EV_cargo_target_matrix <- load_EV_cargo_target_matrix(organism = "mouse")  # or "human"
+```
+
+**Memory.** The whole matrix is loaded into RAM: about 3.6 GB for mouse
+and 6.6 GB for human, plus what the analysis needs. We recommend 16 GB
+of RAM, with a minimum of 8 GB. With 8 GB, filter the matrix to the
+genes expressed in the recipient cells and to your EV cargo right after
+loading, as shown in the use-case tutorials. When using Docker Desktop,
+check that its memory limit (Settings \> Resources) is high enough.
+
+How both matrices were built is documented in the vignettes *Building
+the EV cargo-target matrix (mouse)* and *(human)* on the [EV-Net
+page](https://torrejonia.github.io/EV-Net/).
+
 ## Docker
 
 A `Dockerfile` is provided that builds an RStudio Server image with all
@@ -52,10 +98,12 @@ docker build -t evnet .
 
 **2. Prepare a host folder for your work and data**
 
-Create a folder on your machine and download the EV cargo target matrix
-from
+Create a folder on your machine and download the mouse EV cargo target
+matrix from
 [Zenodo](https://zenodo.org/records/15019664/files/EV_cargo_target_matrix.rds)
-into it:
+into it (for the human matrix, use [this
+file](https://zenodo.org/records/19673145/files/EV_cargo_target_matrix_human.rds)
+instead):
 
 ``` bash
 mkdir -p ~/evnet-work
@@ -76,7 +124,9 @@ Open <http://localhost:8787> and log in with user `rstudio` / password
 under `/home/rstudio/work` inside RStudio (scripts, results, plots)
 persists in `~/evnet-work` on your host across container restarts, and
 the Zenodo data file is available at
-`/home/rstudio/work/EV_cargo_target_matrix.rds`.
+`/home/rstudio/work/EV_cargo_target_matrix.rds`, so
+`load_EV_cargo_target_matrix("mouse", cache_dir = "/home/rstudio/work")`
+loads it without downloading it again.
 
 ## Learn more about EV-Net
 

@@ -20,5 +20,9 @@ website:
             text: Use case 1
           - href: vignettes/Use_case_2_Effect_of_LPC_treated_microglia_EVs_on_microglia.html
             text: Use case 2
+          - href: vignettes/Build_EV_cargo_target_matrix_mouse.html
+            text: Building the matrix (mouse)
+          - href: vignettes/Build_EV_cargo_target_matrix_human.html
+            text: Building the matrix (human)
       - href: reference.html
         text: Functions

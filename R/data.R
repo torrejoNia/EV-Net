@@ -1,47 +1,17 @@
+# This file is part of EVNet.
+#
+# Dataset documentation adapted from nichenetr v2.2.0 (R/data.R),
+# https://github.com/saeyslab/nichenetr (commit f9906f3, 5 September 2024).
+# Copyright (C) 2018-2024 the nichenetr authors (Robin Browaeys, Chananchida Sang-aram et al.).
+# Modifications copyright (C) 2024-2026 Estefania Torrejon and the EVNet authors.
+# Changes: identifiers renamed from "ligand" to "EV_cargo"; functions not used by EVNet
+# removed. See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
+#
+# Distributed under the GNU General Public License version 3 (see LICENSE).
+
 ## description of data
 
 
-#' Ligand-receptor network
-#'
-#' A data.frame/tibble describing EV_cargo-receptor interactions and the data source describing this interaction.
-#'
-#' @format A data frame/tibble
-#' \describe{
-#'   \item{from}{the EV_cargo}
-#'   \item{to}{receptor of the EV_cargo}
-#'   \item{source}{name of data source describing the interaction}
-#'   \item{database}{name of the more comprehensive database the data source is part of}
-#'   }
-#'
-"lr_network"
-
-#' Signaling network
-#'
-#' A data.frame/tibble describing gene-gene interactions that are involved in signaling transduction (e.g. PPI, kinase-target,...)
-#'
-#' @format A data frame/tibble
-#' \describe{
-#'   \item{from}{source gene}
-#'   \item{to}{target gene}
-#'   \item{source}{name of data source describing the interaction}
-#'   \item{database}{name of the more comprehensive database the data source is part of}
-#'   }
-#'
-"sig_network"
-
-#' Gene regulatory network
-#'
-#' A data.frame/tibble describing gene regulatory interactions such as TF-target interactions
-#'
-#' @format A data frame/tibble
-#' \describe{
-#'   \item{from}{regulatory gene}
-#'   \item{to}{target gene}
-#'   \item{source}{name of data source describing the interaction}
-#'   \item{database}{name of the more comprehensive database the data source is part of}
-#'   }
-#'
-"gr_network"
 #' Data source weights
 #'
 #' A data.frame/tibble describing weight associated to each data source. These weights will be used for weighted aggregagion of source networks

@@ -1,3 +1,14 @@
+# This file is part of EVNet.
+#
+# Functions adapted from nichenetr v2.2.0 (R/application_visualization.R),
+# https://github.com/saeyslab/nichenetr (commit f9906f3, 5 September 2024).
+# Copyright (C) 2018-2024 the nichenetr authors (Robin Browaeys, Chananchida Sang-aram et al.).
+# Modifications copyright (C) 2024-2026 Estefania Torrejon and the EVNet authors.
+# Changes: identifiers renamed from "ligand" to "EV_cargo"; functions not used by EVNet
+# removed. See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
+#
+# Distributed under the GNU General Public License version 3 (see LICENSE).
+
 #' @title Get EV_cargo-target signaling paths between EV_cargo(s) and target gene(s) of interest
 #'
 #' @description \code{get_EV_cargo_signaling_path} Extract possible signaling paths between a EV_cargo and target gene of interest. The most highly weighted path(s) will be extracted.
@@ -18,9 +29,10 @@
 #'
 #' @examples
 #' \dontrun{
-#' weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-#' EV_cargo = list("TNF","BMP2",c("IL4","IL13"))
-#' EV_cargo_tf_matrix = construct_EV_cargo_tf_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0.99, algorithm = "PPR", damping_factor = 0.5,EV_cargo_as_cols = TRUE)
+#' weighted_networks = readRDS(url("https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final.rds"))
+#' # EV cargo-TF matrix (EV cargo in columns): t(ltf_matrix) from the vignette
+#' # "Building the EV cargo-target matrix"
+#' EV_cargo_tf_matrix = t(ltf_matrix)
 #' all_EV_cargo = c("BMP2")
 #' all_targets = c("HEY1")
 #' top_n_regulators = 2
@@ -97,9 +109,10 @@ get_EV_cargo_signaling_path = function(EV_cargo_tf_matrix, EV_cargo_all, targets
 #'
 #' @examples
 #' \dontrun{
-#' weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-#' EV_cargo = list("TNF","BMP2",c("IL4","IL13"))
-#' EV_cargo_tf_matrix = construct_EV_cargo_tf_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0.99, algorithm = "PPR", damping_factor = 0.5,EV_cargo_as_cols = TRUE)
+#' weighted_networks = readRDS(url("https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final.rds"))
+#' # EV cargo-TF matrix (EV cargo in columns): t(ltf_matrix) from the vignette
+#' # "Building the EV cargo-target matrix"
+#' EV_cargo_tf_matrix = t(ltf_matrix)
 #' all_EV_cargo = c("BMP2")
 #' all_targets = c("HEY1")
 #' top_n_regulators = 2
@@ -185,13 +198,18 @@ diagrammer_format_signaling_graph = function(signaling_graph_list, EV_cargo_all,
 #'
 #' @examples
 #' \dontrun{
-#' weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-#' EV_cargo = list("TNF","BMP2",c("IL4","IL13"))
-#' EV_cargo_tf_matrix = construct_EV_cargo_tf_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0.99, algorithm = "PPR", damping_factor = 0.5,EV_cargo_as_cols = TRUE)
+#' weighted_networks = readRDS(url("https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final.rds"))
+#' # EV cargo-TF matrix (EV cargo in columns): t(ltf_matrix) from the vignette
+#' # "Building the EV cargo-target matrix"
+#' EV_cargo_tf_matrix = t(ltf_matrix)
 #' all_EV_cargo = c("BMP2")
 #' all_targets = c("HEY1")
 #' top_n_regulators = 2
 #' EV_cargo_target_signaling_list = get_EV_cargo_signaling_path(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)
+#' zenodo = "https://zenodo.org/records/7074291/files/"
+#' lr_network = readRDS(url(paste0(zenodo, "lr_network_human_21122021.rds")))
+#' sig_network = readRDS(url(paste0(zenodo, "signaling_network_human_21122021.rds")))
+#' gr_network = readRDS(url(paste0(zenodo, "gr_network_human_21122021.rds")))
 #' data_source_info_network = infer_supporting_datasources(EV_cargo_target_signaling_list, lr_network, sig_network, gr_network)
 #' }
 #' @export
@@ -247,9 +265,7 @@ infer_supporting_datasources = function(signaling_graph_list,lr_network, sig_net
 #' @examples
 #' \dontrun{
 #' library(dplyr)
-#' weighted_networks = construct_weighted_networks(lr_network, sig_network, gr_network,source_weights_df)
-#' EV_cargo = list("TNF","BMP2",c("IL4","IL13"))
-#' EV_cargo_target_matrix = construct_EV_cargo_target_matrix(weighted_networks, EV_cargo, ltf_cutoff = 0.99, algorithm = "PPR", damping_factor = 0.5,EV_cargo_as_cols = TRUE)
+#' EV_cargo_target_matrix = load_EV_cargo_target_matrix(organism = "human")
 #' p = make_heatmap_ggplot(EV_cargo_target_matrix[1:50,] %>% t(), y_name = "EV_cargo", x_name = "target")
 #' }
 #' @export
