@@ -1,0 +1,30 @@
+EVNet is a fork of the nichenetr R package.
+
+Upstream:   nichenetr, version 2.2.0
+            https://github.com/saeyslab/nichenetr
+            commit f9906f3 (merge of v2.2.0, 5 September 2024)
+Reference:  Browaeys R, Saelens W, Saeys Y (2020). NicheNet: modeling intercellular
+            communication by linking ligands to target genes. Nature Methods 17,
+            159-162. doi:10.1038/s41592-019-0667-5
+License:    GPL-3
+
+Files adapted from nichenetr (copyright the nichenetr authors, including
+Robin Browaeys and Chananchida Sang-aram, 2018-2024):
+
+  R/application_prediction.R            from R/application_prediction.R
+  R/application_visualization.R         from R/application_visualization.R
+  R/evaluate_model_EV_cargo_prediction.R from R/evaluate_model_ligand_prediction.R
+  R/evaluate_model_target_prediction.R  from R/evaluate_model_target_prediction.R
+  R/supporting_functions.R              from R/supporting_functions.R
+  R/utils.R                             from R/utils.R
+  R/data.R                              from R/data.R
+  data/*.rda                            from data/*.rda
+
+The PPR helper functions in vignettes/Build_EV_cargo_target_matrix_mouse.Rmd and
+vignettes/Build_EV_cargo_target_matrix_human.Rmd are copied from nichenetr
+R/supporting_functions.R.
+
+Modifications copyright (C) 2024-2026 Estefania Torrejon and the EVNet authors.
+The modifications consist of renaming identifiers ("ligand" to "EV_cargo") and
+removing functions not used by EVNet. They are described in NICHENET_DIFFERENCES.md.
+All files are distributed under the GNU General Public License version 3 (see LICENSE).

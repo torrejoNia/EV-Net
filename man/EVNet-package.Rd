@@ -8,13 +8,37 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-This package allow to explore the predicted effect of EVs proteomic or transcriptomic cargo in their recipient tissue of interest.
+This package allows to explore the predicted effect of the proteomic or transcriptomic cargo of extracellular vesicles (EVs) in a recipient tissue of interest. It started as a fork of the 'nichenetr' package (version 2.2.0; Browaeys et al., 2020, \doi{10.1038/s41592-019-0667-5}; \url{https://github.com/saeyslab/nichenetr}), from which its R functions and the bundled datasets are adapted, and it uses EV cargo-target matrices built with the NicheNet procedure using every node of the NicheNet prior knowledge networks as a seed. See NICHENET_DIFFERENCES.md for what was kept, renamed and left out.
 }
 \seealso{
 Useful links:
 \itemize{
   \item \url{https://github.com/torrejoNia/EV-Net}
   \item Report bugs at \url{https://github.com/torrejoNia/EV-Net/issues}
+}
+
+}
+\author{
+\strong{Maintainer}: Estefania Torrejon \email{estefania.torrejon@nms.unl.pt} (\href{https://orcid.org/0000-0001-8140-176X}{ORCID})
+
+Authors:
+\itemize{
+  \item Estefania Torrejon \email{estefania.torrejon@nms.unl.pt} (\href{https://orcid.org/0000-0001-8140-176X}{ORCID})
+  \item Joeri Sleegers (\href{https://orcid.org/0000-0003-1701-6319}{ORCID})
+  \item Rune Matthiesen (\href{https://orcid.org/0000-0002-6353-2616}{ORCID})
+  \item Maria Paula Macedo (\href{https://orcid.org/0000-0002-2549-0275}{ORCID})
+  \item Anais Baudot (\href{https://orcid.org/0000-0003-0885-7933}{ORCID})
+  \item Rita Machado de Oliveira (\href{https://orcid.org/0000-0002-0970-4501}{ORCID})
+}
+
+Other contributors:
+\itemize{
+  \item Robin Browaeys (nichenetr author; copyright holder of the adapted code) [contributor, copyright holder]
+  \item Chananchida Sang-aram (nichenetr author; copyright holder of the adapted code) [contributor, copyright holder]
+  \item European Molecular Biology Organization (\href{https://ror.org/04wfr2810}{ROR}) [funder]
+  \item Fundação para a Ciência e a Tecnologia (\href{https://ror.org/00snfqn58}{ROR}) [funder]
+  \item European Commission (\href{https://ror.org/00k4n6c32}{ROR}) [funder]
+  \item Agence Nationale de la Recherche (\href{https://ror.org/00rbzpz17}{ROR}) [funder]
 }
 
 }

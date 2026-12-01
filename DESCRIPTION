@@ -2,15 +2,40 @@ Package: EVNet
 Type: Package
 Title: Extracellular vesicles-mediated intercellular communication networks 
 Version: 0.1.0
-Author: Estefania Torrejon, Joeri Sleegers, Rune Matthiesen, Maria Paula Macedo, Anais Baudot, Rita Machado de Oliveira
-Maintainer: Estefania Torrejon <estefania.torrejon@nms.unl.pt>
-Description: This package allow to explore the predicted effect of EVs proteomic or transcriptomic cargo in their recipient tissue of interest.
+Authors@R: c(
+    person("Estefania", "Torrejon", role = c("aut", "cre"), email = "estefania.torrejon@nms.unl.pt",
+           comment = c(ORCID = "0000-0001-8140-176X")),
+    person("Joeri", "Sleegers", role = "aut", comment = c(ORCID = "0000-0003-1701-6319")),
+    person("Rune", "Matthiesen", role = "aut", comment = c(ORCID = "0000-0002-6353-2616")),
+    person("Maria Paula", "Macedo", role = "aut", comment = c(ORCID = "0000-0002-2549-0275")),
+    person("Anais", "Baudot", role = "aut", comment = c(ORCID = "0000-0003-0885-7933")),
+    person("Rita", "Machado de Oliveira", role = "aut", comment = c(ORCID = "0000-0002-0970-4501")),
+    person("Robin", "Browaeys", role = c("ctb", "cph"),
+           comment = "nichenetr author; copyright holder of the adapted code"),
+    person("Chananchida", "Sang-aram", role = c("ctb", "cph"),
+           comment = "nichenetr author; copyright holder of the adapted code"),
+    person("European Molecular Biology Organization", role = "fnd",
+           comment = c(ROR = "04wfr2810")),
+    person("Fundação para a Ciência e a Tecnologia", role = "fnd",
+           comment = c(ROR = "00snfqn58")),
+    person("European Commission", role = "fnd",
+           comment = c(ROR = "00k4n6c32")),
+    person("Agence Nationale de la Recherche", role = "fnd",
+           comment = c(ROR = "00rbzpz17")))
+Description: This package allows to explore the predicted effect of the proteomic
+    or transcriptomic cargo of extracellular vesicles (EVs) in a recipient tissue of
+    interest. It started as a fork of the 'nichenetr' package (version 2.2.0; Browaeys et al.,
+    2020, <doi:10.1038/s41592-019-0667-5>; <https://github.com/saeyslab/nichenetr>),
+    from which its R functions and the bundled datasets are adapted, and it uses
+    EV cargo-target matrices built with the NicheNet procedure using every node of
+    the NicheNet prior knowledge networks as a seed. See NICHENET_DIFFERENCES.md for
+    what was kept, renamed and left out.
 License: GPL-3
+Copyright: See inst/COPYRIGHTS for the copyright holders of the code adapted from 'nichenetr'.
 Encoding: UTF-8
 LazyData: true
 URL: https://github.com/torrejoNia/EV-Net
 BugReports: https://github.com/torrejoNia/EV-Net/issues
-RoxygenNote: 7.3.3
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.3.2)
 Imports:
@@ -44,7 +69,9 @@ Imports:
     grDevices,
     ggnewscale,
     ggforce,
-    shadowtext
+    shadowtext,
+    parallel,
+    stats
 Suggests: 
     knitr,
     RColorBrewer,
@@ -53,6 +80,6 @@ Suggests:
     doMC,
     limma,
     mco,
-    parallel,
     covr,
     sf
+Config/roxygen2/version: 8.0.0

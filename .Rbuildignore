@@ -3,3 +3,17 @@
 ^pkgdown$
 ^additional_experiments$
 ^\.dockerignore$
+^NICHENET_DIFFERENCES\.md$
+^revision_code_plan\.md$
+^revision_code_plan\.html$
+^revision_code_plan_files$
+^Questions_Coauthors\.md$
+^EV-NetCommentsReviews\.docx$
+^Questions_Coauthors\.html$
+^Questions_Coauthors_files$
+^NICHENET_DIFFERENCES\.html$
+^NICHENET_DIFFERENCES_files$
+^manuscript_session_context\.R$
+^UC2_manuscript_wording\.md$
+^revision_results$
+^\.quarto$
