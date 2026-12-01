@@ -10,3 +10,4 @@ when the package is built or installed.
 | [nichenet_comparison](nichenet_comparison/) | On the same inputs, how many EV cargo can NicheNet and EV-Net score, and do they agree on the ligands both can score? |
 | [bias_analysis](bias_analysis/) | Do EV cargo activity scores reflect network position, gene regulator annotation or popularity? |
 | [signalling_only](signalling_only/) | Which EV cargo remain top-ranked when scored only through signalling, without their own gene regulatory links? |
+| [parameter_sensitivity](parameter_sensitivity/) | How much do the EV cargo rankings depend on the damping factor and `ltf_cutoff` used to build the matrix? |
