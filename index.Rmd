@@ -103,28 +103,12 @@ Read it [here](https://www.biorxiv.org/content/10.64898/2026.04.02.716053v1)
 
 NicheNet: Browaeys, R., Saelens, W. & Saeys, Y. NicheNet: modeling intercellular communication by linking ligands to target genes. Nat Methods (2019) doi:10.1038/s41592-019-0667-5
 
-## If you have problems installing dependencies
+## Packages used in the tutorials
 
-Some systems may fail to install `ComplexHeatmap` and `Seurat` automatically when installing EV-Net, because they require additional repositories or dependencies.
+EV-Net installs Seurat and SeuratObject, so Seurat objects can be used directly. The use-case tutorials use a few more packages, which can be installed with:
 
-Please install them manually first:
-
-```{r dependencies, eval = FALSE}
-# Install BiocManager if needed
-install.packages("BiocManager") 
-# Install ComplexHeatmap from Bioconductor
-BiocManager::install("ComplexHeatmap") 
-
-# Install Seurat and SeuratObject from CRAN
-install.packages(c("SeuratObject", "Seurat"))
+```{r tutorial-packages, eval = FALSE}
+install.packages(c("tidyverse", "here", "scales", "cowplot", "DiagrammeRsvg"))
 ```
 
-After that, install **EV-Net**:
-
-```{r installation, eval = FALSE}
-if(!requireNamespace("devtools", quietly = TRUE)) {
-  install.packages("devtools") 
-}
-
-devtools::install_github("torrejoNia/EV-Net")
-```
+Alternatively, `devtools::install_github("torrejoNia/EV-Net", dependencies = TRUE)` installs EV-Net together with these packages.

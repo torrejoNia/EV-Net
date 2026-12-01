@@ -19,3 +19,5 @@
 ^\.quarto$
 ^data-raw$
 ^Methods_networks_wording\.txt$
+^LICENSE$
+^\.github$

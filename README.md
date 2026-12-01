@@ -55,6 +55,20 @@ library(EVNet)
 EV-Net has been tested on Windows, Linux and MacOS. Most recently tested
 with R version 4.5.2.
 
+### Packages used in the tutorials
+
+EV-Net installs Seurat and SeuratObject, so Seurat objects can be used
+directly. The use-case tutorials use a few more packages, which can be
+installed with:
+
+``` r
+install.packages(c("tidyverse", "here", "scales", "cowplot", "DiagrammeRsvg"))
+```
+
+Alternatively,
+`devtools::install_github("torrejoNia/EV-Net", dependencies = TRUE)`
+installs EV-Net together with these packages.
+
 ## EV cargo-target matrices
 
 EV-Net relies on precomputed EV cargo-target matrices (target genes in
@@ -202,31 +216,3 @@ iNOVA4Health-FCT fellowship UI/BD/154345/2022.
 Presentations in conferences were supported by the European Union
 Twining Project EVCA (Horizon GA n° 101079264) and International Society
 of Computational Biology Student Council (ISCB-SC).
-
-### If you have problems installing dependencies
-
-Some systems may fail to install `ComplexHeatmap` and `Seurat`
-automatically when installing EV-Net, because they require additional
-repositories or dependencies.
-
-Please install them manually first:
-
-``` r
-# Install BiocManager if needed
-install.packages("BiocManager") 
-# Install ComplexHeatmap from Bioconductor
-BiocManager::install("ComplexHeatmap") 
-
-# Install Seurat and SeuratObject from CRAN
-install.packages(c("SeuratObject", "Seurat"))
-```
-
-After that, install **EV-Net**:
-
-``` r
-if(!requireNamespace("devtools", quietly = TRUE)) {
-  install.packages("devtools") 
-}
-
-devtools::install_github("torrejoNia/EV-Net")
-```

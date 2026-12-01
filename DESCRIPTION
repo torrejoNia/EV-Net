@@ -34,52 +34,39 @@ License: GPL-3
 Copyright: See inst/COPYRIGHTS for the copyright holders of the code adapted from 'nichenetr'.
 Encoding: UTF-8
 LazyData: true
+LazyDataCompression: xz
 URL: https://github.com/torrejoNia/EV-Net
 BugReports: https://github.com/torrejoNia/EV-Net/issues
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.3.2)
 Imports:
-    tidyverse,
+    caTools,
     data.table,
+    DiagrammeR,
     dplyr,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
+    igraph,
     magrittr,
-    purrr,
-    readr,
+    Matrix,
+    parallel,
+    rlang,
+    ROCR,
+    Seurat,
+    SeuratObject,
+    stats,
     tibble,
     tidyr,
-    igraph,
-    Matrix,
-    fdrtool,
-    ROCR,
-    caTools,
-    Hmisc,
-    caret,
-    randomForest,
-    DiagrammeR,
-    mlrMBO,
-    parallelMap,
-    emoa,
-    DiceKriging,
-    e1071,
-    Seurat,
+    tools,
+    utils
+Suggests:
     cowplot,
-    ggpubr,
-    ComplexHeatmap,
-    grDevices,
-    ggnewscale,
-    ggforce,
-    shadowtext,
-    parallel,
-    stats
-Suggests: 
+    DiagrammeRsvg,
+    here,
     knitr,
-    RColorBrewer,
-    rmarkdown,
-    testthat,
-    doMC,
     limma,
-    mco,
-    covr,
-    sf
+    rmarkdown,
+    scales,
+    testthat (>= 3.0.0),
+    tidyverse
 Config/roxygen2/version: 8.0.0
+Config/testthat/edition: 3

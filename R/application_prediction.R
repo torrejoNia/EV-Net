@@ -19,18 +19,17 @@
 #' @usage
 #' predict_EV_cargo_activities(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo,
 #'                             single = TRUE, n_iter = 0, seed = NULL, n_cores = 1,
-#'                             annotate = NULL, ...)
+#'                             annotate = NULL)
 #'
 #' @param geneset Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo from the interacting cell.
 #' @param background_expressed_genes Character vector of gene symbols of the background, non-affected, genes (can contain the symbols of the affected genes as well).
 #' @param EV_cargo_target_matrix The NicheNet EV_cargo-target matrix denoting regulatory potential scores between EV_cargo and targets (EV_cargo in columns).
 #' @param potential_EV_cargo Character vector giving the gene symbols of the potentially active EV_cargo you want to define EV_cargo activities for.
-#' @param single TRUE if you want to calculate EV_cargo activity scores by considering every EV_cargo individually (recommended). FALSE if you want to calculate EV_cargo activity scores as variable importances of a multi-EV_cargo classification model.
-#' @param n_iter Number of random gene sets used to compute p-values (see \code{\link{bootstrap_EV_cargo_activity_analysis}}). Default: 0, no p-values. Use at least 1000 when p-values are wanted. Only available with \code{single = TRUE}.
+#' @param single Must be TRUE (default): EV_cargo activity scores are calculated for every EV_cargo individually. nichenetr's alternative (\code{single = FALSE}, importances from a multi-ligand classification model) is not available in EV-Net.
+#' @param n_iter Number of random gene sets used to compute p-values (see \code{\link{bootstrap_EV_cargo_activity_analysis}}). Default: 0, no p-values. Use at least 1000 when p-values are wanted.
 #' @param seed Optional integer seed for the random gene sets, to make the p-values reproducible.
 #' @param n_cores Number of cores used to compute the p-values (with "mclapply" on Linux and macOS, "parLapply" on Windows). Default: 1.
 #' @param annotate \code{NULL} (default), "mouse" or "human". If an organism is given, the annotation columns of \code{\link{annotate_EV_cargo}} (role in the network, number of links, evidence behind gene regulatory links, PubMed citations) are added to the output.
-#' @param ... Additional parameters for get_multi_EV_cargo_importances if single = FALSE.
 #'
 #' @return A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value). With \code{annotate}, also the columns of \code{\link{annotate_EV_cargo}}.
 #'
@@ -59,16 +58,15 @@
 #' EV_cargo_activities = predict_EV_cargo_activities(geneset = geneset, background_expressed_genes = background_expressed_genes, EV_cargo_target_matrix = EV_cargo_target_matrix, potential_EV_cargo = potential_EV_cargo, n_iter = 1000, seed = 1, n_cores = 4)
 #' }
 #'
-#' @import data.table
 #' @export
 #'
-predict_EV_cargo_activities = function(geneset,background_expressed_genes,EV_cargo_target_matrix, potential_EV_cargo, single = TRUE, n_iter = 0, seed = NULL, n_cores = 1, annotate = NULL, ...){
+predict_EV_cargo_activities = function(geneset,background_expressed_genes,EV_cargo_target_matrix, potential_EV_cargo, single = TRUE, n_iter = 0, seed = NULL, n_cores = 1, annotate = NULL){
   if (!is.null(annotate))
     annotate = match.arg(annotate, c("mouse", "human"))
   if (!is.numeric(n_iter) || length(n_iter) != 1 || n_iter < 0)
     stop("n_iter should be a single number >= 0")
-  if (n_iter > 0 && single == FALSE)
-    stop("p-values (n_iter > 0) are only available with single = TRUE")
+  if (!isTRUE(single))
+    stop("single = FALSE (EV cargo importances from a multi-EV cargo classification model) is not available in EV-Net; use single = TRUE")
 
   # EVNet addition: report EV cargo whose scores are constant across the genes used for
   # scoring (e.g. all-zero columns); they get NA activity scores
@@ -82,7 +80,7 @@ predict_EV_cargo_activities = function(geneset,background_expressed_genes,EV_car
               paste(no_targets, collapse = ", "))
   }
 
-  EV_cargo_activities = EV_cargo_activity_scores(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo, single = single, ...)
+  EV_cargo_activities = EV_cargo_activity_scores(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo)
 
   # EVNet addition: p-values from random gene sets
   if (n_iter > 0){
@@ -113,20 +111,12 @@ predict_EV_cargo_activities = function(geneset,background_expressed_genes,EV_car
 
 # Activity scores as computed by nichenetr's predict_ligand_activities(), without the EVNet
 # checks and warnings (also used for every random gene set in the bootstrap).
-EV_cargo_activity_scores = function(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo, single = TRUE, ...){
+EV_cargo_activity_scores = function(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo){
   setting = list(geneset) %>%
-    lapply(EVNet:::convert_gene_list_settings_evaluation, name = "gene set", EV_cargo_oi = potential_EV_cargo, background = background_expressed_genes)
-  if (single == TRUE){
-    settings_EV_cargo_prediction = setting %>%
-      convert_settings_EV_cargo_prediction(all_EV_cargo = potential_EV_cargo, validation = FALSE, single = TRUE)
-    EV_cargo_importances = settings_EV_cargo_prediction %>% lapply(EVNet:::get_single_EV_cargo_importances,EV_cargo_target_matrix = EV_cargo_target_matrix, known = FALSE) %>% bind_rows()
-
-  } else {
-    settings_EV_cargo_prediction = setting %>%
-      convert_settings_EV_cargo_prediction(all_EV_cargo = potential_EV_cargo, validation = FALSE, single = FALSE)
-    EV_cargo_importances = settings_EV_cargo_prediction %>% lapply(EVNet:::get_multi_EV_cargo_importances,EV_cargo_target_matrix = EV_cargo_target_matrix, known = FALSE, ...) %>% bind_rows()
-
-  }
+    lapply(convert_gene_list_settings_evaluation, name = "gene set", EV_cargo_oi = potential_EV_cargo, background = background_expressed_genes)
+  settings_EV_cargo_prediction = setting %>%
+    convert_settings_EV_cargo_prediction(all_EV_cargo = potential_EV_cargo, validation = FALSE, single = TRUE)
+  EV_cargo_importances = settings_EV_cargo_prediction %>% lapply(get_single_EV_cargo_importances,EV_cargo_target_matrix = EV_cargo_target_matrix, known = FALSE) %>% bind_rows()
   return(EV_cargo_importances %>% select(test_EV_cargo,auroc,aupr,aupr_corrected, pearson))
 }
 
@@ -385,21 +375,6 @@ prepare_EV_cargo_target_visualization = function(EV_cargo_target_df, EV_cargo_ta
 
 }
 
-#' @keywords internal
-#' 
-get_weighted_EV_cargo_receptor_links = function(best_upstream_EV_cargo, expressed_receptors, lr_network, weighted_networks_lr_sig) {
-
-  lr_network <- lr_network %>% distinct(from, to)
-  weighted_networks_lr <- inner_join(weighted_networks_lr_sig, lr_network, by = c("from","to"))
-
-  lr_network_top <- lr_network %>% filter(from %in% best_upstream_EV_cargo & to %in% expressed_receptors) %>% distinct(from,to)
-  best_upstream_receptors <- lr_network_top %>% pull(to) %>% unique()
-
-  lr_network_top_df_long <- weighted_networks_lr %>% filter(from %in% best_upstream_EV_cargo & to %in% best_upstream_receptors)
-
-  return(lr_network_top_df_long)
-
-}
 
 
 #' @title Determine the expressed genes of a cell type
@@ -467,20 +442,19 @@ get_expressed_genes.default = function(celltype_oi, object, celltype_annot, pct 
 #' @export
 #'
 get_expressed_genes.Seurat = function(celltype_oi, object, pct = 0.1, assay_oi = NULL, ...){
-  requireNamespace("Seurat")
   if (is.null(assay_oi)){
-    assay_oi = Seurat::DefaultAssay(object)
-  } else if (!assay_oi %in% Seurat::Assays(object)){
+    assay_oi = SeuratObject::DefaultAssay(object)
+  } else if (!assay_oi %in% SeuratObject::Assays(object)){
     stop("assay_oi not found in the Seurat object")
   }
   if (assay_oi == "Spatial")
     warning("The Spatial assay will be used to define expressed genes. If the spatial data is spot-based (mixtures of cells) rather than single-cell resolution, we recommend against using it directly.")
 
-  identities = Seurat::Idents(object)
+  identities = SeuratObject::Idents(object)
   if (!all(celltype_oi %in% unique(identities)))
     stop("One or more cell types in celltype_oi are not among the Idents of the Seurat object")
   cells_oi = names(identities)[identities %in% celltype_oi]
-  exprs_mat = Seurat::GetAssayData(object, assay = assay_oi, ...)
+  exprs_mat = SeuratObject::GetAssayData(object, assay = assay_oi, ...)
   exprs_mat = exprs_mat[, intersect(colnames(exprs_mat), cells_oi), drop = FALSE]
   if (length(cells_oi) != ncol(exprs_mat))
     warning("Not all cells of interest are in the expression matrix.")

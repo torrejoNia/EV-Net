@@ -91,7 +91,6 @@ in `R/` starts with a header naming the nichenetr file it comes from.
 
 | EV-Net function | nichenetr function | nichenetr file |
 |---|---|---|
-| `get_weighted_EV_cargo_receptor_links` | `get_weighted_ligand_receptor_links` | `R/application_prediction.R` |
 | `convert_settings_EV_cargo_prediction` | `convert_settings_ligand_prediction` | `R/evaluate_model_ligand_prediction.R` |
 | `get_single_EV_cargo_importances` | `get_single_ligand_importances` | `R/evaluate_model_ligand_prediction.R` |
 | `get_multi_EV_cargo_importances` | `get_multi_ligand_importances` | `R/evaluate_model_ligand_prediction.R` |
@@ -105,14 +104,15 @@ in `R/` starts with a header naming the nichenetr file it comes from.
 | `calculate_auc_iregulon`, `.calcAUC`, `rank_desc` | same | `R/supporting_functions.R` |
 | `make_new_setting_EV_cargo_prediction_single_application` | `make_new_setting_ligand_prediction_single_application` | `R/supporting_functions.R` |
 | `make_new_setting_EV_cargo_prediction_single_validation` | `make_new_setting_ligand_prediction_single_validation` | `R/supporting_functions.R` |
-| `filter_genes_EV_cargo_target_matrix` | `filter_genes_ligand_target_matrix` | `R/supporting_functions.R` |
 | `construct_EV_cargo_signaling_df`, `wrappper_visualization`, `get_network_df`, `get_shortest_path_signaling` | `construct_ligand_signaling_df`, same, same, same | `R/supporting_functions.R` |
 | `scaling_zscore`, `scaling_modified_zscore`, `mapper` | same | `R/utils.R` |
 
-Note: `get_multi_EV_cargo_importances()` and
-`evaluate_multi_EV_cargo_target_prediction()` (used only with
-`predict_EV_cargo_activities(single = FALSE)`) call nichenetr helpers that were
-not copied, so the `single = FALSE` option does not currently work.
+Note: nichenetr's `predict_ligand_activities(single = FALSE)` (importances from a
+multi-ligand classification model) relies on helpers that were never copied to
+EV-Net, so this option never worked in EV-Net. It was removed, together with
+`get_multi_EV_cargo_importances()`, `evaluate_multi_EV_cargo_target_prediction()` and
+`filter_genes_EV_cargo_target_matrix()`; `single = FALSE` now gives a clear error.
+The unused `get_weighted_EV_cargo_receptor_links()` was also removed.
 
 ### Changes to the nichenetr code
 
@@ -172,6 +172,14 @@ annotation are ignored (nichenetr's `==` comparison fails in both cases); the
 Seurat method takes the object as `object`, matching the generic (nichenetr's
 `seurat_obj` made calls by name fail); and the fraction of cells is computed with
 `Matrix::rowSums()`, which does not convert sparse matrices to dense ones.
+
+**Package dependencies.** nichenetr's dependency list was copied with the code, so
+EV-Net required 32 packages, most of them unused (including ComplexHeatmap, which
+caused installation problems). EV-Net now imports the packages its code uses plus
+Seurat and SeuratObject (so that Seurat objects can always be used), declares the
+functions it uses from them (so it no longer fails unless tidyverse is loaded), and
+lists the packages needed only by the tutorials (tidyverse, ...) as suggested. `R CMD check` passes without
+warnings, and a test suite (`tests/testthat`) runs on GitHub Actions.
 
 ### Bundled datasets
 

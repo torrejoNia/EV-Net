@@ -6,7 +6,7 @@
 \usage{
 predict_EV_cargo_activities(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo,
                             single = TRUE, n_iter = 0, seed = NULL, n_cores = 1,
-                            annotate = NULL, ...)
+                            annotate = NULL)
 }
 \arguments{
 \item{geneset}{Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo from the interacting cell.}
@@ -17,17 +17,15 @@ predict_EV_cargo_activities(geneset, background_expressed_genes, EV_cargo_target
 
 \item{potential_EV_cargo}{Character vector giving the gene symbols of the potentially active EV_cargo you want to define EV_cargo activities for.}
 
-\item{single}{TRUE if you want to calculate EV_cargo activity scores by considering every EV_cargo individually (recommended). FALSE if you want to calculate EV_cargo activity scores as variable importances of a multi-EV_cargo classification model.}
+\item{single}{Must be TRUE (default): EV_cargo activity scores are calculated for every EV_cargo individually. nichenetr's alternative (\code{single = FALSE}, importances from a multi-ligand classification model) is not available in EV-Net.}
 
-\item{n_iter}{Number of random gene sets used to compute p-values (see \code{\link{bootstrap_EV_cargo_activity_analysis}}). Default: 0, no p-values. Use at least 1000 when p-values are wanted. Only available with \code{single = TRUE}.}
+\item{n_iter}{Number of random gene sets used to compute p-values (see \code{\link{bootstrap_EV_cargo_activity_analysis}}). Default: 0, no p-values. Use at least 1000 when p-values are wanted.}
 
 \item{seed}{Optional integer seed for the random gene sets, to make the p-values reproducible.}
 
 \item{n_cores}{Number of cores used to compute the p-values (with "mclapply" on Linux and macOS, "parLapply" on Windows). Default: 1.}
 
 \item{annotate}{\code{NULL} (default), "mouse" or "human". If an organism is given, the annotation columns of \code{\link{annotate_EV_cargo}} (role in the network, number of links, evidence behind gene regulatory links, PubMed citations) are added to the output.}
-
-\item{...}{Additional parameters for get_multi_EV_cargo_importances if single = FALSE.}
 }
 \value{
 A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value). With \code{annotate}, also the columns of \code{\link{annotate_EV_cargo}}.

@@ -14,7 +14,7 @@
 #' @description \code{get_EV_cargo_signaling_path} Extract possible signaling paths between a EV_cargo and target gene of interest. The most highly weighted path(s) will be extracted.
 #'
 #' @usage
-#' get_EV_cargo_signaling_path(EV_cargo_tf_matrix, EV_cargo_all, targets_all, top_n_regulators = 4, weighted_networks, EV_cargo_position = "cols")
+#' get_EV_cargo_signaling_path(EV_cargo_tf_matrix, EV_cargo_all, targets_all, top_n_regulators = 4, weighted_networks, EV_cargo_position = "cols", minmax_scaling = FALSE)
 #'
 #' @param EV_cargo_tf_matrix A matrix of EV_cargo-regulator probability scores
 #' @param EV_cargo_all A character vector of one or more EV_cargo of interest
@@ -190,8 +190,6 @@ diagrammer_format_signaling_graph = function(signaling_graph_list, EV_cargo_all,
 #' @param lr_network A data frame / tibble containing ligand-receptor interactions (required columns: from, to, source)
 #' @param sig_network A data frame / tibble containing signaling interactions (required columns: from, to, source)
 #' @param gr_network A data frame / tibble containing gene regulatory interactions (required columns: from, to, source)
-#' @param source_weights_df A data frame / tibble containing the weights associated to each individual data source. Sources with higher weights will contribute more to the final model performance (required columns: source, weight). Note that only interactions described by sources included here, will be retained during model construction.
-#' @param n_output_networks The number of output networks to return: 2 (ligand-signaling and gene regulatory; default) or 3 (ligand-receptor, signaling and gene regulatory).
 #' @inheritParams diagrammer_format_signaling_graph
 #'
 #' @return A tibble with columns from, to, source and layer
@@ -260,7 +258,6 @@ infer_supporting_datasources = function(signaling_graph_list,lr_network, sig_net
 #'
 #' @return A ggplot object displaying a heatmap
 #'
-#' @import ggplot2
 #'
 #' @examples
 #' \dontrun{
@@ -296,7 +293,7 @@ make_heatmap_ggplot = function(matrix, y_name, x_name, y_axis = TRUE,x_axis = TR
 
   matrix_df_vis = matrix %>% data.frame(check.names = FALSE) %>% rownames_to_column("y") %>% as_tibble() %>% gather(x,"score", -y) %>% mutate(y = factor(y, levels = rownames(matrix), ordered = TRUE), x = factor(x, levels = colnames(matrix), ordered = TRUE))
 
-  plot_object = matrix_df_vis %>% ggplot(aes(x,y,fill = score)) + geom_tile(color = "white", size = 0.5) + scale_fill_gradient(low = "whitesmoke", high = color) + theme_minimal()
+  plot_object = matrix_df_vis %>% ggplot(aes(x,y,fill = score)) + geom_tile(color = "white", linewidth = 0.5) + scale_fill_gradient(low = "whitesmoke", high = color) + theme_minimal()
 
   if (x_axis == FALSE){
     if(y_axis == TRUE){
@@ -309,11 +306,11 @@ make_heatmap_ggplot = function(matrix, y_name, x_name, y_axis = TRUE,x_axis = TR
 
   } else if (x_axis == TRUE) {
     if (y_axis == TRUE){
-      plot_object = plot_object + theme(panel.grid.minor = element_line(color = "transparent"), panel.grid.major = element_line(color = "transparent"), legend.position = legend_position, axis.ticks = element_line(size = 0), axis.text.x.top = element_text(angle = 90, hjust = 0,...), axis.text.x = element_text(angle = 90, hjust =1,...),  axis.title = element_text(...), axis.text.y = element_text(...))
+      plot_object = plot_object + theme(panel.grid.minor = element_line(color = "transparent"), panel.grid.major = element_line(color = "transparent"), legend.position = legend_position, axis.ticks = element_line(linewidth = 0), axis.text.x.top = element_text(angle = 90, hjust = 0,...), axis.text.x = element_text(angle = 90, hjust =1,...),  axis.title = element_text(...), axis.text.y = element_text(...))
       plot_object = plot_object + scale_x_discrete(position = x_axis_position) + xlab(paste0(x_name)) + ylab(paste0(y_name))
     } else if (y_axis == FALSE) {
 
-      plot_object = plot_object + theme(panel.grid.minor = element_line(color = "transparent"), panel.grid.major = element_line(color = "transparent"), legend.position = legend_position, axis.ticks = element_line(size = 0), axis.text.x.top = element_text(angle = 90, hjust = 0,...), axis.text.x = element_text(angle = 90, hjust =1,...),  axis.title.y = element_blank(), axis.text.y = element_blank())
+      plot_object = plot_object + theme(panel.grid.minor = element_line(color = "transparent"), panel.grid.major = element_line(color = "transparent"), legend.position = legend_position, axis.ticks = element_line(linewidth = 0), axis.text.x.top = element_text(angle = 90, hjust = 0,...), axis.text.x = element_text(angle = 90, hjust =1,...),  axis.title.y = element_blank(), axis.text.y = element_blank())
       plot_object = plot_object + scale_x_discrete(position = x_axis_position) + xlab(paste0(x_name))
     }
   }
