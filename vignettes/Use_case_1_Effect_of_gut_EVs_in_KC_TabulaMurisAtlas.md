@@ -162,13 +162,7 @@ EV-Net workflow.
     cells_type_2 <- WhichCells(new_seurat_object, idents = "hepatocyte")
 
     # Step 2: Subset the Seurat object to get the count matrix for each cell type
-    data_matrix <- GetAssayData(new_seurat_object, slot = "counts")
-
-    ## Warning: The `slot` argument of `GetAssayData()` is deprecated as of SeuratObject 5.0.0.
-    ## ℹ Please use the `layer` argument instead.
-    ## This warning is displayed once per session.
-    ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-    ## generated.
+    data_matrix <- GetAssayData(new_seurat_object, layer = "counts")
 
     # Get the features (genes) expressed in each cell type
     # Features expressed in at least one cell for cell_type_1 (Kupffer cells)
@@ -296,6 +290,32 @@ enrichment calculations.
     ##  9 Pls3          0.552 0.140         0.0272 0.0675      9
     ## 10 H2-K1         0.547 0.139         0.0254 0.0466     10
     ## # ℹ 265 more rows
+
+#### Interpreting the EV cargo activity scores
+
+`predict_EV_cargo_activities()` scores each EV cargo by how well its predicted target genes (its column in the EV cargo-target matrix) distinguish the gene set of interest from the other background genes:
+
+- `auroc`: area under the ROC curve. 0.5 corresponds to random prediction and 1 to perfect prediction.
+- `aupr`: area under the precision-recall curve. `aupr_corrected` is `aupr` minus the value expected by chance (the fraction of background genes that are in the gene set), so values above 0 are better than random. EV cargo are ranked by `aupr_corrected`, as in NicheNet.
+- `pearson`: correlation between the regulatory potential scores and gene set membership.
+
+Keep in mind:
+
+- **The ranking is relative.** EV-Net always ranks the EV cargo you provide, even when none of them explains the gene set well. The top-ranked EV cargo is the best candidate within your list, not necessarily a strong regulator of the recipient cells.
+- **Check the absolute values.** If the highest AUROC is below 0.6, `predict_EV_cargo_activities()` warns that the ranking may not be much better than chance. The 0.6 threshold is a rule of thumb; for comparison, the top ligands in NicheNet's tutorials have AUROCs of about 0.63-0.78.
+- **Optional p-values.** With `n_iter`, each EV cargo is also scored on random gene sets of the same size drawn from the background genes. `pval` is the fraction of random gene sets scoring at least as high, computed as (k + 1) / (n_iter + 1), and `p_adj` is the Benjamini-Hochberg adjusted p-value. This tests whether an EV cargo explains the gene set better than random genes. With large gene sets, or gene sets rich in well-connected genes, many EV cargo can pass this test, so a small p-value does not by itself mean that an EV cargo stands out from the others.
+- **Before choosing EV cargo for experimental validation,** combine the scores with the predicted target genes and signalling paths shown below, the abundance of the EV cargo, and the literature.
+
+``` r
+# Optional: p-values from 1,000 random gene sets (about 1.3 hours with 4 cores for this use case)
+EV_cargo_activities_pval <- predict_EV_cargo_activities(geneset = geneset_oi,
+                                                        background_expressed_genes = background_expressed_genes,
+                                                        EV_cargo_target_matrix = EV_cargo_target_matrix,
+                                                        potential_EV_cargo = EV_cargo,
+                                                        n_iter = 1000, seed = 1, n_cores = 4)
+```
+
+In this use case, the highest AUROC is 0.567 (Scly), so the warning is shown. With 1,000 random gene sets (`seed = 1`), 162 of the 275 EV cargo have an adjusted p-value below 0.05, including Scly (adjusted p = 0.003). With 1,157 genes, the Kupffer cell gene set is better explained by most EV cargo than random gene sets of the same size, so here the p-values mainly describe the gene set; the ranking is what distinguishes the EV cargo.
 
 ### 15. Visualization of top-ranked EV cargo
 
