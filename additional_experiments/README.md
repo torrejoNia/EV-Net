@@ -8,3 +8,4 @@ when the package is built or installed.
 |---|---|
 | [signal_directionality_experiment](signal_directionality_experiment/) | When all nodes of the ligand–signaling network are used as seeds, can the signal flow back from downstream nodes to ligands? |
 | [nichenet_comparison](nichenet_comparison/) | On the same inputs, how many EV cargo can NicheNet and EV-Net score, and do they agree on the ligands both can score? |
+| [bias_analysis](bias_analysis/) | Do EV cargo activity scores reflect network position, gene regulator annotation or popularity? |

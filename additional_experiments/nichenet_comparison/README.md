@@ -44,7 +44,9 @@ has an all-zero column in both. Using more seeds does not change a ligand's colu
 (the `ltf_cutoff` quantile is applied per seed); the columns differ because of the
 build settings: EV-Net used nichenetr's defaults (`damping_factor = 0.5`,
 `ltf_cutoff = 0.99`), while NicheNet's published matrix was built on the same
-networks with the settings from NicheNet's own parameter optimisation.
+networks with the settings from NicheNet's own parameter optimisation
+(`damping_factor = 0.789`, `ltf_cutoff = 0.926`; rebuilding NicheNet ligand
+columns with these values reproduces the published matrix exactly).
 
 **Same code** (`results/same_code_check.csv`). nichenetr's
 `predict_ligand_activities()` on the EV-Net matrix gives scores identical to
