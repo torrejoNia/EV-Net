@@ -79,6 +79,8 @@ in `R/` starts with a header naming the nichenetr file it comes from.
 | 4. Format the signalling path as a graph | `diagrammer_format_signaling_graph()` | `diagrammer_format_signaling_graph()` |
 | 4. List the data sources that support each interaction in the path | `infer_supporting_datasources()` | `infer_supporting_datasources()` |
 | Optional: p-values from random gene sets | `bootstrap_EV_cargo_activity_analysis()`, `calculate_p_value_bootstrap()` | `bootstrap_ligand_activity_analysis()`, `calculate_p_value_bootstrap()` |
+| Utility: genes expressed in the recipient cell type(s) (matrix or Seurat object) | `get_expressed_genes()` | same |
+| Utility: convert gene symbols between mouse and human, and aliases to official symbols | `convert_mouse_to_human_symbols()`, `convert_human_to_mouse_symbols()`, `convert_alias_to_symbols()` | same |
 
 ### Internal functions (needed by the exported ones)
 
@@ -151,6 +153,21 @@ computed, suggests the random gene set test. The threshold is a
 rule of thumb, not a statistical test; the top ligands in nichenetr's own
 tutorials have AUROCs of about 0.63–0.78.
 
+**Gene symbol conversion.** `convert_mouse_to_human_symbols()`,
+`convert_human_to_mouse_symbols()` and `convert_alias_to_symbols()` were restored.
+They give the same results as nichenetr, but the default ortholog table is
+`version = 2` (`geneinfo_2022`, which matches the NicheNet v2 networks) instead of
+nichenetr's `version = 1` (`geneinfo_human`, 2018). Version 2 maps 82% of the
+mouse network genes to a human one-to-one ortholog, version 1 maps 78%.
+
+**Expressed genes.** `get_expressed_genes()` was restored. It gives the same
+genes as nichenetr (checked on the use case 1 Seurat object), with three fixes:
+several cell types can be given to the default method, and cells without
+annotation are ignored (nichenetr's `==` comparison fails in both cases); the
+Seurat method takes the object as `object`, matching the generic (nichenetr's
+`seurat_obj` made calls by name fail); and the fraction of cells is computed with
+`Matrix::rowSums()`, which does not convert sparse matrices to dense ones.
+
 ### Bundled datasets
 
 All datasets in `data/` are copied from nichenetr: `source_weights_df`,
@@ -181,8 +198,6 @@ not include is grouped below.
 
 The following nichenetr functionality is being added back to EV-Net:
 
-- Conversion of gene symbols between mouse and human, and of aliases to official symbols (`convert_mouse_to_human_symbols()`, `convert_human_to_mouse_symbols()`, `convert_alias_to_symbols()`).
-- Definition of expressed genes in recipient cells (`get_expressed_genes()`).
 - Number of PubMed citations next to each ranked EV cargo, based on the bundled `ncitations` data.
 
 ## Using the EV-Net matrices with nichenetr

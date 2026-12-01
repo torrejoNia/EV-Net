@@ -6,7 +6,8 @@
 # Modifications copyright (C) 2024-2026 Estefania Torrejon and the EVNet authors.
 # Changes: identifiers renamed from "ligand" to "EV_cargo"; functions not used by EVNet
 # removed; classification_evaluation_continuous_pred() returns NA scores for constant
-# predictions. See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
+# predictions; gene symbol conversion functions restored (default ortholog table version 2).
+# See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
 #
 # Distributed under the GNU General Public License version 3 (see LICENSE).
 
@@ -323,4 +324,130 @@ get_shortest_path_signaling = function(EV_cargo_oi, signaling_df, signaling_igra
   tfs = EV_cargo_signaling$TF %>% unique()
   sp = igraph::shortest_paths(signaling_igraph, from = EV_cargo_oi, to = tfs, mode ="out")
   tf_nodes = unlist(sp$vpath) %>% names() %>% unique() %>% .[. != EV_cargo_oi] # EV_cargo should not belong to tf nodes
+}
+
+# ---- Gene symbol conversion (adapted from nichenetr 2.2.0, R/supporting_functions.R) ----
+
+# One-to-one human-mouse orthologs, resolving mouse genes with several human matches
+# by keeping the human symbol equal to the upper-case mouse symbol (as in nichenetr)
+one_to_one_orthologs = function(version){
+  if (!version %in% c(1, 2))
+    stop("version should be 1 (geneinfo_human, 2018) or 2 (geneinfo_2022)")
+  geneinfo = if (version == 1) geneinfo_human else geneinfo_2022
+  geneinfo = tidyr::drop_na(geneinfo)
+  n_per_mouse_gene = dplyr::count(dplyr::group_by(geneinfo, symbol_mouse))
+  unambiguous = n_per_mouse_gene$symbol_mouse[n_per_mouse_gene$n < 2]
+  ambiguous = n_per_mouse_gene$symbol_mouse[n_per_mouse_gene$n >= 2]
+  ambiguous_solved = dplyr::filter(geneinfo, symbol_mouse %in% ambiguous, symbol == toupper(symbol_mouse))
+  tidyr::drop_na(dplyr::bind_rows(dplyr::filter(geneinfo, symbol_mouse %in% unambiguous), ambiguous_solved))
+}
+
+#' @title Convert human gene symbols to their mouse one-to-one orthologs
+#'
+#' @description \code{convert_human_to_mouse_symbols} Convert human gene symbols to their mouse one-to-one orthologs.
+#'
+#' @usage
+#' convert_human_to_mouse_symbols(symbols, version = 2)
+#'
+#' @param symbols A character vector of official human gene symbols.
+#' @param version Which human-mouse ortholog table to use: 2 (default), the 2022 table (\code{geneinfo_2022}) that matches the NicheNet v2 networks used to build the EV-Net matrices; or 1, the 2018 table (\code{geneinfo_human}). nichenetr uses version 1 by default.
+#'
+#' @return A character vector of official mouse gene symbols (one-to-one orthologs of the input human gene symbols), named by the input symbols. Symbols without a one-to-one ortholog become \code{NA}.
+#'
+#' @details Adapted from nichenetr 2.2.0. Differences: the default \code{version} is 2 instead of 1, and the code no longer requires dplyr and tidyr to be attached.
+#'
+#' @examples
+#' human_symbols = c("TNF", "IFNG")
+#' mouse_symbols = convert_human_to_mouse_symbols(human_symbols)
+#'
+#' @export
+#'
+convert_human_to_mouse_symbols = function(symbols, version = 2){
+  if (!is.character(symbols))
+    stop("symbols should be a character vector of human gene symbols")
+  orthologs = one_to_one_orthologs(version)
+  humansymbol2mousesymbol = mapper(orthologs, "symbol_mouse", "symbol")
+  humansymbol2mousesymbol[symbols]
+}
+
+#' @title Convert mouse gene symbols to their human one-to-one orthologs
+#'
+#' @description \code{convert_mouse_to_human_symbols} Convert mouse gene symbols to their human one-to-one orthologs.
+#'
+#' @usage
+#' convert_mouse_to_human_symbols(symbols, version = 2)
+#'
+#' @param symbols A character vector of official mouse gene symbols.
+#' @inheritParams convert_human_to_mouse_symbols
+#'
+#' @return A character vector of official human gene symbols (one-to-one orthologs of the input mouse gene symbols), named by the input symbols. Symbols without a one-to-one ortholog become \code{NA}.
+#'
+#' @details Adapted from nichenetr 2.2.0. Differences: the default \code{version} is 2 instead of 1, and the code no longer requires dplyr and tidyr to be attached.
+#'
+#' @examples
+#' mouse_symbols = c("Tnf", "Ifng")
+#' human_symbols = convert_mouse_to_human_symbols(mouse_symbols)
+#'
+#' @export
+#'
+convert_mouse_to_human_symbols = function(symbols, version = 2){
+  if (!is.character(symbols))
+    stop("symbols should be a character vector of mouse gene symbols")
+  orthologs = one_to_one_orthologs(version)
+  mousesymbol2humansymbol = mapper(orthologs, "symbol", "symbol_mouse")
+  mousesymbol2humansymbol[symbols]
+}
+
+#' @title Convert aliases to official gene symbols
+#'
+#' @description \code{convert_alias_to_symbols} Convert gene aliases (e.g. old or alternative names) to official gene symbols.
+#'
+#' @usage
+#' convert_alias_to_symbols(aliases, organism, verbose = TRUE)
+#'
+#' @param aliases A character vector of gene symbols or aliases.
+#' @param organism "mouse" or "human".
+#' @param verbose TRUE or FALSE: report symbols not found in the alias table and the aliases that were converted.
+#'
+#' @return A character vector of official gene symbols, named by the input. Symbols not found in the alias table are kept unchanged.
+#'
+#' @details Adapted from nichenetr 2.2.0. Uses the bundled \code{geneinfo_alias_human} and \code{geneinfo_alias_mouse} tables. Difference: the code no longer requires dplyr to be attached.
+#'
+#' @examples
+#' human_symbols = c("TNF", "IFNG", "IL-15")
+#' official_symbols = convert_alias_to_symbols(human_symbols, organism = "human")
+#'
+#' @export
+#'
+convert_alias_to_symbols = function(aliases, organism, verbose = TRUE){
+  if (!is.character(aliases))
+    stop("aliases should be a character vector of gene symbols")
+  if (!organism %in% c("human", "mouse"))
+    stop("organism should be 'human' or 'mouse'")
+
+  geneinfo_alias = if (organism == "human") geneinfo_alias_human else geneinfo_alias_mouse
+
+  orphan_aliases = setdiff(aliases, geneinfo_alias$alias)
+  if (length(orphan_aliases) > 0){
+    if (verbose == TRUE){
+      print("there are provided symbols that are not in the alias annotation table: ")
+      print(orphan_aliases)
+    }
+    orphan_alias_tbl = tibble::tibble(symbol = orphan_aliases, entrez = NA, alias = orphan_aliases)
+    geneinfo_alias = dplyr::bind_rows(geneinfo_alias, orphan_alias_tbl)
+    if (verbose == TRUE)
+      print("they are added to the alias annotation table, so they don't get lost")
+  }
+  alias2symbol = mapper(geneinfo_alias, "symbol", "alias")
+  converted_symbols = alias2symbol[aliases]
+  changed_aliases = setdiff(aliases, converted_symbols)
+  if (verbose == TRUE){
+    if (length(changed_aliases) == 0){
+      print("all input symbols were official symbols")
+    } else {
+      print("following are the official gene symbols of input aliases: ")
+      print(data.frame(geneinfo_alias[geneinfo_alias$alias %in% changed_aliases, c("symbol", "alias")]))
+    }
+  }
+  return(converted_symbols)
 }

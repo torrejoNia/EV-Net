@@ -7,8 +7,8 @@
 # Changes: identifiers renamed from "ligand" to "EV_cargo"; functions not used by EVNet
 # removed; predict_EV_cargo_activities() reports EV cargo without predicted targets,
 # warns about low AUROC and can add p-values; bootstrap_EV_cargo_activity_analysis() and
-# calculate_p_value_bootstrap() adapted from nichenetr 2.2.0 with the changes described in
-# their help pages. See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
+# calculate_p_value_bootstrap() and get_expressed_genes() adapted from nichenetr 2.2.0 with
+# the changes described in their help pages. See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
 #
 # Distributed under the GNU General Public License version 3 (see LICENSE).
 
@@ -392,3 +392,88 @@ get_weighted_EV_cargo_receptor_links = function(best_upstream_EV_cargo, expresse
 
 }
 
+
+#' @title Determine the expressed genes of a cell type
+#'
+#' @description \code{get_expressed_genes} Returns the genes expressed in the given cell type(s), defined as the genes detected (value > 0) in at least a fraction \code{pct} of their cells. Useful to define the background genes and the expressed interactors of the recipient cells.
+#'
+#' @usage
+#' get_expressed_genes(celltype_oi, object, ...)
+#'
+#' \method{get_expressed_genes}{default}(celltype_oi, object, celltype_annot, pct = 0.1, ...)
+#'
+#' \method{get_expressed_genes}{Seurat}(celltype_oi, object, pct = 0.1, assay_oi = NULL, ...)
+#'
+#' @param celltype_oi Character vector of cell type(s) to consider. For a Seurat object, these must be cell identities from \code{Idents(object)}.
+#' @param object A matrix (dense or sparse) with genes in rows and cells in columns, or a Seurat object.
+#' @param celltype_annot (default method) Vector with the cell type of each column of \code{object}.
+#' @param pct Minimum fraction of cells of the cell type(s) in which a gene must be detected. Default: 0.10. A lower fraction (such as 0.10) suits droplet-based data (e.g. 10X); a higher one suits full-length protocols such as Smart-seq2.
+#' @param assay_oi (Seurat method) Assay to use. Default: \code{NULL}, the default assay of the object.
+#' @param ... (Seurat method) Additional arguments passed to \code{GetAssayData}, e.g. \code{layer = "counts"}. The default layer is "data".
+#'
+#' @return A character vector with the symbols of the expressed genes.
+#'
+#' @details Adapted from \code{nichenetr::get_expressed_genes()} (nichenetr 2.2.0).
+#' Differences: several cell types can be given to the default method, and cells
+#' without annotation (\code{NA}) are ignored (nichenetr compared with \code{==},
+#' which fails in both cases); the Seurat method takes
+#' the object as \code{object}, as the generic does (nichenetr named it
+#' \code{seurat_obj}, so calls by name failed); and the fraction of cells is computed
+#' with \code{Matrix::rowSums()} instead of \code{apply()}, which gives the same genes
+#' without converting sparse matrices to dense ones.
+#'
+#' @examples
+#' \dontrun{
+#' # Seurat object (cell identities set with Idents)
+#' expressed_genes_receiver = get_expressed_genes("Kupffer cell", seurat_obj, pct = 0.10)
+#' # Matrix and a vector of cell type annotations
+#' expressed_genes_receiver = get_expressed_genes("Kupffer cell", counts_matrix,
+#'                                                celltype_annot = cell_types, pct = 0.10)
+#' }
+#'
+#' @export
+#'
+get_expressed_genes = function(celltype_oi, object, ...){
+  UseMethod("get_expressed_genes", object)
+}
+
+# Genes detected in at least a fraction pct of the columns (cells) of exprs_mat
+expressed_in_fraction = function(exprs_mat, pct){
+  fraction = Matrix::rowSums(exprs_mat > 0) / ncol(exprs_mat)
+  names(fraction)[fraction >= pct]
+}
+
+#' @rdname get_expressed_genes
+#' @export
+#'
+get_expressed_genes.default = function(celltype_oi, object, celltype_annot, pct = 0.1, ...){
+  if (length(celltype_annot) != ncol(object))
+    stop("Length of celltype_annot is not equal to the number of cells (columns of object)")
+  if (!all(celltype_oi %in% celltype_annot))
+    stop("One or more cell types in celltype_oi are not in celltype_annot")
+  expressed_in_fraction(object[, celltype_annot %in% celltype_oi, drop = FALSE], pct)
+}
+
+#' @rdname get_expressed_genes
+#' @export
+#'
+get_expressed_genes.Seurat = function(celltype_oi, object, pct = 0.1, assay_oi = NULL, ...){
+  requireNamespace("Seurat")
+  if (is.null(assay_oi)){
+    assay_oi = Seurat::DefaultAssay(object)
+  } else if (!assay_oi %in% Seurat::Assays(object)){
+    stop("assay_oi not found in the Seurat object")
+  }
+  if (assay_oi == "Spatial")
+    warning("The Spatial assay will be used to define expressed genes. If the spatial data is spot-based (mixtures of cells) rather than single-cell resolution, we recommend against using it directly.")
+
+  identities = Seurat::Idents(object)
+  if (!all(celltype_oi %in% unique(identities)))
+    stop("One or more cell types in celltype_oi are not among the Idents of the Seurat object")
+  cells_oi = names(identities)[identities %in% celltype_oi]
+  exprs_mat = Seurat::GetAssayData(object, assay = assay_oi, ...)
+  exprs_mat = exprs_mat[, intersect(colnames(exprs_mat), cells_oi), drop = FALSE]
+  if (length(cells_oi) != ncol(exprs_mat))
+    warning("Not all cells of interest are in the expression matrix.")
+  expressed_in_fraction(exprs_mat, pct)
+}
