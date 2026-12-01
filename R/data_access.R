@@ -107,3 +107,35 @@ load_EV_cargo_target_matrix <- function(organism = c("mouse", "human"),
           " target genes x ", ncol(EV_cargo_target_matrix), " EV cargo.")
   EV_cargo_target_matrix
 }
+
+#' @title Annotate EV cargo with their role and connectivity in the network
+#'
+#' @description \code{annotate_EV_cargo} Returns, for each EV cargo, its role in the
+#' NicheNet v2 prior knowledge networks (ligand, receptor, gene regulator), its number of
+#' links, the evidence behind its gene regulatory links and its number of PubMed
+#' citations. Use it to see why an EV cargo scores high: for example, an EV cargo
+#' annotated as a gene regulator in a single data source can score high through its
+#' own regulatory links rather than through signalling.
+#'
+#' @usage
+#' annotate_EV_cargo(EV_cargo, organism = c("mouse", "human"))
+#'
+#' @param EV_cargo Character vector of EV cargo (gene symbols).
+#' @param organism "mouse" or "human".
+#'
+#' @return A tibble with one row per EV cargo (in the input order) and the columns
+#' described in \code{\link{EV_cargo_annotation_mouse}}. EV cargo that are not in the
+#' networks get \code{NA}.
+#'
+#' @examples
+#' annotate_EV_cargo(c("Scly", "Mtdh", "Ifi35", "Tnf"), organism = "mouse")
+#'
+#' @export
+#'
+annotate_EV_cargo <- function(EV_cargo, organism = c("mouse", "human")) {
+  organism <- match.arg(organism)
+  annotation <- if (organism == "mouse") EVNet::EV_cargo_annotation_mouse else EVNet::EV_cargo_annotation_human
+  out <- annotation[match(EV_cargo, annotation$EV_cargo), ]
+  out$EV_cargo <- EV_cargo
+  out
+}

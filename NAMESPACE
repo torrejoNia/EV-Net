@@ -2,6 +2,7 @@
 
 S3method(get_expressed_genes,Seurat)
 S3method(get_expressed_genes,default)
+export(annotate_EV_cargo)
 export(bootstrap_EV_cargo_activity_analysis)
 export(calculate_p_value_bootstrap)
 export(convert_alias_to_symbols)

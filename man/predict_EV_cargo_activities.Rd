@@ -5,7 +5,8 @@
 \title{Predict activities of EV_cargo in regulating expression of a gene set of interest}
 \usage{
 predict_EV_cargo_activities(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo,
-                            single = TRUE, n_iter = 0, seed = NULL, n_cores = 1, ...)
+                            single = TRUE, n_iter = 0, seed = NULL, n_cores = 1,
+                            annotate = NULL, ...)
 }
 \arguments{
 \item{geneset}{Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo from the interacting cell.}
@@ -24,10 +25,12 @@ predict_EV_cargo_activities(geneset, background_expressed_genes, EV_cargo_target
 
 \item{n_cores}{Number of cores used to compute the p-values (with "mclapply" on Linux and macOS, "parLapply" on Windows). Default: 1.}
 
+\item{annotate}{\code{NULL} (default), "mouse" or "human". If an organism is given, the annotation columns of \code{\link{annotate_EV_cargo}} (role in the network, number of links, evidence behind gene regulatory links, PubMed citations) are added to the output.}
+
 \item{...}{Additional parameters for get_multi_EV_cargo_importances if single = FALSE.}
 }
 \value{
-A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value).
+A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value). With \code{annotate}, also the columns of \code{\link{annotate_EV_cargo}}.
 }
 \description{
 \code{predict_EV_cargo_activities} Predict activities of EV_cargo in regulating expression of a gene set of interest. EV_cargo activities are defined as how well they predict the observed transcriptional response (i.e. gene set) according to the NicheNet model.

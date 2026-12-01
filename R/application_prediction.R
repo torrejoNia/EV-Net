@@ -6,7 +6,7 @@
 # Modifications copyright (C) 2024-2026 Estefania Torrejon and the EVNet authors.
 # Changes: identifiers renamed from "ligand" to "EV_cargo"; functions not used by EVNet
 # removed; predict_EV_cargo_activities() reports EV cargo without predicted targets,
-# warns about low AUROC and can add p-values; bootstrap_EV_cargo_activity_analysis() and
+# warns about low AUROC, can add p-values and network annotation; bootstrap_EV_cargo_activity_analysis() and
 # calculate_p_value_bootstrap() and get_expressed_genes() adapted from nichenetr 2.2.0 with
 # the changes described in their help pages. See NICHENET_DIFFERENCES.md and inst/COPYRIGHTS.
 #
@@ -18,7 +18,8 @@
 #'
 #' @usage
 #' predict_EV_cargo_activities(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo,
-#'                             single = TRUE, n_iter = 0, seed = NULL, n_cores = 1, ...)
+#'                             single = TRUE, n_iter = 0, seed = NULL, n_cores = 1,
+#'                             annotate = NULL, ...)
 #'
 #' @param geneset Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo from the interacting cell.
 #' @param background_expressed_genes Character vector of gene symbols of the background, non-affected, genes (can contain the symbols of the affected genes as well).
@@ -28,9 +29,10 @@
 #' @param n_iter Number of random gene sets used to compute p-values (see \code{\link{bootstrap_EV_cargo_activity_analysis}}). Default: 0, no p-values. Use at least 1000 when p-values are wanted. Only available with \code{single = TRUE}.
 #' @param seed Optional integer seed for the random gene sets, to make the p-values reproducible.
 #' @param n_cores Number of cores used to compute the p-values (with "mclapply" on Linux and macOS, "parLapply" on Windows). Default: 1.
+#' @param annotate \code{NULL} (default), "mouse" or "human". If an organism is given, the annotation columns of \code{\link{annotate_EV_cargo}} (role in the network, number of links, evidence behind gene regulatory links, PubMed citations) are added to the output.
 #' @param ... Additional parameters for get_multi_EV_cargo_importances if single = FALSE.
 #'
-#' @return A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value).
+#' @return A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value). With \code{annotate}, also the columns of \code{\link{annotate_EV_cargo}}.
 #'
 #' @details Some EV cargo have no predicted target genes: their column in the
 #' EV_cargo-target matrix is all zeros (they never reach a gene regulator in the
@@ -60,7 +62,9 @@
 #' @import data.table
 #' @export
 #'
-predict_EV_cargo_activities = function(geneset,background_expressed_genes,EV_cargo_target_matrix, potential_EV_cargo, single = TRUE, n_iter = 0, seed = NULL, n_cores = 1, ...){
+predict_EV_cargo_activities = function(geneset,background_expressed_genes,EV_cargo_target_matrix, potential_EV_cargo, single = TRUE, n_iter = 0, seed = NULL, n_cores = 1, annotate = NULL, ...){
+  if (!is.null(annotate))
+    annotate = match.arg(annotate, c("mouse", "human"))
   if (!is.numeric(n_iter) || length(n_iter) != 1 || n_iter < 0)
     stop("n_iter should be a single number >= 0")
   if (n_iter > 0 && single == FALSE)
@@ -91,6 +95,11 @@ predict_EV_cargo_activities = function(geneset,background_expressed_genes,EV_car
     p_values = calculate_p_value_bootstrap(bootstrap_results, EV_cargo_activities, metric = "aupr_corrected")
     EV_cargo_activities = EV_cargo_activities %>% left_join(p_values %>% select(test_EV_cargo, pval, p_adj), by = "test_EV_cargo")
   }
+
+  # EVNet addition: role and connectivity of each EV cargo in the network
+  if (!is.null(annotate))
+    EV_cargo_activities = EV_cargo_activities %>%
+      left_join(annotate_EV_cargo(EV_cargo_activities$test_EV_cargo, organism = annotate), by = c("test_EV_cargo" = "EV_cargo"))
 
   # EVNet addition: warn when no EV cargo predicts the gene set clearly better than random
   best_auroc = suppressWarnings(max(EV_cargo_activities$auroc, na.rm = TRUE))

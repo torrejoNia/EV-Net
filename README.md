@@ -84,6 +84,25 @@ How both matrices were built is documented in the vignettes *Building
 the EV cargo-target matrix (mouse)* and *(human)* on the [EV-Net
 page](https://torrejonia.github.io/EV-Net/).
 
+## Main functions
+
+A typical analysis follows these steps (the use-case tutorials show each
+of them):
+
+| Step | Function | What it does |
+|----|----|----|
+| 1\. Load the matrix | `load_EV_cargo_target_matrix()` | Downloads (once) and loads the mouse or human EV cargo-target matrix |
+| 2\. Define the recipient genes | `get_expressed_genes()` | Genes expressed in the recipient cell type(s), from a Seurat object or an expression matrix |
+| 3\. Rank the EV cargo | `predict_EV_cargo_activities()` | Scores how well each EV cargo explains the gene set of interest. Optional: p-values from random gene sets (`n_iter`) and network annotation (`annotate`) |
+| 4\. Check why an EV cargo scores high | `annotate_EV_cargo()` | Role in the network (ligand, receptor, gene regulator), number of links, evidence behind its regulatory links, PubMed citations |
+| 5\. Find the target genes | `get_weighted_EV_cargo_target_links()`, `prepare_EV_cargo_target_visualization()`, `make_heatmap_ggplot()` | Predicted target genes of the top EV cargo, as a table and a heatmap |
+| 6\. Follow the signalling path | `get_EV_cargo_signaling_path()`, `diagrammer_format_signaling_graph()`, `infer_supporting_datasources()` | Signalling and regulatory path from an EV cargo to its targets, and the data sources supporting it |
+| Utilities | `convert_mouse_to_human_symbols()`, `convert_human_to_mouse_symbols()`, `convert_alias_to_symbols()` | Convert gene symbols between mouse and human, and aliases to official symbols |
+
+The ranking is relative: EV-Net always ranks the EV cargo you provide.
+Check the AUROC values (0.5 = random) and, if needed, the p-values
+before choosing EV cargo for experimental validation.
+
 ## Docker
 
 A `Dockerfile` is provided that builds an RStudio Server image with all

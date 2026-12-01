@@ -63,6 +63,11 @@ in `R/` starts with a header naming the nichenetr file it comes from.
   (`vignettes/Build_EV_cargo_target_matrix_mouse.Rmd`, `..._human.Rmd`).
 - `load_EV_cargo_target_matrix()`, which downloads either matrix from Zenodo,
   checks it and keeps it in a local cache.
+- `annotate_EV_cargo()` and the bundled tables `EV_cargo_annotation_mouse` and
+  `EV_cargo_annotation_human`: for every EV cargo, its role in the networks (ligand,
+  receptor, gene regulator), its number of links, the type and number of data sources
+  behind its regulatory links, and its PubMed citations. Also available through
+  `predict_EV_cargo_activities(annotate = "mouse")`.
 - EV-focused tutorials (`vignettes/Use_case_*.Rmd`).
 
 ## What was kept, and why
@@ -193,12 +198,6 @@ not include is grouped below.
 | Single-cell ligand activities | `predict_single_cell_ligand_activities()`, `normalize_single_cell_ligand_activities()` | Not used in the EV-Net workflow, which scores EV cargo against a gene set. |
 | Additional visualisations | `make_circos_plot()`, `make_mushroom_plot()`, `make_line_plot()`, `make_ligand_receptor_lfc_plot()` | They are built around sender and receiver cell types. |
 | Popularity-bias analyses | `get_slope_ligand_popularity()`, `get_slope_target_gene_popularity()` | They measure bias across the validation datasets used to build NicheNet. |
-
-## Being restored from nichenetr
-
-The following nichenetr functionality is being added back to EV-Net:
-
-- Number of PubMed citations next to each ranked EV cargo, based on the bundled `ncitations` data.
 
 ## Using the EV-Net matrices with nichenetr
 

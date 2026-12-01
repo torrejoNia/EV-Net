@@ -17,3 +17,5 @@
 ^UC2_manuscript_wording\.md$
 ^revision_results$
 ^\.quarto$
+^data-raw$
+^Methods_networks_wording\.txt$
