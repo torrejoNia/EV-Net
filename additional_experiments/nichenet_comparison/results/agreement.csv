@@ -1,0 +1,3 @@
+"use_case","shared_scored","spearman_aupr_corrected","top10_overlap","evnet_top30_scored_by_nichenet","best_auroc_nichenet","best_auroc_evnet"
+"Use case 1",7,0.892857142857143,7,3,0.544997463734841,0.567427126602785
+"Use case 2",4,0.8,4,3,0.527200594109431,0.53831655806111
