@@ -24,6 +24,8 @@ website:
             text: Use case 2
           - href: vignettes/Use_case_3_Effect_of_MLP29_EVs_on_fibroblasts.html
             text: Use case 3
+          - href: vignettes/Use_case_4_Effect_of_M1_macrophage_EVs_on_melanoma_cells.html
+            text: Use case 4
           - href: vignettes/Build_EV_cargo_target_matrix_mouse.html
             text: Building the matrix (mouse)
           - href: vignettes/Build_EV_cargo_target_matrix_human.html
