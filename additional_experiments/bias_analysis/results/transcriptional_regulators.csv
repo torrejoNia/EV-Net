@@ -1,3 +1,0 @@
-"use_case","n_cargo","n_regulators","median_aupr_corrected_regulators","median_aupr_corrected_others","wilcoxon_p","regulators_in_top30","expected_in_top30","single_source_regulators_in_top30"
-"Use case 1",275,73,0.00831555812053807,0.00841014738163126,0.47237998997946,14,8,6
-"Use case 2",34,12,0.00192077749424319,0.00106331790358996,0.191316701158981,10,10.6,6

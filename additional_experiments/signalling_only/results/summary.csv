@@ -1,3 +1,5 @@
 "use_case","n_cargo","n_transcriptional_regulators","tutorial_scores_reproduced","spearman_rank_all","top10_kept","top10_regulators_before","top10_regulators_after","best_auroc_signalling_only"
-"Use case 1",275,73,TRUE,0.969247280805516,9,4,4,0.575070158558772
-"Use case 2",34,12,FALSE,0.919022154316272,9,6,6,0.538349204996339
+"Use case 1",491,149,TRUE,0.983332640591878,10,3,3,0.575070158558772
+"Use case 2",34,12,TRUE,0.919022154316272,9,6,6,0.538349204996339
+"Use case 3",42,14,TRUE,0.927072360424601,9,3,4,0.563417129140431
+"Use case 4",69,31,TRUE,0.934088417975886,8,9,10,0.752409157487555
