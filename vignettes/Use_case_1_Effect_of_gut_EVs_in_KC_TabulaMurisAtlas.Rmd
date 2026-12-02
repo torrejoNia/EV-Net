@@ -1,16 +1,14 @@
 ---
 title: "Use case 1: Effect of gut EVs in Kupffer cells (Tabula Muris)"
 author: "Estefania"
-date: "2025-03-10"
+date: "2026-12-02"
 output: md_document
 always_allow_html: true
 ---
 
 ```{r setup, include=FALSE}
-r_files <- list.files("../R", pattern = "\\.R$", full.names = TRUE)
-lapply(r_files, source)
-
-knitr::opts_chunk$set(echo = TRUE, fig.path='figures/', message=FALSE)
+knitr::opts_chunk$set(echo = TRUE, fig.path = 'figures/use_case_1-', dev = c('png', 'pdf'), dpi = 300,
+                      message = FALSE, warning = FALSE)
 ```
 
 We applied EV-Net to investigate the impact of gut-derived EV cargo from a prediabetic mouse model on the liver-resident macrophages, Kupffer cells, as the recipient tissue of interest. We focused on genes that are upregulated in Kupffer cells compared to hepatocytes.
@@ -98,11 +96,11 @@ head(lr_network)
 
 ### 6. Download and load the EV-Net EV_cargo_target_matrix 
 
-**Download it from https://zenodo.org/records/15019664/files/EV_cargo_target_matrix.rds and load it into your R environment.**
+`load_EV_cargo_target_matrix()` downloads the matrix from Zenodo the first time and loads it.
 
 ```{r}
-EV_cargo_target_matrix <- readRDS("~/your_folder_name/EV_cargo_target_matrix.rds")
-#Replace file path with the path in which you stored the EV_cargo_target_matrix rds file
+cache_dir <- Sys.getenv("EVNET_CACHE", tools::R_user_dir("EVNet", which = "cache"))
+EV_cargo_target_matrix <- load_EV_cargo_target_matrix("mouse", cache_dir = cache_dir)
 ```
 
 
@@ -173,11 +171,14 @@ gc()
 
 ### 10. Load the differentially abundant prediabetic EV cargo
 
-We selected EVs proteins after a differential abundance analysis by an empirical Bayes moderated t-test implemented in limma (Ritchie et al., 2015). Specifically, proteins with a p-value < 0.1 and a log fold change > 1 corresponding to the most abundant in the prediabetic condition. These filtered prediabeteic EV cargo will be used to assess their regulatory potential on the Kupffer cells.
+The EV cargo are taken from the differential abundance analysis of the gut EV proteome by Ferreira et al. (2022, *J. Proteome Res.* 21:910–920), an empirical Bayes moderated t-test implemented in limma (Ritchie et al., 2015) comparing EVs from mice fed a high-fat diet (HFD, prediabetic) with EVs from mice fed a normal chow diet (NCD). We keep the proteins more abundant in the HFD group (log fold change > 0) with an adjusted p-value < 0.05. The file `prediabetic_gut_EV_cargo_Ferreira2022.csv`, distributed with EVNet, contains these 548 proteins (gene symbol, log fold change, p-value and adjusted p-value); how the data were obtained is described in `inst/extdata/README.md`. These prediabetic EV cargo will be used to assess their regulatory potential on the Kupffer cells.
 
 ```{r}
-prediabetic_EV_cargo <- readRDS(url("https://zenodo.org/record/17041035/files/prediabetic_EV_cargo.rds"))
-
+prediabetic_EV_cargo_table <- read.csv(system.file("extdata", "prediabetic_gut_EV_cargo_Ferreira2022.csv", package = "EVNet"))
+nrow(prediabetic_EV_cargo_table)
+head(prediabetic_EV_cargo_table)
+c(all_HFD_higher = all(prediabetic_EV_cargo_table$logFC > 0), all_adj_p_below_0.05 = all(prediabetic_EV_cargo_table$adj_pvalue < 0.05))
+prediabetic_EV_cargo <- unique(prediabetic_EV_cargo_table$gene_symbol)
 ```
 
 ### 11. Get list of EV_cargo
@@ -186,6 +187,7 @@ The final set of EV cargo is obtained by selecting proteins that are present in 
 
 ```{r}
 EV_cargo <- intersect(potential_EV_cargo, prediabetic_EV_cargo)
+length(EV_cargo)
 ```
 
 ### 12. Define the gene set of interest
@@ -221,12 +223,19 @@ background_expressed_genes <- expressed_genes_receiver %>% .[. %in% rownames(EV_
 EV_cargo_activities <- predict_EV_cargo_activities(geneset = geneset_oi,
                                                background_expressed_genes = background_expressed_genes,
                                                EV_cargo_target_matrix = EV_cargo_target_matrix,
-                                               potential_EV_cargo = EV_cargo)
+                                               potential_EV_cargo = EV_cargo,
+                                               annotate = "mouse")
 
 EV_cargo_activities <- EV_cargo_activities %>% arrange(-aupr_corrected) %>% mutate(rank = rank(desc(aupr_corrected)))
-EV_cargo_activities
 
+EV_cargo_activities %>%
+  select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, is_ligand, is_receptor,
+         is_transcriptional_regulator, gr_out_degree, main_regulatory_source) %>%
+  mutate(across(c(auroc, aupr, aupr_corrected), ~ round(.x, 4))) %>%
+  head(10)
 ```
+
+With `annotate = "mouse"`, `predict_EV_cargo_activities()` adds a description of each EV cargo's position in the networks (see `?annotate_EV_cargo`). An EV cargo annotated as a transcriptional regulator (`is_transcriptional_regulator`) passes part of its score directly to its own target genes, so its score depends on the evidence behind those links (`n_regulatory_sources`, `main_regulatory_source`). In this use case, the four top-ranked EV cargo (Dph1, Plac8, Paip1 and Psmd5) are not transcriptional regulators: they score only through signalling. Scly, in contrast, is annotated as a transcriptional regulator with `r EV_cargo_activities$gr_out_degree[EV_cargo_activities$test_EV_cargo == "Scly"]` target genes, all from a single ChIP-derived data source (`r EV_cargo_activities$main_regulatory_source[EV_cargo_activities$test_EV_cargo == "Scly"]`). Such links are worth checking in the literature before choosing an EV cargo for validation.
 
 #### Interpreting the EV cargo activity scores
 
@@ -244,7 +253,7 @@ Keep in mind:
 - **Before choosing EV cargo for experimental validation,** combine the scores with the predicted target genes and signalling paths shown below, the abundance of the EV cargo, and the literature.
 
 ```{r, eval = FALSE}
-# Optional: p-values from 1,000 random gene sets (about 1.3 hours with 4 cores for this use case)
+# Optional: p-values from 1,000 random gene sets (about 2.3 hours with 4 cores for this use case)
 EV_cargo_activities_pval <- predict_EV_cargo_activities(geneset = geneset_oi,
                                                         background_expressed_genes = background_expressed_genes,
                                                         EV_cargo_target_matrix = EV_cargo_target_matrix,
@@ -252,7 +261,7 @@ EV_cargo_activities_pval <- predict_EV_cargo_activities(geneset = geneset_oi,
                                                         n_iter = 1000, seed = 1, n_cores = 4)
 ```
 
-In this use case, the highest AUROC is 0.567 (Scly), so the warning is shown. With 1,000 random gene sets (`seed = 1`), 162 of the 275 EV cargo have an adjusted p-value below 0.05, including Scly (adjusted p = 0.003). With 1,157 genes, the Kupffer cell gene set is better explained by most EV cargo than random gene sets of the same size, so here the p-values mainly describe the gene set; the ranking is what distinguishes the EV cargo.
+In this use case, the highest AUROC is `r round(max(EV_cargo_activities$auroc, na.rm = TRUE), 3)` (`r EV_cargo_activities$test_EV_cargo[which.max(EV_cargo_activities$auroc)]`), so the warning is shown. With 1,000 random gene sets (`seed = 1`), 284 of the 490 EV cargo with predicted target genes have an adjusted p-value below 0.05, including Scly (adjusted p = 0.003). With 1,157 genes, the Kupffer cell gene set is better explained by most EV cargo than random gene sets of the same size, so here the p-values mainly describe the gene set; the ranking is what distinguishes the EV cargo.
 
 ### 15. We can visualize the EV cargo activity measure (AUPR) of these top-ranked EV cargo
 > **Note:** We have selected the top 30 `best_upstream_EV_cargo` but this number can be changed.
@@ -303,7 +312,7 @@ target_genes_heatmap
 ```
 
 Save plot (optional)
-```{r}
+```{r, eval = FALSE}
 png("target_genes_heatmap_prediabetic_EV_cargo_target_matrix_newHyper.png", res = 300, width = 5600, height = 2000)
 print(target_genes_heatmap)
 ```
@@ -321,14 +330,24 @@ gr_network <- readRDS(url("https://zenodo.org/records/7074291/files/gr_network_m
 
 Infer EV_cargo-to-target signaling paths
 
+`get_EV_cargo_signaling_path()` needs the EV cargo-to-regulator matrix, loaded with `load_EV_cargo_tf_matrix()`. Because the recipient cells are the Kupffer cells, its rows are restricted to the genes detected in at least 10% of Kupffer cells (plus the EV cargo), so that only transcriptional regulators expressed in Kupffer cells are selected.
+
 ```{r}
 EV_cargo_oi <- "Scly"
 targets_oi <- c("Zeb2", "Foxo1")
 
+# Genes detected in at least 10% of Kupffer cells (cells_type_1 and data_matrix from step 7)
+genes_expressed_kupffer <- rownames(data_matrix)[rowMeans(data_matrix[, cells_type_1] > 0) >= 0.10]
+length(genes_expressed_kupffer)
+
+EV_cargo_tf_matrix <- load_EV_cargo_tf_matrix("mouse", cache_dir = cache_dir)
+EV_cargo_tf_matrix <- EV_cargo_tf_matrix[rownames(EV_cargo_tf_matrix) %in% c(genes_expressed_kupffer, EV_cargo_oi),
+                                         EV_cargo_oi, drop = FALSE]
+
 active_signaling_network <- get_EV_cargo_signaling_path(EV_cargo_all = EV_cargo_oi,
                                                       targets_all = targets_oi, 
                                                       weighted_networks = weighted_networks,
-                                                      EV_cargo_tf_matrix = EV_cargo_target_matrix,
+                                                      EV_cargo_tf_matrix = EV_cargo_tf_matrix,
                                                       top_n_regulators = 4,
                                                       minmax_scaling = TRUE) 
 
@@ -337,6 +356,7 @@ graph_min_max <- diagrammer_format_signaling_graph(signaling_graph_list = active
                                                    EV_cargo_all = EV_cargo_oi, targets_all = targets_oi,
                                                    sig_color = "indianred", gr_color = "steelblue")
 
+active_signaling_network$gr %>% select(from, to)   # gene regulatory interactions
 DiagrammeR::render_graph(graph_min_max, layout = "tree")
 
 # To export/draw the svg, you need to install DiagrammeRsvg
