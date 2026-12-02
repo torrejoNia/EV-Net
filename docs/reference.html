@@ -133,12 +133,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-vignettes">    
         <li>
+    <a class="dropdown-item" href="./vignettes/How_EV-Net_works.html">
+ <span class="dropdown-text">How EV-Net works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./vignettes/Use_case_1_Effect_of_gut_EVs_in_KC_TabulaMurisAtlas.html">
  <span class="dropdown-text">Use case 1</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./vignettes/Use_case_2_Effect_of_LPC_treated_microglia_EVs_on_microglia.html">
  <span class="dropdown-text">Use case 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Use_case_3_Effect_of_MLP29_EVs_on_fibroblasts.html">
+ <span class="dropdown-text">Use case 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Use_case_4_Effect_of_M1_macrophage_EVs_on_melanoma_cells.html">
+ <span class="dropdown-text">Use case 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Build_EV_cargo_target_matrix_mouse.html">
+ <span class="dropdown-text">Building the matrix (mouse)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Build_EV_cargo_target_matrix_human.html">
+ <span class="dropdown-text">Building the matrix (human)</span></a>
   </li>  
     </ul>
   </li>
@@ -217,8 +237,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>lr_network</code>: A data frame / tibble containing ligand-receptor interactions (required columns: from, to, source)</li>
 <li><code>sig_network</code>: A data frame / tibble containing signaling interactions (required columns: from, to, source)</li>
 <li><code>gr_network</code>: A data frame / tibble containing gene regulatory interactions (required columns: from, to, source)</li>
-<li><code>source_weights_df</code>: A data frame / tibble containing the weights associated to each individual data source. Sources with higher weights will contribute more to the final model performance (required columns: source, weight). Note that only interactions described by sources included here, will be retained during model construction.</li>
-<li><code>n_output_networks</code>: The number of output networks to return: 2 (ligand-signaling and gene regulatory; default) or 3 (ligand-receptor, signaling and gene regulatory).</li>
 </ul>
 </section>
 <section id="value" class="level2">
@@ -227,14 +245,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="examples" class="level2">
 <h2 class="anchored" data-anchor-id="examples">Examples</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">construct_weighted_networks</span>(lr_network, sig_network, gr_network,source_weights_df)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="fu">c</span>(<span class="st">"IL4"</span>,<span class="st">"IL13"</span>))</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">=</span> <span class="fu">construct_EV_cargo_tf_matrix</span>(weighted_networks, EV_cargo, <span class="at">ltf_cutoff =</span> <span class="fl">0.99</span>, <span class="at">algorithm =</span> <span class="st">"PPR"</span>, <span class="at">damping_factor =</span> <span class="fl">0.5</span>,<span class="at">EV_cargo_as_cols =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>all_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"BMP2"</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>all_targets <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HEY1"</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>top_n_regulators <span class="ot">=</span> <span class="dv">2</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_signaling_list <span class="ot">=</span> <span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>data_source_info_network <span class="ot">=</span> <span class="fu">infer_supporting_datasources</span>(EV_cargo_target_signaling_list, lr_network, sig_network, gr_network)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">readRDS</span>(<span class="fu">url</span>(<span class="st">"https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final.rds"</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># EV cargo-TF matrix (EV cargo in columns): t(ltf_matrix) from the vignette</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "Building the EV cargo-target matrix"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">=</span> <span class="fu">t</span>(ltf_matrix)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>all_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"BMP2"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>all_targets <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HEY1"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>top_n_regulators <span class="ot">=</span> <span class="dv">2</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_signaling_list <span class="ot">=</span> <span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>zenodo <span class="ot">=</span> <span class="st">"https://zenodo.org/records/7074291/files/"</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>lr_network <span class="ot">=</span> <span class="fu">readRDS</span>(<span class="fu">url</span>(<span class="fu">paste0</span>(zenodo, <span class="st">"lr_network_human_21122021.rds"</span>)))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>sig_network <span class="ot">=</span> <span class="fu">readRDS</span>(<span class="fu">url</span>(<span class="fu">paste0</span>(zenodo, <span class="st">"signaling_network_human_21122021.rds"</span>)))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>gr_network <span class="ot">=</span> <span class="fu">readRDS</span>(<span class="fu">url</span>(<span class="fu">paste0</span>(zenodo, <span class="st">"gr_network_human_21122021.rds"</span>)))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>data_source_info_network <span class="ot">=</span> <span class="fu">infer_supporting_datasources</span>(EV_cargo_target_signaling_list, lr_network, sig_network, gr_network)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="make_heatmap_ggplot" class="level1">
@@ -278,10 +301,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="examples-1" class="level2">
 <h2 class="anchored" data-anchor-id="examples-1">Examples</h2>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">construct_weighted_networks</span>(lr_network, sig_network, gr_network,source_weights_df)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="fu">c</span>(<span class="st">"IL4"</span>,<span class="st">"IL13"</span>))</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">construct_EV_cargo_target_matrix</span>(weighted_networks, EV_cargo, <span class="at">ltf_cutoff =</span> <span class="fl">0.99</span>, <span class="at">algorithm =</span> <span class="st">"PPR"</span>, <span class="at">damping_factor =</span> <span class="fl">0.5</span>,<span class="at">EV_cargo_as_cols =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">make_heatmap_ggplot</span>(EV_cargo_target_matrix[<span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>,] <span class="sc">%&gt;%</span> <span class="fu">t</span>(), <span class="at">y_name =</span> <span class="st">"EV_cargo"</span>, <span class="at">x_name =</span> <span class="st">"target"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">load_EV_cargo_target_matrix</span>(<span class="at">organism =</span> <span class="st">"human"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">make_heatmap_ggplot</span>(EV_cargo_target_matrix[<span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>,] <span class="sc">%&gt;%</span> <span class="fu">t</span>(), <span class="at">y_name =</span> <span class="st">"EV_cargo"</span>, <span class="at">x_name =</span> <span class="st">"target"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="diagrammer_format_signaling_graph" class="level1">
@@ -319,15 +340,57 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="examples-2" class="level2">
 <h2 class="anchored" data-anchor-id="examples-2">Examples</h2>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">construct_weighted_networks</span>(lr_network, sig_network, gr_network,source_weights_df)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="fu">c</span>(<span class="st">"IL4"</span>,<span class="st">"IL13"</span>))</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">=</span> <span class="fu">construct_EV_cargo_tf_matrix</span>(weighted_networks, EV_cargo, <span class="at">ltf_cutoff =</span> <span class="fl">0.99</span>, <span class="at">algorithm =</span> <span class="st">"PPR"</span>, <span class="at">damping_factor =</span> <span class="fl">0.5</span>,<span class="at">EV_cargo_as_cols =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>all_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"BMP2"</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>all_targets <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HEY1"</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>top_n_regulators <span class="ot">=</span> <span class="dv">2</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_signaling_list <span class="ot">=</span> <span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">=</span> <span class="fu">diagrammer_format_signaling_graph</span>(EV_cargo_target_signaling_list, all_EV_cargo,all_targets)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># DiagrammeR::render_graph(graph, layout = "tree")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">readRDS</span>(<span class="fu">url</span>(<span class="st">"https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final.rds"</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># EV cargo-TF matrix (EV cargo in columns): t(ltf_matrix) from the vignette</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "Building the EV cargo-target matrix"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">=</span> <span class="fu">t</span>(ltf_matrix)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>all_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"BMP2"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>all_targets <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HEY1"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>top_n_regulators <span class="ot">=</span> <span class="dv">2</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_signaling_list <span class="ot">=</span> <span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">=</span> <span class="fu">diagrammer_format_signaling_graph</span>(EV_cargo_target_signaling_list, all_EV_cargo,all_targets)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># DiagrammeR::render_graph(graph, layout = "tree")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="convert_alias_to_symbols" class="level1">
+<h1>convert_alias_to_symbols</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="convert-aliases-to-official-gene-symbols" class="level1">
+<h1>Convert aliases to official gene symbols</h1>
+<section id="description-3" class="level2">
+<h2 class="anchored" data-anchor-id="description-3">Description</h2>
+<p><code>convert_alias_to_symbols</code> Convert gene aliases (e.g.&nbsp;old or alternative names) to official gene symbols.</p>
+</section>
+<section id="usage-3" class="level2">
+<h2 class="anchored" data-anchor-id="usage-3">Usage</h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">convert_alias_to_symbols</span>(aliases, organism, <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-3" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-3">Arguments</h2>
+<ul>
+<li><code>aliases</code>: A character vector of gene symbols or aliases.</li>
+<li><code>organism</code>: “mouse” or “human”.</li>
+<li><code>verbose</code>: TRUE or FALSE: report symbols not found in the alias table and the aliases that were converted.</li>
+</ul>
+</section>
+<section id="details" class="level2">
+<h2 class="anchored" data-anchor-id="details">Details</h2>
+<p>Adapted from nichenetr 2.2.0. Uses the bundled <code>geneinfo_alias_human</code> and <code>geneinfo_alias_mouse</code> tables. Difference: the code no longer requires dplyr to be attached.</p>
+</section>
+<section id="value-3" class="level2">
+<h2 class="anchored" data-anchor-id="value-3">Value</h2>
+<p>A character vector of official gene symbols, named by the input. Symbols not found in the alias table are kept unchanged.</p>
+</section>
+<section id="examples-3" class="level2">
+<h2 class="anchored" data-anchor-id="examples-3">Examples</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>human_symbols <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"TNF"</span>, <span class="st">"IFNG"</span>, <span class="st">"IL-15"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>official_symbols <span class="ot">=</span> <span class="fu">convert_alias_to_symbols</span>(human_symbols, <span class="at">organism =</span> <span class="st">"human"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="get_ev_cargo_signaling_path" class="level1">
@@ -341,18 +404,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="get-ev_cargo-target-signaling-paths-between-ev_cargos-and-target-genes-of-interest" class="level1">
 <h1>Get EV_cargo-target signaling paths between EV_cargo(s) and target gene(s) of interest</h1>
-<section id="description-3" class="level2">
-<h2 class="anchored" data-anchor-id="description-3">Description</h2>
+<section id="description-4" class="level2">
+<h2 class="anchored" data-anchor-id="description-4">Description</h2>
 <p><code>get_EV_cargo_signaling_path</code> Extract possible signaling paths between a EV_cargo and target gene of interest. The most highly weighted path(s) will be extracted.</p>
 </section>
-<section id="usage-3" class="level2">
-<h2 class="anchored" data-anchor-id="usage-3">Usage</h2>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix, EV_cargo_all, targets_all, <span class="at">top_n_regulators =</span> <span class="dv">4</span>, weighted_networks, <span class="at">EV_cargo_position =</span> <span class="st">"cols"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="usage-4" class="level2">
+<h2 class="anchored" data-anchor-id="usage-4">Usage</h2>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix, EV_cargo_all, targets_all, <span class="at">top_n_regulators =</span> <span class="dv">4</span>, weighted_networks, <span class="at">EV_cargo_position =</span> <span class="st">"cols"</span>, <span class="at">minmax_scaling =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
-<section id="arguments-3" class="level2">
-<h2 class="anchored" data-anchor-id="arguments-3">Arguments</h2>
+<section id="arguments-4" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-4">Arguments</h2>
 <ul>
-<li><code>EV_cargo_tf_matrix</code>: A matrix of EV_cargo-regulator probability scores</li>
+<li><code>EV_cargo_tf_matrix</code>: A matrix (dense or sparse) of EV_cargo-to-regulator scores, with regulators in rows and EV_cargo in columns: the propagation scores of each EV_cargo through the ligand-signalling network after <code>ltf_cutoff</code> (not the EV cargo-target matrix).</li>
 <li><code>EV_cargo_all</code>: A character vector of one or more EV_cargo of interest</li>
 <li><code>targets_all</code>: A character vector of one or more target genes of interest</li>
 <li><code>top_n_regulators</code>: The number of top regulators that should be included in the EV_cargo-target signaling network. Top regulators are regulators that score both high for being upstream of the target gene(s) and high for being downstream of the EV_cargo. Default: 4.</li>
@@ -361,19 +424,135 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>minmax_scaling</code>: Indicate whether the weights of both dataframes should be min-max scaled between 0.75 and 1. Default: FALSE.</li>
 </ul>
 </section>
-<section id="value-3" class="level2">
-<h2 class="anchored" data-anchor-id="value-3">Value</h2>
+<section id="value-4" class="level2">
+<h2 class="anchored" data-anchor-id="value-4">Value</h2>
 <p>A list containing 2 elements (sig and gr): the integrated weighted EV_cargo-signaling and gene regulatory networks data frame / tibble format with columns: from, to, weight</p>
 </section>
-<section id="examples-3" class="level2">
-<h2 class="anchored" data-anchor-id="examples-3">Examples</h2>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">construct_weighted_networks</span>(lr_network, sig_network, gr_network,source_weights_df)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="fu">c</span>(<span class="st">"IL4"</span>,<span class="st">"IL13"</span>))</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">=</span> <span class="fu">construct_EV_cargo_tf_matrix</span>(weighted_networks, EV_cargo, <span class="at">ltf_cutoff =</span> <span class="fl">0.99</span>, <span class="at">algorithm =</span> <span class="st">"PPR"</span>, <span class="at">damping_factor =</span> <span class="fl">0.5</span>,<span class="at">EV_cargo_as_cols =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>all_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"BMP2"</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>all_targets <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HEY1"</span>)</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>top_n_regulators <span class="ot">=</span> <span class="dv">2</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_signaling_list <span class="ot">=</span> <span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="examples-4" class="level2">
+<h2 class="anchored" data-anchor-id="examples-4">Examples</h2>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">readRDS</span>(<span class="fu">url</span>(<span class="st">"https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final.rds"</span>))</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># EV cargo-TF matrix (EV cargo in columns): t(ltf_matrix) from the vignette</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "Building the EV cargo-target matrix"</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">=</span> <span class="fu">t</span>(ltf_matrix)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>all_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"BMP2"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>all_targets <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HEY1"</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>top_n_regulators <span class="ot">=</span> <span class="dv">2</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_signaling_list <span class="ot">=</span> <span class="fu">get_EV_cargo_signaling_path</span>(EV_cargo_tf_matrix,all_EV_cargo,all_targets,top_n_regulators,weighted_networks)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="annotate_ev_cargo" class="level1">
+<h1>annotate_EV_cargo</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="annotate-ev-cargo-with-their-role-and-connectivity-in-the-network" class="level1">
+<h1>Annotate EV cargo with their role and connectivity in the network</h1>
+<section id="description-5" class="level2">
+<h2 class="anchored" data-anchor-id="description-5">Description</h2>
+<p><code>annotate_EV_cargo</code> Returns, for each EV cargo, its role in the NicheNet v2 prior knowledge networks (ligand, receptor, transcriptional regulator), its number of links, the evidence behind its gene regulatory links and its number of PubMed citations. Use it to see why an EV cargo scores high: for example, an EV cargo annotated as a transcriptional regulator in a single data source can score high through its own regulatory links rather than through signalling.</p>
+</section>
+<section id="usage-5" class="level2">
+<h2 class="anchored" data-anchor-id="usage-5">Usage</h2>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">annotate_EV_cargo</span>(EV_cargo, <span class="at">organism =</span> <span class="fu">c</span>(<span class="st">"mouse"</span>, <span class="st">"human"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-5" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-5">Arguments</h2>
+<ul>
+<li><code>EV_cargo</code>: Character vector of EV cargo (gene symbols).</li>
+<li><code>organism</code>: “mouse” or “human”.</li>
+</ul>
+</section>
+<section id="value-5" class="level2">
+<h2 class="anchored" data-anchor-id="value-5">Value</h2>
+<p>A tibble with one row per EV cargo (in the input order) and the columns described in <code>[EV_cargo_annotation_mouse](EV_cargo_annotation_mouse)</code>. EV cargo that are not in the networks get <code>NA</code>.</p>
+</section>
+<section id="examples-5" class="level2">
+<h2 class="anchored" data-anchor-id="examples-5">Examples</h2>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">annotate_EV_cargo</span>(<span class="fu">c</span>(<span class="st">"Scly"</span>, <span class="st">"Mtdh"</span>, <span class="st">"Ifi35"</span>, <span class="st">"Tnf"</span>), <span class="at">organism =</span> <span class="st">"mouse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="calculate_p_value_bootstrap" class="level1">
+<h1>calculate_p_value_bootstrap</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="calculate-ev_cargo-p-values-from-the-random-gene-set-analysis" class="level1">
+<h1>Calculate EV_cargo p-values from the random gene set analysis</h1>
+<section id="description-6" class="level2">
+<h2 class="anchored" data-anchor-id="description-6">Description</h2>
+<p><code>calculate_p_value_bootstrap</code> For each EV_cargo, compares its activity score for the gene set of interest with its scores for the random gene sets of <code>[bootstrap_EV_cargo_activity_analysis](bootstrap_EV_cargo_activity_analysis)</code>.</p>
+</section>
+<section id="usage-6" class="level2">
+<h2 class="anchored" data-anchor-id="usage-6">Usage</h2>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">calculate_p_value_bootstrap</span>(bootstrap_results, EV_cargo_activities, <span class="at">metric =</span> <span class="st">"aupr_corrected"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-6" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-6">Arguments</h2>
+<ul>
+<li><code>bootstrap_results</code>: Output of <code>[bootstrap_EV_cargo_activity_analysis](bootstrap_EV_cargo_activity_analysis)</code>.</li>
+<li><code>EV_cargo_activities</code>: Output of <code>[predict_EV_cargo_activities](predict_EV_cargo_activities)</code>.</li>
+<li><code>metric</code>: Activity score to use. Default: “aupr_corrected”.</li>
+</ul>
+</section>
+<section id="details-1" class="level2">
+<h2 class="anchored" data-anchor-id="details-1">Details</h2>
+<p>Adapted from <code>nichenetr::calculate_p_value_bootstrap()</code>, which computes <code>total / n_iter</code> and counts only strictly higher random scores. That can return p = 0, which is not a valid p-value for a finite number of random gene sets. EV-Net uses the standard empirical p-value (total + 1) / (n_iter + 1), counts ties as at least as extreme, and adds the adjusted p-value.</p>
+</section>
+<section id="value-6" class="level2">
+<h2 class="anchored" data-anchor-id="value-6">Value</h2>
+<p>A tibble with columns $test_EV_cargo; $total, the number of random gene sets with a score equal to or higher than the observed score; $pval, the empirical p-value (total + 1) / (n_iter + 1); and $p_adj, the Benjamini-Hochberg adjusted p-value across EV_cargo. EV_cargo without predicted targets get NA.</p>
+</section>
+<section id="examples-6" class="level2">
+<h2 class="anchored" data-anchor-id="examples-6">Examples</h2>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>p_values <span class="ot">=</span> <span class="fu">calculate_p_value_bootstrap</span>(bootstrap_results, EV_cargo_activities, <span class="at">metric =</span> <span class="st">"aupr_corrected"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="convert_human_to_mouse_symbols" class="level1">
+<h1>convert_human_to_mouse_symbols</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="convert-human-gene-symbols-to-their-mouse-one-to-one-orthologs" class="level1">
+<h1>Convert human gene symbols to their mouse one-to-one orthologs</h1>
+<section id="description-7" class="level2">
+<h2 class="anchored" data-anchor-id="description-7">Description</h2>
+<p><code>convert_human_to_mouse_symbols</code> Convert human gene symbols to their mouse one-to-one orthologs.</p>
+</section>
+<section id="usage-7" class="level2">
+<h2 class="anchored" data-anchor-id="usage-7">Usage</h2>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">convert_human_to_mouse_symbols</span>(symbols, <span class="at">version =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-7" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-7">Arguments</h2>
+<ul>
+<li><code>symbols</code>: A character vector of official human gene symbols.</li>
+<li><code>version</code>: Which human-mouse ortholog table to use: 2 (default), the 2022 table (<code>geneinfo_2022</code>) that matches the NicheNet v2 networks used to build the EV-Net matrices; or 1, the 2018 table (<code>geneinfo_human</code>). nichenetr uses version 1 by default.</li>
+</ul>
+</section>
+<section id="details-2" class="level2">
+<h2 class="anchored" data-anchor-id="details-2">Details</h2>
+<p>Adapted from nichenetr 2.2.0. Differences: the default <code>version</code> is 2 instead of 1, and the code no longer requires dplyr and tidyr to be attached.</p>
+</section>
+<section id="value-7" class="level2">
+<h2 class="anchored" data-anchor-id="value-7">Value</h2>
+<p>A character vector of official mouse gene symbols (one-to-one orthologs of the input human gene symbols), named by the input symbols. Symbols without a one-to-one ortholog become <code>NA</code>.</p>
+</section>
+<section id="examples-7" class="level2">
+<h2 class="anchored" data-anchor-id="examples-7">Examples</h2>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>human_symbols <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"TNF"</span>, <span class="st">"IFNG"</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>mouse_symbols <span class="ot">=</span> <span class="fu">convert_human_to_mouse_symbols</span>(human_symbols)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="predict_ev_cargo_activities" class="level1">
@@ -387,38 +566,99 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="predict-activities-of-ev_cargo-in-regulating-expression-of-a-gene-set-of-interest" class="level1">
 <h1>Predict activities of EV_cargo in regulating expression of a gene set of interest</h1>
-<section id="description-4" class="level2">
-<h2 class="anchored" data-anchor-id="description-4">Description</h2>
-<p><code>predict_EV_cargo_activities</code> Predict activities of EV_cargo in regulating expression of a gene set of interest. Ligand activities are defined as how well they predict the observed transcriptional response (i.e.&nbsp;gene set) according to the NicheNet model.</p>
+<section id="description-8" class="level2">
+<h2 class="anchored" data-anchor-id="description-8">Description</h2>
+<p><code>predict_EV_cargo_activities</code> Predict activities of EV_cargo in regulating expression of a gene set of interest. EV_cargo activities are defined as how well they predict the observed transcriptional response (i.e.&nbsp;gene set) according to the NicheNet model.</p>
 </section>
-<section id="usage-4" class="level2">
-<h2 class="anchored" data-anchor-id="usage-4">Usage</h2>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict_EV_cargo_activities</span>(geneset, background_expressed_genes,EV_cargo_target_matrix, potential_EV_cargo, <span class="at">single =</span> <span class="cn">TRUE</span>,...)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="usage-8" class="level2">
+<h2 class="anchored" data-anchor-id="usage-8">Usage</h2>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict_EV_cargo_activities</span>(geneset, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo,</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">single =</span> <span class="cn">TRUE</span>, <span class="at">n_iter =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="cn">NULL</span>, <span class="at">n_cores =</span> <span class="dv">1</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">annotate =</span> <span class="cn">NULL</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
-<section id="arguments-4" class="level2">
-<h2 class="anchored" data-anchor-id="arguments-4">Arguments</h2>
+<section id="arguments-8" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-8">Arguments</h2>
 <ul>
 <li><code>geneset</code>: Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo from the interacting cell.</li>
 <li><code>background_expressed_genes</code>: Character vector of gene symbols of the background, non-affected, genes (can contain the symbols of the affected genes as well).</li>
 <li><code>EV_cargo_target_matrix</code>: The NicheNet EV_cargo-target matrix denoting regulatory potential scores between EV_cargo and targets (EV_cargo in columns).</li>
 <li><code>potential_EV_cargo</code>: Character vector giving the gene symbols of the potentially active EV_cargo you want to define EV_cargo activities for.</li>
-<li><code>single</code>: TRUE if you want to calculate EV_cargo activity scores by considering every EV_cargo individually (recommended). FALSE if you want to calculate EV_cargo activity scores as variable importances of a multi-EV_cargo classification model.</li>
-<li><code>...</code>: Additional parameters for get_multi_EV_cargo_importances if single = FALSE.</li>
+<li><code>single</code>: Must be TRUE (default): EV_cargo activity scores are calculated for every EV_cargo individually. nichenetr’s alternative (<code>single = FALSE</code>, importances from a multi-ligand classification model) is not available in EV-Net.</li>
+<li><code>n_iter</code>: Number of random gene sets used to compute p-values (see <code>[bootstrap_EV_cargo_activity_analysis](bootstrap_EV_cargo_activity_analysis)</code>). Default: 0, no p-values. Use at least 1000 when p-values are wanted.</li>
+<li><code>seed</code>: Optional integer seed for the random gene sets, to make the p-values reproducible.</li>
+<li><code>n_cores</code>: Number of cores used to compute the p-values (with “mclapply” on Linux and macOS, “parLapply” on Windows). Default: 1.</li>
+<li><code>annotate</code>: <code>NULL</code> (default), “mouse” or “human”. If an organism is given, the annotation columns of <code>[annotate_EV_cargo](annotate_EV_cargo)</code> (role in the network, number of links, evidence behind gene regulatory links, PubMed citations) are added to the output.</li>
 </ul>
 </section>
-<section id="value-4" class="level2">
-<h2 class="anchored" data-anchor-id="value-4">Value</h2>
-<p>A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr and $pearson.</p>
+<section id="details-3" class="level2">
+<h2 class="anchored" data-anchor-id="details-3">Details</h2>
+<p>Some EV cargo have no predicted target genes: their column in the EV_cargo-target matrix is all zeros (they never reach a transcriptional regulator in the network), or it is constant across the background genes. Their activity cannot be estimated, so all their scores are <code>NA</code> and they are placed last when sorting by score. A message lists them. A warning is given when even the highest AUROC among the EV cargo is below 0.6 (0.5 means random prediction): the gene set is then poorly explained by any of the EV cargo, and the ranking should be interpreted with caution. The 0.6 threshold is a rule of thumb, not a statistical test. <code>n_iter</code> asks whether an EV cargo explains the gene set better than random gene sets of the same size; with large gene sets, or gene sets rich in well-connected genes, many EV cargo can pass this test.</p>
 </section>
-<section id="examples-4" class="level2">
-<h2 class="anchored" data-anchor-id="examples-4">Examples</h2>
-<div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">construct_weighted_networks</span>(lr_network, sig_network, gr_network,source_weights_df)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="st">"IL4"</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">construct_EV_cargo_target_matrix</span>(weighted_networks, EV_cargo, <span class="at">ltf_cutoff =</span> <span class="dv">0</span>, <span class="at">algorithm =</span> <span class="st">"PPR"</span>, <span class="at">damping_factor =</span> <span class="fl">0.5</span>, <span class="at">secondary_targets =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>potential_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="st">"IL4"</span>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>geneset <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>, <span class="st">"IRF1"</span>)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>background_expressed_genes <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>,<span class="st">"IRF1"</span>,<span class="st">"ICAM1"</span>,<span class="st">"ID1"</span>,<span class="st">"ID2"</span>,<span class="st">"ID3"</span>)</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>EV_cargo_activities <span class="ot">=</span> <span class="fu">predict_EV_cargo_activities</span>(<span class="at">geneset =</span> geneset, <span class="at">background_expressed_genes =</span> background_expressed_genes, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">potential_EV_cargo =</span> potential_EV_cargo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="value-8" class="level2">
+<h2 class="anchored" data-anchor-id="value-8">Value</h2>
+<p>A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When <code>n_iter &gt; 0</code>, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value). With <code>annotate</code>, also the columns of <code>[annotate_EV_cargo](annotate_EV_cargo)</code>.</p>
+</section>
+<section id="examples-8" class="level2">
+<h2 class="anchored" data-anchor-id="examples-8">Examples</h2>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">load_EV_cargo_target_matrix</span>(<span class="at">organism =</span> <span class="st">"human"</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>potential_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="st">"IL4"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>geneset <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>, <span class="st">"IRF1"</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>background_expressed_genes <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>,<span class="st">"IRF1"</span>,<span class="st">"ICAM1"</span>,<span class="st">"ID1"</span>,<span class="st">"ID2"</span>,<span class="st">"ID3"</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>EV_cargo_activities <span class="ot">=</span> <span class="fu">predict_EV_cargo_activities</span>(<span class="at">geneset =</span> geneset, <span class="at">background_expressed_genes =</span> background_expressed_genes, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">potential_EV_cargo =</span> potential_EV_cargo)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co"># with p-values from 1000 random gene sets</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>EV_cargo_activities <span class="ot">=</span> <span class="fu">predict_EV_cargo_activities</span>(<span class="at">geneset =</span> geneset, <span class="at">background_expressed_genes =</span> background_expressed_genes, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">potential_EV_cargo =</span> potential_EV_cargo, <span class="at">n_iter =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">n_cores =</span> <span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="bootstrap_ev_cargo_activity_analysis" class="level1">
+<h1>bootstrap_EV_cargo_activity_analysis</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="run-ev_cargo-activity-analysis-on-random-gene-sets" class="level1">
+<h1>Run EV_cargo activity analysis on random gene sets</h1>
+<section id="description-9" class="level2">
+<h2 class="anchored" data-anchor-id="description-9">Description</h2>
+<p><code>bootstrap_EV_cargo_activity_analysis</code> Randomly samples gene sets of the same size as the gene set of interest from the genes expressed in the recipient cells, and computes the EV_cargo activity scores for each of them. These random gene sets give the null distribution used by <code>[calculate_p_value_bootstrap](calculate_p_value_bootstrap)</code>.</p>
+</section>
+<section id="usage-9" class="level2">
+<h2 class="anchored" data-anchor-id="usage-9">Usage</h2>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bootstrap_EV_cargo_activity_analysis</span>(expressed_genes_receiver, geneset_oi, background_expressed_genes,</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>                                     EV_cargo_target_matrix, potential_EV_cargo, <span class="at">n_iter =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="cn">NULL</span>,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">n_cores =</span> <span class="dv">1</span>, <span class="at">parallel_func =</span> <span class="st">"mclapply"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-9" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-9">Arguments</h2>
+<ul>
+<li><code>expressed_genes_receiver</code>: Genes expressed in the recipient cells. Random gene sets are drawn from the genes that are also in <code>background_expressed_genes</code> and in the EV_cargo-target matrix.</li>
+<li><code>geneset_oi</code>: Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo. Its size (counting only genes in the EV_cargo-target matrix) sets the size of the random gene sets.</li>
+<li><code>background_expressed_genes</code>: Character vector of gene symbols of the background, non-affected, genes (can contain the symbols of the affected genes as well).</li>
+<li><code>EV_cargo_target_matrix</code>: The NicheNet EV_cargo-target matrix denoting regulatory potential scores between EV_cargo and targets (EV_cargo in columns).</li>
+<li><code>potential_EV_cargo</code>: Character vector giving the gene symbols of the potentially active EV_cargo you want to define EV_cargo activities for.</li>
+<li><code>n_iter</code>: Number of random gene sets. Default: 1000. The smallest possible p-value is 1/(n_iter + 1).</li>
+<li><code>seed</code>: Optional integer seed for the random gene sets, to make the results reproducible. The random number state of the session is restored afterwards.</li>
+<li><code>n_cores</code>: Number of cores to use. Default: 1.</li>
+<li><code>parallel_func</code>: Parallelization function: “mclapply” (Linux and macOS) or “parLapply” (all systems, including Windows). Default: “mclapply”.</li>
+</ul>
+</section>
+<section id="details-4" class="level2">
+<h2 class="anchored" data-anchor-id="details-4">Details</h2>
+<p>This is a random gene set test: it asks whether an EV cargo explains the gene set of interest better than it explains random sets of expressed genes of the same size. It does not randomize the network. Adapted from <code>nichenetr::bootstrap_ligand_activity_analysis()</code>. Differences: the default number of iterations is 1000 instead of 10; a <code>seed</code> argument is added; random gene sets are drawn only from expressed genes that are in the background and in the matrix, with the same number of genes in the matrix as the gene set of interest; and the matrix is restricted to these genes once before the loop, which gives identical scores in less time.</p>
+</section>
+<section id="value-9" class="level2">
+<h2 class="anchored" data-anchor-id="value-9">Value</h2>
+<p>A list of <code>n_iter</code> tibbles, each with the output of <code>[predict_EV_cargo_activities](predict_EV_cargo_activities)</code> for one random gene set.</p>
+</section>
+<section id="examples-9" class="level2">
+<h2 class="anchored" data-anchor-id="examples-9">Examples</h2>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">load_EV_cargo_target_matrix</span>(<span class="at">organism =</span> <span class="st">"mouse"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>bootstrap_results <span class="ot">=</span> <span class="fu">bootstrap_EV_cargo_activity_analysis</span>(expressed_genes_receiver, geneset_oi, background_expressed_genes,</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>                                     EV_cargo_target_matrix, potential_EV_cargo, <span class="at">n_iter =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>EV_cargo_activities <span class="ot">=</span> <span class="fu">predict_EV_cargo_activities</span>(geneset_oi, background_expressed_genes, EV_cargo_target_matrix, potential_EV_cargo)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>p_values <span class="ot">=</span> <span class="fu">calculate_p_value_bootstrap</span>(bootstrap_results, EV_cargo_activities, <span class="at">metric =</span> <span class="st">"aupr_corrected"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="prepare_ev_cargo_target_visualization" class="level1">
@@ -432,35 +672,166 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="prepare-heatmap-visualization-of-the-ev_cargo-target-links-starting-from-a-ev_cargo-target-tibble." class="level1">
 <h1>Prepare heatmap visualization of the EV_cargo-target links starting from a EV_cargo-target tibble.</h1>
-<section id="description-5" class="level2">
-<h2 class="anchored" data-anchor-id="description-5">Description</h2>
+<section id="description-10" class="level2">
+<h2 class="anchored" data-anchor-id="description-10">Description</h2>
 <p><code>prepare_EV_cargo_target_visualization</code> Prepare heatmap visualization of the EV_cargo-target links starting from a EV_cargo-target tibble. Get regulatory potential scores between all pairs of EV_cargo and targets documented in this tibble. For better visualization, we propose to define a quantile cutoff on the EV_cargo-target scores.</p>
 </section>
-<section id="usage-5" class="level2">
-<h2 class="anchored" data-anchor-id="usage-5">Usage</h2>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prepare_EV_cargo_target_visualization</span>(EV_cargo_target_df, EV_cargo_target_matrix, <span class="at">cutoff =</span> <span class="fl">0.25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="usage-10" class="level2">
+<h2 class="anchored" data-anchor-id="usage-10">Usage</h2>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prepare_EV_cargo_target_visualization</span>(EV_cargo_target_df, EV_cargo_target_matrix, <span class="at">cutoff =</span> <span class="fl">0.25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
-<section id="arguments-5" class="level2">
-<h2 class="anchored" data-anchor-id="arguments-5">Arguments</h2>
+<section id="arguments-10" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-10">Arguments</h2>
 <ul>
 <li><code>EV_cargo_target_df</code>: Tibble with columns ‘EV_cargo’, ‘target’ and ‘weight’ to indicate EV_cargo-target regulatory potential scores of interest.</li>
 <li><code>EV_cargo_target_matrix</code>: The NicheNet EV_cargo-target matrix denoting regulatory potential scores between EV_cargo and targets (EV_cargo in columns).</li>
 <li><code>cutoff</code>: Quantile cutoff on the EV_cargo-target scores of the input weighted EV_cargo-target network. Scores under this cutoff will be set to 0.</li>
 </ul>
 </section>
-<section id="value-5" class="level2">
-<h2 class="anchored" data-anchor-id="value-5">Value</h2>
+<section id="value-10" class="level2">
+<h2 class="anchored" data-anchor-id="value-10">Value</h2>
 <p>A matrix giving the EV_cargo-target regulatory potential scores between EV_cargo of interest and their targets genes part of the gene set of interest.</p>
 </section>
-<section id="examples-5" class="level2">
-<h2 class="anchored" data-anchor-id="examples-5">Examples</h2>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">construct_weighted_networks</span>(lr_network, sig_network, gr_network,source_weights_df)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="st">"IL4"</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">construct_EV_cargo_target_matrix</span>(weighted_networks, EV_cargo, <span class="at">ltf_cutoff =</span> <span class="dv">0</span>, <span class="at">algorithm =</span> <span class="st">"PPR"</span>, <span class="at">damping_factor =</span> <span class="fl">0.5</span>, <span class="at">secondary_targets =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>geneset <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>, <span class="st">"IRF1"</span>)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>background_expressed_genes <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>,<span class="st">"IRF1"</span>,<span class="st">"ICAM1"</span>,<span class="st">"ID1"</span>,<span class="st">"ID2"</span>,<span class="st">"ID3"</span>)</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links_df <span class="ot">=</span> potential_EV_cargo <span class="sc">%&gt;%</span> <span class="fu">lapply</span>(get_weighted_EV_cargo_target_links, <span class="at">geneset =</span> geneset, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">n =</span> <span class="dv">250</span>) <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>()</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links <span class="ot">=</span> <span class="fu">prepare_EV_cargo_target_visualization</span>(<span class="at">EV_cargo_target_df =</span> active_EV_cargo_target_links_df, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">cutoff =</span> <span class="fl">0.25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="examples-10" class="level2">
+<h2 class="anchored" data-anchor-id="examples-10">Examples</h2>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">load_EV_cargo_target_matrix</span>(<span class="at">organism =</span> <span class="st">"human"</span>)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>geneset <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>, <span class="st">"IRF1"</span>)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>potential_EV_cargo <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="st">"IL4"</span>)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links_df <span class="ot">=</span> potential_EV_cargo <span class="sc">%&gt;%</span> <span class="fu">lapply</span>(get_weighted_EV_cargo_target_links, <span class="at">geneset =</span> geneset, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">n =</span> <span class="dv">250</span>) <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>()</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links <span class="ot">=</span> <span class="fu">prepare_EV_cargo_target_visualization</span>(<span class="at">EV_cargo_target_df =</span> active_EV_cargo_target_links_df, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">cutoff =</span> <span class="fl">0.25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="load_ev_cargo_tf_matrix" class="level1">
+<h1>load_EV_cargo_tf_matrix</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="download-and-load-an-ev-cargo-to-regulator-matrix" class="level1">
+<h1>Download and load an EV cargo-to-regulator matrix</h1>
+<section id="description-11" class="level2">
+<h2 class="anchored" data-anchor-id="description-11">Description</h2>
+<p><code>load_EV_cargo_tf_matrix</code> downloads the mouse or human EV cargo-to-regulator matrix from Zenodo (only the first time), checks its MD5 checksum, stores it in a local cache folder and loads it. This is the matrix that <code>[get_EV_cargo_signaling_path](get_EV_cargo_signaling_path)</code> needs to find the transcriptional regulators through which an EV cargo is predicted to act on its target genes.</p>
+</section>
+<section id="usage-11" class="level2">
+<h2 class="anchored" data-anchor-id="usage-11">Usage</h2>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load_EV_cargo_tf_matrix</span>(<span class="at">organism =</span> <span class="fu">c</span>(<span class="st">"mouse"</span>, <span class="st">"human"</span>),</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>                        <span class="at">cache_dir =</span> tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">"EVNet"</span>, <span class="at">which =</span> <span class="st">"cache"</span>),</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">timeout =</span> <span class="dv">3600</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-11" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-11">Arguments</h2>
+<ul>
+<li><code>organism</code>: <code>"mouse"</code> or <code>"human"</code>.</li>
+<li><code>cache_dir</code>: Folder where the downloaded file is stored. If you already downloaded the file, give the folder that contains it (keeping the original file name) and it will not be downloaded again.</li>
+<li><code>timeout</code>: Maximum time in seconds allowed for the download. Default: 3600.</li>
+</ul>
+</section>
+<section id="details-5" class="level2">
+<h2 class="anchored" data-anchor-id="details-5">Details</h2>
+<p>The EV cargo-target matrix is this matrix multiplied by the gene regulatory network, so both have the same EV cargo and settings (<code>damping_factor = 0.5</code>, <code>ltf_cutoff = 0.99</code>). The matrices are built with <code>data-raw/build_EV_cargo_tf_matrix.R</code> and deposited in Zenodo ().</p>
+<ul>
+<li>Mouse: <code>EV_cargo_tf_matrix.rds</code>, 37 MB, 22,521 genes x 19,790 EV cargo.</li>
+<li>Human: <code>EV_cargo_tf_matrix_human.rds</code>, 75 MB, 33,354 genes x 24,845 EV cargo.</li>
+</ul>
+</section>
+<section id="value-11" class="level2">
+<h2 class="anchored" data-anchor-id="value-11">Value</h2>
+<p>A sparse matrix (<code>dgCMatrix</code>) with genes in rows and EV cargo in columns. Each column contains the personalised PageRank scores of one EV cargo on the ligand-signalling network, after <code>ltf_cutoff</code> (all but the top 1are set to 0).</p>
+</section>
+<section id="examples-11" class="level2">
+<h2 class="anchored" data-anchor-id="examples-11">Examples</h2>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">=</span> <span class="fu">load_EV_cargo_tf_matrix</span>(<span class="at">organism =</span> <span class="st">"mouse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="convert_mouse_to_human_symbols" class="level1">
+<h1>convert_mouse_to_human_symbols</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="convert-mouse-gene-symbols-to-their-human-one-to-one-orthologs" class="level1">
+<h1>Convert mouse gene symbols to their human one-to-one orthologs</h1>
+<section id="description-12" class="level2">
+<h2 class="anchored" data-anchor-id="description-12">Description</h2>
+<p><code>convert_mouse_to_human_symbols</code> Convert mouse gene symbols to their human one-to-one orthologs.</p>
+</section>
+<section id="usage-12" class="level2">
+<h2 class="anchored" data-anchor-id="usage-12">Usage</h2>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">convert_mouse_to_human_symbols</span>(symbols, <span class="at">version =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-12" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-12">Arguments</h2>
+<ul>
+<li><code>symbols</code>: A character vector of official mouse gene symbols.</li>
+<li><code>version</code>: Which human-mouse ortholog table to use: 2 (default), the 2022 table (<code>geneinfo_2022</code>) that matches the NicheNet v2 networks used to build the EV-Net matrices; or 1, the 2018 table (<code>geneinfo_human</code>). nichenetr uses version 1 by default.</li>
+</ul>
+</section>
+<section id="details-6" class="level2">
+<h2 class="anchored" data-anchor-id="details-6">Details</h2>
+<p>Adapted from nichenetr 2.2.0. Differences: the default <code>version</code> is 2 instead of 1, and the code no longer requires dplyr and tidyr to be attached.</p>
+</section>
+<section id="value-12" class="level2">
+<h2 class="anchored" data-anchor-id="value-12">Value</h2>
+<p>A character vector of official human gene symbols (one-to-one orthologs of the input mouse gene symbols), named by the input symbols. Symbols without a one-to-one ortholog become <code>NA</code>.</p>
+</section>
+<section id="examples-12" class="level2">
+<h2 class="anchored" data-anchor-id="examples-12">Examples</h2>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>mouse_symbols <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Tnf"</span>, <span class="st">"Ifng"</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>human_symbols <span class="ot">=</span> <span class="fu">convert_mouse_to_human_symbols</span>(mouse_symbols)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="load_ev_cargo_target_matrix" class="level1">
+<h1>load_EV_cargo_target_matrix</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="download-and-load-an-ev-cargo-target-matrix" class="level1">
+<h1>Download and load an EV cargo-target matrix</h1>
+<section id="description-13" class="level2">
+<h2 class="anchored" data-anchor-id="description-13">Description</h2>
+<p><code>load_EV_cargo_target_matrix</code> downloads the mouse or human EV cargo-target matrix from Zenodo (only the first time), checks its MD5 checksum, stores it in a local cache folder and loads it.</p>
+</section>
+<section id="usage-13" class="level2">
+<h2 class="anchored" data-anchor-id="usage-13">Usage</h2>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load_EV_cargo_target_matrix</span>(<span class="at">organism =</span> <span class="fu">c</span>(<span class="st">"mouse"</span>, <span class="st">"human"</span>),</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">cache_dir =</span> tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">"EVNet"</span>, <span class="at">which =</span> <span class="st">"cache"</span>),</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">timeout =</span> <span class="dv">14400</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-13" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-13">Arguments</h2>
+<ul>
+<li><code>organism</code>: <code>"mouse"</code> or <code>"human"</code>.</li>
+<li><code>cache_dir</code>: Folder where the downloaded file is stored. If you already downloaded the file, give the folder that contains it (keeping the original file name) and it will not be downloaded again.</li>
+<li><code>timeout</code>: Maximum time in seconds allowed for the download. Default: 14400 (4 hours); the human file is 4.6 GB.</li>
+</ul>
+</section>
+<section id="details-7" class="level2">
+<h2 class="anchored" data-anchor-id="details-7">Details</h2>
+<p>The matrices were built with the NicheNet procedure on the NicheNet v2 networks (Zenodo record 7074291), using every node of the ligand-receptor + signalling network and every transcriptional regulator as a seed, with <code>damping_factor = 0.5</code> and <code>ltf_cutoff = 0.99</code>. How they were built is documented in the vignettes “Building the EV cargo-target matrix (mouse)” and “(human)”.</p>
+<ul>
+<li>Mouse: <code>EV_cargo_target_matrix.rds</code>, 2.6 GB, 22,521 target genes x 19,790 EV cargo, NULL.</li>
+<li>Human: <code>EV_cargo_target_matrix_human.rds</code>, 4.6 GB, 33,354 target genes x 24,845 EV cargo, NULL.</li>
+</ul>
+<p><strong><em>Memory.</em></strong> The whole matrix is loaded into RAM: about 3.6 GB for mouse and 6.6 GB for human, plus the memory needed by the analysis. We recommend 16 GB of RAM, with a minimum of 8 GB. With 8 GB, filter the matrix after loading to the genes expressed in the recipient cells and to your EV cargo (as shown in the use-case vignettes), and free memory with <code>gc()</code>. Some columns contain only zeros (106 in each matrix: 0.5the human columns): these seeds never reach a transcriptional regulator in the network, so no target genes can be predicted for them, and they cannot be meaningfully ranked by <code>[predict_EV_cargo_activities](predict_EV_cargo_activities)</code>, which gives them <code>NA</code> scores and lists them in a message when they are among the potential EV cargo.</p>
+</section>
+<section id="value-13" class="level2">
+<h2 class="anchored" data-anchor-id="value-13">Value</h2>
+<p>A numeric matrix of regulatory potential scores, with target genes in rows and EV cargo in columns.</p>
+</section>
+<section id="examples-13" class="level2">
+<h2 class="anchored" data-anchor-id="examples-13">Examples</h2>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">load_EV_cargo_target_matrix</span>(<span class="at">organism =</span> <span class="st">"mouse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="get_weighted_ev_cargo_target_links" class="level1">
@@ -474,16 +845,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="infer-weighted-active-ev_cargo-target-links-between-a-possible-ev_cargo-and-target-genes-of-interest" class="level1">
 <h1>Infer weighted active EV_cargo-target links between a possible EV_cargo and target genes of interest</h1>
-<section id="description-6" class="level2">
-<h2 class="anchored" data-anchor-id="description-6">Description</h2>
+<section id="description-14" class="level2">
+<h2 class="anchored" data-anchor-id="description-14">Description</h2>
 <p><code>get_weighted_EV_cargo_target_links</code> Infer active EV_cargo target links between possible EV_cargo and genes belonging to a gene set of interest: consider the intersect between the top n targets of a EV_cargo and the gene set.</p>
 </section>
-<section id="usage-6" class="level2">
-<h2 class="anchored" data-anchor-id="usage-6">Usage</h2>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_weighted_EV_cargo_target_links</span>(EV_cargo, geneset,EV_cargo_target_matrix,<span class="at">n =</span> <span class="dv">250</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="usage-14" class="level2">
+<h2 class="anchored" data-anchor-id="usage-14">Usage</h2>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_weighted_EV_cargo_target_links</span>(EV_cargo, geneset,EV_cargo_target_matrix,<span class="at">n =</span> <span class="dv">250</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
-<section id="arguments-6" class="level2">
-<h2 class="anchored" data-anchor-id="arguments-6">Arguments</h2>
+<section id="arguments-14" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-14">Arguments</h2>
 <ul>
 <li><code>EV_cargo</code>: Character vector giving the gene symbols of the potentially active EV_cargo for which you want to find target genes.</li>
 <li><code>geneset</code>: Character vector of the gene symbols of genes of which the expression is potentially affected by EV_cargo from the interacting cell.</li>
@@ -491,18 +862,75 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>n</code>: The top n of targets per EV_cargo that will be considered. Default: 250.</li>
 </ul>
 </section>
-<section id="value-6" class="level2">
-<h2 class="anchored" data-anchor-id="value-6">Value</h2>
+<section id="value-14" class="level2">
+<h2 class="anchored" data-anchor-id="value-14">Value</h2>
 <p>A tibble with columns EV_cargo, target and weight (i.e.&nbsp;regulatory potential score).</p>
 </section>
-<section id="examples-6" class="level2">
-<h2 class="anchored" data-anchor-id="examples-6">Examples</h2>
-<div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">=</span> <span class="fu">construct_weighted_networks</span>(lr_network, sig_network, gr_network,source_weights_df)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"TNF"</span>,<span class="st">"BMP2"</span>,<span class="st">"IL4"</span>)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">construct_EV_cargo_target_matrix</span>(weighted_networks, EV_cargo, <span class="at">ltf_cutoff =</span> <span class="dv">0</span>, <span class="at">algorithm =</span> <span class="st">"PPR"</span>, <span class="at">damping_factor =</span> <span class="fl">0.5</span>, <span class="at">secondary_targets =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>potential_EV_cargo <span class="ot">=</span> <span class="st">"TNF"</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>geneset <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>, <span class="st">"IRF1"</span>)</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links_df <span class="ot">=</span> <span class="fu">get_weighted_EV_cargo_target_links</span>(<span class="at">EV_cargo =</span> potential_EV_cargo, <span class="at">geneset =</span> geneset, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">n =</span> <span class="dv">250</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="examples-14" class="level2">
+<h2 class="anchored" data-anchor-id="examples-14">Examples</h2>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">=</span> <span class="fu">load_EV_cargo_target_matrix</span>(<span class="at">organism =</span> <span class="st">"human"</span>)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>potential_EV_cargo <span class="ot">=</span> <span class="st">"TNF"</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>geneset <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"SOCS2"</span>,<span class="st">"SOCS3"</span>, <span class="st">"IRF1"</span>)</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links_df <span class="ot">=</span> <span class="fu">get_weighted_EV_cargo_target_links</span>(<span class="at">EV_cargo =</span> potential_EV_cargo, <span class="at">geneset =</span> geneset, <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">n =</span> <span class="dv">250</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="get_expressed_genes" class="level1">
+<h1>get_expressed_genes</h1>
+<pre><code>
+
+:::
+
+::: {.cell-output .cell-output-stdout}
+</code></pre>
+</section>
+<section id="determine-the-expressed-genes-of-a-cell-type" class="level1">
+<h1>Determine the expressed genes of a cell type</h1>
+<section id="description-15" class="level2">
+<h2 class="anchored" data-anchor-id="description-15">Description</h2>
+<p><code>get_expressed_genes</code> Returns the genes expressed in the given cell type(s), defined as the genes detected (value &gt; 0) in at least a fraction <code>pct</code> of their cells. Useful to define the background genes and the expressed interactors of the recipient cells.</p>
+</section>
+<section id="usage-15" class="level2">
+<h2 class="anchored" data-anchor-id="usage-15">Usage</h2>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_expressed_genes</span>(celltype_oi, object, ...)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="co"># S3 method for default</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="fu">get_expressed_genes</span>(celltype_oi, object, celltype_annot, <span class="at">pct =</span> <span class="fl">0.1</span>, ...)</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="co"># S3 method for Seurat</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="fu">get_expressed_genes</span>(celltype_oi, object, <span class="at">pct =</span> <span class="fl">0.1</span>, <span class="at">assay_oi =</span> <span class="cn">NULL</span>, ...)</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="co"># S3 method for default</span></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a><span class="fu">get_expressed_genes</span>(celltype_oi, object, celltype_annot, <span class="at">pct =</span> <span class="fl">0.1</span>, ...)</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a><span class="co"># S3 method for Seurat</span></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a><span class="fu">get_expressed_genes</span>(celltype_oi, object, <span class="at">pct =</span> <span class="fl">0.1</span>, <span class="at">assay_oi =</span> <span class="cn">NULL</span>, ...)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="arguments-15" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-15">Arguments</h2>
+<ul>
+<li><code>celltype_oi</code>: Character vector of cell type(s) to consider. For a Seurat object, these must be cell identities from <code>Idents(object)</code>.</li>
+<li><code>object</code>: A matrix (dense or sparse) with genes in rows and cells in columns, or a Seurat object.</li>
+<li><code>...</code>: (Seurat method) Additional arguments passed to <code>GetAssayData</code>, e.g.&nbsp;<code>layer = "counts"</code>. The default layer is “data”.</li>
+<li><code>celltype_annot</code>: (default method) Vector with the cell type of each column of <code>object</code>.</li>
+<li><code>pct</code>: Minimum fraction of cells of the cell type(s) in which a gene must be detected. Default: 0.10. A lower fraction (such as 0.10) suits droplet-based data (e.g.&nbsp;10X); a higher one suits full-length protocols such as Smart-seq2.</li>
+<li><code>assay_oi</code>: (Seurat method) Assay to use. Default: <code>NULL</code>, the default assay of the object.</li>
+</ul>
+</section>
+<section id="details-8" class="level2">
+<h2 class="anchored" data-anchor-id="details-8">Details</h2>
+<p>Adapted from <code>nichenetr::get_expressed_genes()</code> (nichenetr 2.2.0). Differences: several cell types can be given to the default method, and cells without annotation (<code>NA</code>) are ignored (nichenetr compared with <code>==</code>, which fails in both cases); the Seurat method takes the object as <code>object</code>, as the generic does (nichenetr named it <code>seurat_obj</code>, so calls by name failed); and the fraction of cells is computed with <code>Matrix::rowSums()</code> instead of <code>apply()</code>, which gives the same genes without converting sparse matrices to dense ones.</p>
+</section>
+<section id="value-15" class="level2">
+<h2 class="anchored" data-anchor-id="value-15">Value</h2>
+<p>A character vector with the symbols of the expressed genes.</p>
+</section>
+<section id="examples-15" class="level2">
+<h2 class="anchored" data-anchor-id="examples-15">Examples</h2>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Seurat object (cell identities set with Idents)</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>expressed_genes_receiver <span class="ot">=</span> <span class="fu">get_expressed_genes</span>(<span class="st">"Kupffer cell"</span>, seurat_obj, <span class="at">pct =</span> <span class="fl">0.10</span>)</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrix and a vector of cell type annotations</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>expressed_genes_receiver <span class="ot">=</span> <span class="fu">get_expressed_genes</span>(<span class="st">"Kupffer cell"</span>, counts_matrix,</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>                                               <span class="at">celltype_annot =</span> cell_types, <span class="at">pct =</span> <span class="fl">0.10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>
 
 :::

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Estefania Torrejón and the EV-Net authors">
+<meta name="dcterms.date" content="2026-12-01">
+
+<title>How EV-Net works – EV-Net</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-431a688a48b0f6dfa15d881ab6c5c6e6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">EV-Net</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vignettes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vignettes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vignettes">    
+        <li>
+    <a class="dropdown-item" href="../vignettes/How_EV-Net_works.html">
+ <span class="dropdown-text">How EV-Net works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_1_Effect_of_gut_EVs_in_KC_TabulaMurisAtlas.html">
+ <span class="dropdown-text">Use case 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_2_Effect_of_LPC_treated_microglia_EVs_on_microglia.html">
+ <span class="dropdown-text">Use case 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_3_Effect_of_MLP29_EVs_on_fibroblasts.html">
+ <span class="dropdown-text">Use case 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_4_Effect_of_M1_macrophage_EVs_on_melanoma_cells.html">
+ <span class="dropdown-text">Use case 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Build_EV_cargo_target_matrix_mouse.html">
+ <span class="dropdown-text">Building the matrix (mouse)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Build_EV_cargo_target_matrix_human.html">
+ <span class="dropdown-text">Building the matrix (human)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../reference.html"> 
+<span class="menu-text">Functions</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">How EV-Net works</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Estefania Torrejón and the EV-Net authors </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page explains, without assuming a background in network biology, what EV-Net does, how it computes its scores, how to read its results, and when it should not be used. The use-case tutorials show how to run an analysis step by step.</p>
+<section id="the-question-ev-net-answers" class="level2">
+<h2 class="anchored" data-anchor-id="the-question-ev-net-answers">1. The question EV-Net answers</h2>
+<p>You have measured the molecular cargo of extracellular vesicles (EVs), for example the proteins that are more abundant in EVs from a disease condition, and you have measured the genes whose expression changes in cells or tissues exposed to those EVs (the recipient tissue). EV-Net asks:</p>
+<blockquote class="blockquote">
+<p>Which of these EV cargo molecules could best explain the gene expression changes observed in the recipient tissue, according to what is known about signalling and gene regulation?</p>
+</blockquote>
+<p>The answer is a <strong>ranking</strong> of the EV cargo you provide, together with the target genes each cargo molecule is predicted to regulate. EV-Net is a screening tool: it helps choose which candidates to test experimentally. It does not prove that an EV cargo molecule causes the observed changes.</p>
+</section>
+<section id="the-prior-knowledge-behind-ev-net" class="level2">
+<h2 class="anchored" data-anchor-id="the-prior-knowledge-behind-ev-net">2. The prior knowledge behind EV-Net</h2>
+<p>EV-Net builds on <a href="https://github.com/saeyslab/nichenetr">NicheNet</a> (Browaeys et al., 2020) and uses NicheNet’s v2 prior knowledge networks for mouse and human without modification (<a href="https://doi.org/10.5281/zenodo.7074291">Zenodo 7074291</a>). These networks summarise interactions collected from many public databases:</p>
+<ul>
+<li>a <strong>signalling network</strong>, describing which protein can act on which: ligand–receptor interactions and intracellular signalling interactions;</li>
+<li>a <strong>gene regulatory network</strong>, describing which proteins can change the expression of which genes. The proteins with outgoing links in this network are called <strong>transcriptional regulators</strong>. They include transcription factors, but also other proteins whose regulatory links come from experiments such as gene perturbations, ChIP data, the literature or co-expression.</li>
+</ul>
+<p>Each interaction has a <strong>weight</strong> reflecting how many data sources support it and how reliable those sources were found to be (NicheNet optimised these source weights). Some proteins have a very large number of interactions (<strong>hubs</strong>), often because they have been studied intensively. To limit their influence, NicheNet applied a <strong>hub correction</strong>: each interaction is down-weighted according to how many interactions point to the same protein (weight × in-degree<sup>−h</sup>, with h = 0.115 in the signalling network and h = 0.080 in the gene regulatory network). EV-Net inherits this correction and applies no further correction.</p>
+<p>The networks do not say whether an interaction activates or inhibits its target, and they are not specific to a cell type or tissue.</p>
+</section>
+<section id="from-an-ev-cargo-molecule-to-its-target-genes" class="level2">
+<h2 class="anchored" data-anchor-id="from-an-ev-cargo-molecule-to-its-target-genes">3. From an EV cargo molecule to its target genes</h2>
+<p>For every molecule in the networks, EV-Net has precomputed how strongly it could regulate every gene. These scores (the <strong>regulatory potential</strong>) are stored in the <strong>EV cargo-target matrix</strong>: one column per EV cargo molecule, one row per target gene. The matrix is computed in three steps, exactly as in NicheNet.</p>
+<p><strong>Step 1: propagation through the signalling network.</strong> A <em>random walk with restart</em> (personalised PageRank) is started from the EV cargo molecule, called the <strong>seed</strong>. At every step, the walk either follows an interaction (more likely along interactions with high weights) or jumps back to the seed. The probability of continuing is the <strong>damping factor</strong>: with 0.5, the walk jumps back half of the time, so the scores stay concentrated near the seed. The result is a score for every protein, reflecting how easily the signal reaches it from the seed.</p>
+<p><strong>Step 2: keeping the strongest propagation scores.</strong> For each seed, only the top 1% of these scores are kept and the rest are set to zero (<code>ltf_cutoff = 0.99</code>). This cutoff is applied to the propagation scores of each seed separately, before the regulatory step; it is not a cutoff on the final EV cargo–target scores.</p>
+<p><strong>Step 3: from regulators to target genes.</strong> The remaining scores of the gene regulators are passed on to their target genes through the gene regulatory network. A target gene receives a high regulatory potential if its regulators lie close downstream of the EV cargo molecule.</p>
+<p><strong>What EV-Net changes: the seeds.</strong> NicheNet starts the random walk only from ligands (1,287 in mouse), because it models communication through ligand–receptor binding. EVs can also deliver intracellular proteins and RNA by membrane fusion or endocytosis. EV-Net therefore starts the same random walk from <strong>every molecule in the networks</strong>: every node of the signalling network and every transcriptional regulator (19,790 seeds in mouse, 24,845 in human). The algorithm itself is NicheNet’s.</p>
+<p><strong>Settings.</strong> The EV-Net matrices use NicheNet’s default settings (damping factor 0.5, <code>ltf_cutoff</code> 0.99). NicheNet’s own published matrices use values optimised on experiments in which cells were treated with individual ligands (damping factor 0.789, <code>ltf_cutoff</code> 0.926). No comparable collection of experiments exists for individual EV cargo molecules, so these optimised values cannot be checked for non-ligand seeds; EV-Net uses the defaults. How the matrices were built is documented in the vignettes <em>Building the EV cargo-target matrix</em>.</p>
+<p><strong>Does the signal flow in the right direction?</strong> Starting from a downstream protein could, in principle, send the signal back to ligands. It cannot: in the signalling network, ligands that are not also receptors have no incoming interactions, so no path leads to them. A random walk started from a downstream protein spreads to other downstream proteins and receptors, never to ligands (see <code>additional_experiments/signal_directionality_experiment</code> in the repository).</p>
+<p><strong>EV cargo without predicted targets.</strong> About 0.5% of the seeds (106 in mouse and 106 in human) never reach a transcriptional regulator, so they have no predicted target genes. EV-Net lists them when they are among your EV cargo and gives them no score.</p>
+<section id="a-small-example" class="level3">
+<h3 class="anchored" data-anchor-id="a-small-example">A small example</h3>
+<p>The code below builds a toy network with a ligand (<code>L</code>), its receptor (<code>R</code>), three signalling proteins (<code>S1</code>, <code>S2</code>, <code>Cargo</code>) and two transcriptional regulators (<code>TF1</code>, <code>TF2</code>) that regulate four target genes. <code>Cargo</code> is an intracellular protein delivered by EVs.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Signalling network (who acts on whom) with interaction weights</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>signalling <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">from   =</span> <span class="fu">c</span>(<span class="st">"L"</span>, <span class="st">"R"</span>,  <span class="st">"R"</span>,  <span class="st">"S1"</span>,  <span class="st">"Cargo"</span>, <span class="st">"S2"</span>,  <span class="st">"S2"</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">to     =</span> <span class="fu">c</span>(<span class="st">"R"</span>, <span class="st">"S1"</span>, <span class="st">"S2"</span>, <span class="st">"TF1"</span>, <span class="st">"S2"</span>,    <span class="st">"TF1"</span>, <span class="st">"TF2"</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="fu">c</span>(<span class="dv">1</span>,   <span class="dv">1</span>,    <span class="fl">0.5</span>,  <span class="dv">1</span>,     <span class="dv">1</span>,       <span class="fl">0.5</span>,   <span class="dv">1</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">graph_from_data_frame</span>(signalling, <span class="at">directed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Gene regulatory network: regulator -&gt; target gene, with weights</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>regulation <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                       <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                     <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"TF1"</span>, <span class="st">"TF2"</span>), <span class="fu">c</span>(<span class="st">"Gene1"</span>, <span class="st">"Gene2"</span>, <span class="st">"Gene3"</span>, <span class="st">"Gene4"</span>)))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: random walk with restart from a seed (damping factor 0.5)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>propagate <span class="ot">&lt;-</span> <span class="cf">function</span>(seed) {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  restart <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">as.numeric</span>(<span class="fu">V</span>(g)<span class="sc">$</span>name <span class="sc">==</span> seed), <span class="fu">V</span>(g)<span class="sc">$</span>name)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">page_rank</span>(g, <span class="at">personalized =</span> restart, <span class="at">damping =</span> <span class="fl">0.5</span>, <span class="at">directed =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>vector</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">c</span>(<span class="at">L =</span> <span class="st">"L"</span>, <span class="at">Cargo =</span> <span class="st">"Cargo"</span>), propagate)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(scores, <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;           L Cargo
+#&gt; L     0.533 0.000
+#&gt; R     0.267 0.000
+#&gt; S1    0.089 0.000
+#&gt; Cargo 0.000 0.571
+#&gt; S2    0.044 0.286
+#&gt; TF1   0.052 0.048
+#&gt; TF2   0.015 0.095</code></pre>
+</div>
+</div>
+<p>Starting from the ligand <code>L</code>, the signal reaches the receptor, then the signalling proteins and the regulators. Starting from <code>Cargo</code>, it reaches <code>S2</code> and the regulators downstream, but never <code>L</code> or <code>R</code>: there is no path back to them.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: pass the regulators' scores on to their target genes</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (the ltf_cutoff of step 2 is left out in this tiny example)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>regulatory_potential <span class="ot">&lt;-</span> <span class="fu">t</span>(scores[<span class="fu">rownames</span>(regulation), ]) <span class="sc">%*%</span> regulation</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(regulatory_potential, <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;       Gene1 Gene2 Gene3 Gene4
+#&gt; L     0.052 0.052 0.015 0.015
+#&gt; Cargo 0.048 0.048 0.095 0.095</code></pre>
+</div>
+</div>
+<p><code>Cargo</code> reaches <code>TF2</code> more directly than <code>L</code> does, so it has a higher regulatory potential for <code>Gene3</code> and <code>Gene4</code>, the targets of <code>TF2</code>. In EV-Net, these columns are computed for all 19,790 (mouse) or 24,845 (human) molecules of the networks.</p>
+</section>
+</section>
+<section id="ranking-the-ev-cargo" class="level2">
+<h2 class="anchored" data-anchor-id="ranking-the-ev-cargo">4. Ranking the EV cargo</h2>
+<p>To rank the EV cargo, you provide:</p>
+<ul>
+<li>the <strong>EV cargo list</strong>: the molecules you measured in the EVs, for example proteins that are differentially abundant between two conditions;</li>
+<li>the <strong>gene set of interest</strong>: the genes that change in the recipient tissue, for example genes differentially expressed between two conditions or two cell populations;</li>
+<li>the <strong>background genes</strong>: all genes expressed in the recipient tissue, used as the reference against which the gene set is compared.</li>
+</ul>
+<p>For each EV cargo molecule, <code>predict_EV_cargo_activities()</code> asks: do the genes with the highest regulatory potential for this molecule tend to be in the gene set of interest, rather than elsewhere in the background? This is measured as a prediction accuracy:</p>
+<ul>
+<li><strong>AUROC</strong> (area under the ROC curve): 0.5 means the regulatory potential is no better than random at picking out the gene set; 1 would be perfect.</li>
+<li><strong>AUPR</strong> (area under the precision-recall curve) and <strong><code>aupr_corrected</code></strong>, the AUPR minus its value by chance. Values above 0 are better than random. EV cargo are ranked by <code>aupr_corrected</code>, as in NicheNet.</li>
+<li><strong>Pearson correlation</strong> between regulatory potential and membership of the gene set.</li>
+</ul>
+<p><strong>The ranking is relative.</strong> EV-Net always ranks the EV cargo you provide, even if none of them explains the gene set well. The top-ranked molecule is the best candidate within your list, not necessarily a strong regulator of the recipient tissue.</p>
+</section>
+<section id="reading-the-results" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-results">5. Reading the results</h2>
+<p>Before choosing EV cargo for experimental validation, check:</p>
+<ol type="1">
+<li><strong>The absolute scores.</strong> If the highest AUROC is below 0.6, <code>predict_EV_cargo_activities()</code> warns that the ranking may not be much better than chance. The threshold is a rule of thumb; for comparison, the top ligands in NicheNet’s own tutorials reach AUROCs of about 0.63–0.78.</li>
+<li><strong>The p-values</strong> (optional, <code>n_iter = 1000</code>). Each EV cargo is also scored on 1,000 random gene sets of the same size drawn from the background genes. The p-value is the fraction of random gene sets scoring at least as high, (k + 1) / (n + 1), and is adjusted for the number of EV cargo (Benjamini–Hochberg). This tests whether an EV cargo explains the gene set better than random genes; the network itself is not randomised. With large gene sets, or gene sets rich in well-connected genes, many EV cargo can pass this test, so a small p-value does not by itself mean that an EV cargo stands out from the others.</li>
+<li><strong>Why a top EV cargo scores high</strong> (<code>annotate_EV_cargo()</code>, or <code>predict_EV_cargo_activities(annotate = "mouse")</code>). An EV cargo molecule that is itself annotated as a transcriptional regulator passes its score directly to its own regulatory targets. The annotation shows whether a molecule is a ligand, a receptor or a transcriptional regulator, how many interactions it has, and the type and number of data sources behind its regulatory links. For example, SCLY, a cytosolic enzyme, has 1,859 regulatory links in the mouse network, all from a single ChIP-derived data source. Half of the mouse transcriptional regulators rest on a single data source.</li>
+<li><strong>The predicted target genes and signalling paths</strong> of the top EV cargo (<code>get_weighted_EV_cargo_target_links()</code>, <code>get_EV_cargo_signaling_path()</code>): do they make biological sense in your system?</li>
+<li><strong>The EV cargo itself</strong>: its abundance in the EVs and what is known about it.</li>
+</ol>
+</section>
+<section id="preparing-the-input" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-the-input">6. Preparing the input</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>What it should contain</th>
+<th>Tips</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EV cargo list</td>
+<td>Gene symbols of the EV molecules to rank, e.g.&nbsp;proteins differentially abundant in EVs (proteomics), or transcripts differentially expressed in EVs (RNA-seq)</td>
+<td>Use a differential analysis with replicates. EV transcripts are scored as the proteins they encode, which assumes they are translated in the recipient cells. For RNA-seq, keep transcripts detected in all samples, so that fold changes are not driven by transcripts absent from one condition.</td>
+</tr>
+<tr class="even">
+<td>Gene set of interest</td>
+<td>Genes differentially expressed in the recipient tissue between two conditions or two cell populations</td>
+<td>It should be clearly smaller than the background; a few hundred genes is typical. Very small or poorly defined gene sets give unreliable rankings.</td>
+</tr>
+<tr class="odd">
+<td>Background genes</td>
+<td>All genes expressed in the recipient tissue, across both groups</td>
+<td>Use expressed genes, not the whole transcriptome: unexpressed genes make the predictions look better than they are. For single-cell data, <code>get_expressed_genes()</code> returns the genes detected in a minimum fraction of cells of a cell type.</td>
+</tr>
+</tbody>
+</table>
+<p>Gene symbols must match the organism of the matrix (mouse symbols such as <code>Tnf</code>, human symbols such as <code>TNF</code>); <code>convert_mouse_to_human_symbols()</code>, <code>convert_human_to_mouse_symbols()</code> and <code>convert_alias_to_symbols()</code> help convert them. EV-Net works with Seurat objects: the use case 1 tutorial shows how to obtain the gene set of interest (with Seurat’s <code>FindMarkers()</code>) and the background genes from a Seurat object. The EV cargo-target matrix is loaded with <code>load_EV_cargo_target_matrix()</code>; it needs about 3.6 GB (mouse) or 6.6 GB (human) of memory, and we recommend 16 GB of RAM.</p>
+</section>
+<section id="when-not-to-use-ev-net-and-its-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="when-not-to-use-ev-net-and-its-limitations">7. When not to use EV-Net, and its limitations</h2>
+<p>EV-Net is <strong>not</strong> suitable when:</p>
+<ul>
+<li>data are available for only one side of the communication. Both the EV cargo and the gene expression of the recipient tissue are needed;</li>
+<li>you want to know which tissue will receive a population of EVs, or which EV cargo you have not measured could be involved. EV-Net only ranks the EV cargo you provide, for the recipient tissue you define;</li>
+<li>you need a statement of statistical significance about a mechanism. EV-Net ranks candidates for experimental follow-up.</li>
+</ul>
+<p>Limitations to keep in mind:</p>
+<ul>
+<li><strong>Prior knowledge is incomplete and uneven.</strong> Well-studied genes have more known interactions and tend to score somewhat higher (hub and popularity bias). Hub correction reduces, but does not remove, this effect. Transcriptional regulator annotations can rest on a single data source.</li>
+<li><strong>The networks are generic.</strong> They are not specific to the recipient cell type and do not distinguish activating from inhibitory interactions.</li>
+<li><strong>EV biology is simplified.</strong> EV-Net assumes that every EV cargo molecule could act on the recipient tissue. The fraction of EV cargo that reaches the recipient cells and remains functional is not known and is not modelled.</li>
+<li><strong>The EV cargo list depends on how the EVs were isolated.</strong> The isolation method determines which EV subpopulations and which non-vesicular contaminants are recovered (see MISEV2023, Welsh et al., 2024). EV-Net does not assess the quality of the EV cargo list; this has to be ensured during isolation and data processing.</li>
+<li><strong>The settings were not optimised for EV cargo</strong> (see section 3).</li>
+</ul>
+</section>
+<section id="glossary" class="level2">
+<h2 class="anchored" data-anchor-id="glossary">8. Glossary</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EV cargo</td>
+<td>Molecules carried by EVs (here: proteins, or RNA transcripts scored as the proteins they encode)</td>
+</tr>
+<tr class="even">
+<td>Recipient tissue</td>
+<td>The cells or tissue exposed to the EVs, in which gene expression is measured</td>
+</tr>
+<tr class="odd">
+<td>Seed</td>
+<td>The molecule from which the random walk starts</td>
+</tr>
+<tr class="even">
+<td>Random walk with restart</td>
+<td>A walk through the network that follows interactions at random and regularly jumps back to the seed; it measures how easily a signal reaches each protein</td>
+</tr>
+<tr class="odd">
+<td>Damping factor</td>
+<td>The probability that the walk continues rather than jumping back to the seed</td>
+</tr>
+<tr class="even">
+<td><code>ltf_cutoff</code></td>
+<td>The fraction of each seed’s propagation scores that are set to zero (0.99: only the top 1% are kept)</td>
+</tr>
+<tr class="odd">
+<td>Transcriptional regulator</td>
+<td>A protein with links to target genes in the gene regulatory network</td>
+</tr>
+<tr class="even">
+<td>Regulatory potential</td>
+<td>The score of an EV cargo molecule for a target gene in the EV cargo-target matrix</td>
+</tr>
+<tr class="odd">
+<td>Gene set of interest</td>
+<td>The genes that change in the recipient tissue</td>
+</tr>
+<tr class="even">
+<td>Background genes</td>
+<td>All genes expressed in the recipient tissue</td>
+</tr>
+<tr class="odd">
+<td>AUROC, AUPR</td>
+<td>Measures of how well an EV cargo’s regulatory potential picks out the gene set of interest (0.5 and 0, respectively, correspond to random)</td>
+</tr>
+<tr class="even">
+<td>Hub</td>
+<td>A protein with many interactions in the network</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Browaeys, R., Saelens, W. &amp; Saeys, Y. (2020). NicheNet: modeling intercellular communication by linking ligands to target genes. <em>Nature Methods</em> 17, 159–162. https://doi.org/10.1038/s41592-019-0667-5</p>
+<p>Welsh, J. A. et al.&nbsp;(2024). Minimal information for studies of extracellular vesicles (MISEV2023): From basic to advanced approaches. <em>Journal of Extracellular Vesicles</em> 13, e12404. https://doi.org/10.1002/jev2.12404</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

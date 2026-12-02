@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Estefania Torrejón">
+<meta name="dcterms.date" content="2026-12-01">
+
+<title>Use case 3: Effect of EVs from MLP29 liver progenitor cells on 3T3-L1 fibroblasts (EV mRNA cargo) – EV-Net</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-431a688a48b0f6dfa15d881ab6c5c6e6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="../site_libs/viz-1.8.2/viz.js"></script>
+<link href="../site_libs/DiagrammeR-styles-0.2/styles.css" rel="stylesheet">
+<script src="../site_libs/grViz-binding-1.0.12/grViz.js"></script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">EV-Net</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vignettes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vignettes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vignettes">    
+        <li>
+    <a class="dropdown-item" href="../vignettes/How_EV-Net_works.html">
+ <span class="dropdown-text">How EV-Net works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_1_Effect_of_gut_EVs_in_KC_TabulaMurisAtlas.html">
+ <span class="dropdown-text">Use case 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_2_Effect_of_LPC_treated_microglia_EVs_on_microglia.html">
+ <span class="dropdown-text">Use case 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_3_Effect_of_MLP29_EVs_on_fibroblasts.html">
+ <span class="dropdown-text">Use case 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Use_case_4_Effect_of_M1_macrophage_EVs_on_melanoma_cells.html">
+ <span class="dropdown-text">Use case 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Build_EV_cargo_target_matrix_mouse.html">
+ <span class="dropdown-text">Building the matrix (mouse)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/Build_EV_cargo_target_matrix_human.html">
+ <span class="dropdown-text">Building the matrix (human)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../reference.html"> 
+<span class="menu-text">Functions</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Use case 3: Effect of EVs from MLP29 liver progenitor cells on 3T3-L1 fibroblasts (EV mRNA cargo)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Estefania Torrejón </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In this use case, the EV cargo is <strong>RNA</strong>: the transcripts most enriched in EVs released by MLP29 cells, a mouse liver progenitor cell line, compared with the cells themselves (Royo et al., 2013, <em>PLoS One</em> 8:e68693, Table S3; microarray). These transcripts are scored as the proteins they encode. The recipient cells are mouse 3T3-L1 fibroblasts treated for 24 h with EVs from MLP29 cells, compared with a control prepared in the same way from medium never in contact with cells (Royo et al., 2021, <em>Front. Cell Dev. Biol.</em> 8:613583; bulk RNA-seq, 3 vs 3, GEO GSE157022).</p>
+<p>This use case shows how to use EV RNA-seq (or microarray) data as EV cargo, and how to check whether the top-ranked EV cargo score through signalling or through their own gene regulatory links.</p>
+<p><strong>Caveats.</strong> The EV cargo (2013) and the recipient experiment (2020) come from different EV preparations of the same cell line. The authors suggest that part of the fibroblast response may be driven by DNA in the EVs, which EV-Net cannot model. The differential expression analysis was redone from the count table deposited in GEO, which does not reproduce the published result (see step 3).</p>
+<section id="load-required-packages" class="level3">
+<h3 class="anchored" data-anchor-id="load-required-packages">0. Load required packages</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DESeq2 (step 3) is installed from Bioconductor if it is not already installed</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"DESeq2"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"BiocManager"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) <span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"DESeq2"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(EVNet)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>cache_dir <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">"EVNET_CACHE"</span>, tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">"EVNet"</span>, <span class="at">which =</span> <span class="st">"cache"</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(cache_dir, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">timeout =</span> <span class="dv">3600</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>cached <span class="ot">&lt;-</span> <span class="cf">function</span>(url, file) {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  path <span class="ot">&lt;-</span> <span class="fu">file.path</span>(cache_dir, file)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(path)) <span class="fu">download.file</span>(url, path, <span class="at">mode =</span> <span class="st">"wb"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  path</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="ev-cargo-transcripts-enriched-in-mlp29-evs" class="level3">
+<h3 class="anchored" data-anchor-id="ev-cargo-transcripts-enriched-in-mlp29-evs">1. EV cargo: transcripts enriched in MLP29 EVs</h3>
+<p>Table S3 of Royo et al.&nbsp;(2013) lists the top transcripts enriched in MLP29 EVs (Ingenuity names). The table has 49 rows (its title says top 50), and ANP32B has no fold change in the original table. The file <code>MLP29_EV_cargo_TableS3.csv</code>, distributed with EVNet, contains the table after removing duplicated rows and Ingenuity annotations, with mouse gene symbols: <code>FAM40A</code> was renamed <code>Strip1</code> and <code>C1orf115</code> was mapped to its mouse ortholog <code>C130074G19Rik</code>. <code>PRAMEF13</code> (a primate-specific family), <code>Gm10125</code>, <code>Gm9753</code> and <code>Ccdc144b</code> are not in the EV-Net mouse matrix.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cargo_table <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"MLP29_EV_cargo_TableS3.csv"</span>, <span class="at">package =</span> <span class="st">"EVNet"</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>MLP29_EV_cargo <span class="ot">&lt;-</span> cargo_table <span class="sc">%&gt;%</span> <span class="fu">filter</span>(in_matrix) <span class="sc">%&gt;%</span> <span class="fu">pull</span>(mouse_symbol)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(MLP29_EV_cargo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 42</code></pre>
+</div>
+</div>
+</section>
+<section id="recipient-cells-counts-from-geo" class="level3">
+<h3 class="anchored" data-anchor-id="recipient-cells-counts-from-geo">2. Recipient cells: counts from GEO</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>counts_file <span class="ot">&lt;-</span> <span class="fu">cached</span>(<span class="st">"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157022/suppl/GSE157022_JF_12_A_mRNAseq_ProcessedFile.tsv.gz"</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"GSE157022_JF_12_A_mRNAseq_ProcessedFile.tsv.gz"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>counts_table <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(counts_file)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(counts_table[, <span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(counts) <span class="ot">&lt;-</span> counts_table<span class="sc">$</span>ENTREZ_GENE_ID</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(counts)   <span class="co"># reads assigned per sample</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;  bg1_1  bg2_1  bg3_1  ex1_1  ex2_1  ex4_1 
+#&gt; 539735 612180 665465 508599 629040 570308</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Entrez gene IDs to mouse gene symbols (table bundled with EVNet)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>entrez2symbol <span class="ot">&lt;-</span> geneinfo_2022 <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(entrez_mouse)) <span class="sc">%&gt;%</span> <span class="fu">distinct</span>(entrez_mouse, symbol_mouse)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>symbols <span class="ot">&lt;-</span> entrez2symbol<span class="sc">$</span>symbol_mouse[<span class="fu">match</span>(<span class="fu">rownames</span>(counts), entrez2symbol<span class="sc">$</span>entrez_mouse)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>This is the only supplementary file of GEO series GSE157022 (<code>GSE157022_JF_12_A_mRNAseq_ProcessedFile.tsv.gz</code>), described as the raw counts per gene (STAR alignment, Rsubread counting) for the six samples: <code>bg1</code>, <code>bg2</code>, <code>bg3</code> (control, GSM4751007–GSM4751009) and <code>ex1</code>, <code>ex2</code>, <code>ex4</code> (EV-treated, GSM4751010–GSM4751012). The paper reports about 30 million reads per sample; this table contains 0.5–0.7 million counts per sample.</p>
+</section>
+<section id="differentially-expressed-genes-deseq2" class="level3">
+<h3 class="anchored" data-anchor-id="differentially-expressed-genes-deseq2">3. Differentially expressed genes (DESeq2)</h3>
+<p>We redid the differential expression analysis from the GEO count table above, because the published table (Supplementary Table 1 of Royo et al., 2021) contains only the 45 significant genes, which is not enough to define the genes expressed in the fibroblasts. Genes with at least 10 counts in at least 3 of the 6 samples are kept; DESeq2 (version 1.52.0, default settings, design <code>~ condition</code>) compares EV-treated (<code>ex1</code>, <code>ex2</code>, <code>ex4</code>) with control (<code>bg1</code>, <code>bg2</code>, <code>bg3</code>) samples.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>condition <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"control"</span>, <span class="st">"control"</span>, <span class="st">"EV"</span>, <span class="st">"EV"</span>, <span class="st">"EV"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"EV"</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>expressed <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(counts <span class="sc">&gt;=</span> <span class="dv">10</span>) <span class="sc">&gt;=</span> <span class="dv">3</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span>(counts[expressed, ], <span class="fu">data.frame</span>(condition), <span class="sc">~</span> condition)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeq</span>(dds, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>DE_table <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">results</span>(dds, <span class="at">contrast =</span> <span class="fu">c</span>(<span class="st">"condition"</span>, <span class="st">"EV"</span>, <span class="st">"control"</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"entrez"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">symbol =</span> entrez2symbol<span class="sc">$</span>symbol_mouse[<span class="fu">match</span>(entrez, entrez2symbol<span class="sc">$</span>entrez_mouse)]) <span class="sc">%&gt;%</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(padj)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>DE_genes <span class="ot">&lt;-</span> DE_table <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(padj), padj <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">total =</span> <span class="fu">nrow</span>(DE_genes), <span class="at">up =</span> <span class="fu">sum</span>(DE_genes<span class="sc">$</span>log2FoldChange <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="at">down =</span> <span class="fu">sum</span>(DE_genes<span class="sc">$</span>log2FoldChange <span class="sc">&lt;</span> <span class="dv">0</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; total    up  down 
+#&gt;   534   247   287</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(DE_genes <span class="sc">%&gt;%</span> <span class="fu">select</span>(symbol, baseMean, log2FoldChange, padj), <span class="dv">15</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;    symbol  baseMean log2FoldChange         padj
+#&gt; 1     Fn1 271.45618     -1.1081630 1.609421e-13
+#&gt; 2    Mdm2 541.21277     -0.9785091 3.881523e-13
+#&gt; 3   Rps18 132.73106     -1.4219253 2.024875e-12
+#&gt; 4   Uba52 107.11153     -1.6512373 1.275399e-11
+#&gt; 5   Rps24 189.31355     -1.1933268 3.755706e-10
+#&gt; 6   Rpl19 159.68191     -1.1058262 1.643933e-09
+#&gt; 7   Gapdh 173.44760     -1.1452052 2.709775e-09
+#&gt; 8   Hspa8 158.50323     -1.2112234 3.201356e-09
+#&gt; 9   Rpl12 125.20797     -1.3018522 3.201356e-09
+#&gt; 10   Fth1 124.40930     -1.3654469 5.313691e-09
+#&gt; 11   Rpl6  91.49893     -1.4870901 5.313691e-09
+#&gt; 12    Vim 127.52416     -1.1605172 6.918082e-09
+#&gt; 13 Rpl23a 187.95595     -1.0633309 6.918082e-09
+#&gt; 14  Rpl32 124.23690     -1.2900454 1.033640e-08
+#&gt; 15   Tpt1 216.96632     -0.9071016 1.930603e-08</code></pre>
+</div>
+</div>
+<p>This result differs from the published one (45 genes at padj &lt; 0.05, Supplementary Table 1): only a few genes overlap, and the list is dominated by downregulated ribosomal protein, housekeeping and extracellular matrix genes. Several published genes have very low counts in the GEO table (for example Ptgs2, Dusp6 and Spry2 have 0–3 counts in every sample), and 15 of the 45 published genes are absent from it. The GEO table is therefore probably not the table used for the publication.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>published <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cxcl12"</span>, <span class="st">"Ifit3"</span>, <span class="st">"Dbp"</span>, <span class="st">"Shfm1"</span>, <span class="st">"Ptgs2"</span>, <span class="st">"Serpine1"</span>, <span class="st">"Ube2c"</span>, <span class="st">"Ctcfl"</span>, <span class="st">"Tnc"</span>, <span class="st">"Srf"</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Dusp6"</span>, <span class="st">"Peg10"</span>, <span class="st">"Zyx"</span>, <span class="st">"Ccnb1"</span>, <span class="st">"Spry2"</span>, <span class="st">"Ppm1k"</span>, <span class="st">"Prc1"</span>, <span class="st">"Mical2"</span>, <span class="st">"Ifi27"</span>, <span class="st">"Foxm1"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Tubb6"</span>, <span class="st">"Bub1"</span>)   <span class="co"># named genes of Supplementary Table 1 (predicted genes omitted)</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">published_named =</span> <span class="fu">length</span>(published), <span class="at">also_DE_here =</span> <span class="fu">sum</span>(published <span class="sc">%in%</span> DE_genes<span class="sc">$</span>symbol))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; published_named    also_DE_here 
+#&gt;              22               3</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">ribosomal_protein_genes_in_DE =</span> <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"^Rp[sl]"</span>, DE_genes<span class="sc">$</span>symbol)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; ribosomal_protein_genes_in_DE 
+#&gt;                            60</code></pre>
+</div>
+</div>
+</section>
+<section id="load-the-networks-and-the-ev-cargo-target-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="load-the-networks-and-the-ev-cargo-target-matrix">4. Load the networks and the EV cargo-target matrix</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>weighted_networks <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">cached</span>(<span class="st">"https://zenodo.org/records/7074291/files/weighted_networks_nsga2r_final_mouse.rds"</span>,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                                    <span class="st">"weighted_networks_nsga2r_final_mouse.rds"</span>))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>lr_sig <span class="ot">&lt;-</span> weighted_networks<span class="sc">$</span>lr_sig</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>gr <span class="ot">&lt;-</span> weighted_networks<span class="sc">$</span>gr</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">&lt;-</span> <span class="fu">load_EV_cargo_target_matrix</span>(<span class="st">"mouse"</span>, <span class="at">cache_dir =</span> cache_dir)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="gene-set-of-interest-background-genes-and-ev-cargo" class="level3">
+<h3 class="anchored" data-anchor-id="gene-set-of-interest-background-genes-and-ev-cargo">5. Gene set of interest, background genes and EV cargo</h3>
+<p>Background genes are the genes expressed in the 3T3-L1 cells (the genes tested in step 3) that are in the matrix. The gene set of interest is the differentially expressed genes (both directions) that are in the matrix.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>expressed_genes_receiver <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">na.omit</span>(symbols[expressed]))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>background_expressed_genes <span class="ot">&lt;-</span> <span class="fu">intersect</span>(expressed_genes_receiver, <span class="fu">rownames</span>(EV_cargo_target_matrix))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>geneset_oi <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">unique</span>(<span class="fu">na.omit</span>(DE_genes<span class="sc">$</span>symbol)), background_expressed_genes)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>expressed_interactors <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">rownames</span>(EV_cargo_target_matrix), expressed_genes_receiver)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>potential_EV_cargo <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">c</span>(lr_sig<span class="sc">$</span>from[lr_sig<span class="sc">$</span>to <span class="sc">%in%</span> expressed_interactors],</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>                               gr<span class="sc">$</span>from[gr<span class="sc">$</span>to <span class="sc">%in%</span> expressed_interactors]))</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>EV_cargo <span class="ot">&lt;-</span> <span class="fu">intersect</span>(MLP29_EV_cargo, potential_EV_cargo)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">gene_set =</span> <span class="fu">length</span>(geneset_oi), <span class="at">background =</span> <span class="fu">length</span>(background_expressed_genes),</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">ratio =</span> <span class="fu">round</span>(<span class="fu">length</span>(background_expressed_genes) <span class="sc">/</span> <span class="fu">length</span>(geneset_oi), <span class="dv">1</span>), <span class="at">EV_cargo =</span> <span class="fu">length</span>(EV_cargo))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;   gene_set background      ratio   EV_cargo 
+#&gt;        508       5061         10         42</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setdiff</span>(MLP29_EV_cargo, EV_cargo)   <span class="co"># EV cargo without a link to the expressed genes</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; character(0)</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep the full columns of the EV cargo for step 9, then reduce the matrix</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>full_columns <span class="ot">&lt;-</span> EV_cargo_target_matrix[, EV_cargo]</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_target_matrix <span class="ot">&lt;-</span> EV_cargo_target_matrix[<span class="fu">rownames</span>(EV_cargo_target_matrix) <span class="sc">%in%</span> expressed_genes_receiver, EV_cargo]</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">gc</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="ev-cargo-activity-analysis-with-p-values-and-network-annotation" class="level3">
+<h3 class="anchored" data-anchor-id="ev-cargo-activity-analysis-with-p-values-and-network-annotation">6. EV cargo activity analysis, with p-values and network annotation</h3>
+<p>P-values come from 1,000 random gene sets of the same size drawn from the background genes.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_activities <span class="ot">&lt;-</span> <span class="fu">predict_EV_cargo_activities</span>(<span class="at">geneset =</span> geneset_oi,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                                                   <span class="at">background_expressed_genes =</span> background_expressed_genes,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                                                   <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>                                                   <span class="at">potential_EV_cargo =</span> EV_cargo,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>                                                   <span class="at">n_iter =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">n_cores =</span> <span class="dv">4</span>,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>                                                   <span class="at">annotate =</span> <span class="st">"mouse"</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>EV_cargo_activities <span class="ot">&lt;-</span> EV_cargo_activities <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="sc">-</span>aupr_corrected) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">row_number</span>())</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>EV_cargo_activities <span class="sc">%&gt;%</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(rank, test_EV_cargo, auroc, aupr, aupr_corrected, pval, p_adj, is_transcriptional_regulator, gr_out_degree) <span class="sc">%&gt;%</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(auroc, aupr, aupr_corrected), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">4</span>)), <span class="fu">across</span>(<span class="fu">c</span>(pval, p_adj), <span class="sc">~</span> <span class="fu">signif</span>(.x, <span class="dv">2</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 42 × 9
+#&gt;     rank test_EV_cargo auroc  aupr aupr_corrected  pval p_adj
+#&gt;    &lt;int&gt; &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt;          &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+#&gt;  1     1 Slc11a1       0.557 0.130         0.0292 0.001 0.01 
+#&gt;  2     2 Actb          0.553 0.124         0.0235 0.001 0.01 
+#&gt;  3     3 Zfp60         0.56  0.121         0.0211 0.001 0.01 
+#&gt;  4     4 Anp32b        0.542 0.117         0.0165 0.001 0.01 
+#&gt;  5     5 Uaca          0.539 0.116         0.0157 0.004 0.021
+#&gt;  6     6 Strip1        0.538 0.116         0.0153 0.002 0.017
+#&gt;  7     7 D5Ertd579e    0.544 0.115         0.0144 0.003 0.021
+#&gt;  8     8 Cplx2         0.533 0.115         0.0142 0.004 0.021
+#&gt;  9     9 Atpaf2        0.533 0.112         0.0119 0.012 0.046
+#&gt; 10    10 Chka          0.530 0.112         0.0119 0.007 0.033
+#&gt; # ℹ 32 more rows
+#&gt; # ℹ 2 more variables: is_transcriptional_regulator &lt;lgl&gt;, gr_out_degree &lt;int&gt;</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">best_auroc =</span> <span class="fu">round</span>(<span class="fu">max</span>(EV_cargo_activities<span class="sc">$</span>auroc, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">3</span>),</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">pval_below_0.05 =</span> <span class="fu">sum</span>(EV_cargo_activities<span class="sc">$</span>pval <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_adj_below_0.05 =</span> <span class="fu">sum</span>(EV_cargo_activities<span class="sc">$</span>p_adj <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">expected_by_chance =</span> <span class="fu">round</span>(<span class="fl">0.05</span> <span class="sc">*</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(EV_cargo_activities<span class="sc">$</span>pval)), <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         best_auroc    pval_below_0.05   p_adj_below_0.05 expected_by_chance 
+#&gt;               0.56              20.00              12.00               2.10</code></pre>
+</div>
+</div>
+</section>
+<section id="ev-cargo-activity-heatmap" class="level3">
+<h3 class="anchored" data-anchor-id="ev-cargo-activity-heatmap">7. EV cargo activity heatmap</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>vis_EV_cargo_aupr <span class="ot">&lt;-</span> EV_cargo_activities <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(aupr_corrected)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_to_rownames</span>(<span class="st">"test_EV_cargo"</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(aupr_corrected) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(aupr_corrected) <span class="sc">%&gt;%</span> <span class="fu">as.matrix</span>(<span class="at">ncol =</span> <span class="dv">1</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">make_heatmap_ggplot</span>(vis_EV_cargo_aupr, <span class="st">"MLP29 EV cargo"</span>, <span class="st">"EV cargo activity"</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>                          <span class="at">legend_title =</span> <span class="st">"AUPR (corrected)"</span>, <span class="at">color =</span> <span class="st">"darkorange"</span>) <span class="sc">+</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">theme</span>(<span class="at">axis.text.x.top =</span> <span class="fu">element_blank</span>()))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="figures/use_case_3-activity-heatmap-1.png" class="img-fluid figure-img" width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="predicted-target-genes-of-the-top-5-ev-cargo" class="level3">
+<h3 class="anchored" data-anchor-id="predicted-target-genes-of-the-top-5-ev-cargo">8. Predicted target genes of the top 5 EV cargo</h3>
+<p>For each of the top 5 EV cargo, the predicted targets within the gene set of interest (top 250 targets of each EV cargo).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>top5 <span class="ot">&lt;-</span> <span class="fu">head</span>(EV_cargo_activities<span class="sc">$</span>test_EV_cargo, <span class="dv">5</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links_df <span class="ot">&lt;-</span> top5 <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(get_weighted_EV_cargo_target_links, <span class="at">geneset =</span> geneset_oi,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">EV_cargo_target_matrix =</span> EV_cargo_target_matrix, <span class="at">n =</span> <span class="dv">250</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>() <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(weight))</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links_df <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(EV_cargo) <span class="sc">%&gt;%</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_targets_in_gene_set =</span> <span class="fu">n</span>(), <span class="at">targets =</span> <span class="fu">paste</span>(<span class="fu">head</span>(target, <span class="dv">12</span>), <span class="at">collapse =</span> <span class="st">", "</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 5 × 3
+#&gt;   EV_cargo n_targets_in_gene_set targets                                        
+#&gt;   &lt;chr&gt;                    &lt;int&gt; &lt;chr&gt;                                          
+#&gt; 1 Actb                        40 Acta2, Actb, Ahnak, Anxa1, App, Atf4, B2m, Brd…
+#&gt; 2 Anp32b                      32 Actb, Ahnak, App, Arid5b, C3, Cav1, Col1a2, Co…
+#&gt; 3 Slc11a1                     45 Ahnak, Ankzf1, Bsg, Cav1, Col6a1, Cxcl12, Eef1…
+#&gt; 4 Uaca                        36 Ahnak, Ankzf1, Arid5b, C3, Cav1, Cnn3, Cxcl12,…
+#&gt; 5 Zfp60                       28 Acsbg2, App, Atf4, B3gnt8, Calm1, Cog5, Col1a1…</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>active_EV_cargo_target_links <span class="ot">&lt;-</span> <span class="fu">prepare_EV_cargo_target_visualization</span>(active_EV_cargo_target_links_df,</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>                                                                      EV_cargo_target_matrix, <span class="at">cutoff =</span> <span class="fl">0.5</span>)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>order_EV_cargo <span class="ot">&lt;-</span> <span class="fu">intersect</span>(top5, <span class="fu">colnames</span>(active_EV_cargo_target_links)) <span class="sc">%&gt;%</span> <span class="fu">rev</span>()</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>order_targets <span class="ot">&lt;-</span> active_EV_cargo_target_links_df<span class="sc">$</span>target <span class="sc">%&gt;%</span> <span class="fu">unique</span>() <span class="sc">%&gt;%</span> <span class="fu">intersect</span>(<span class="fu">rownames</span>(active_EV_cargo_target_links))</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">make_heatmap_ggplot</span>(<span class="fu">t</span>(active_EV_cargo_target_links[order_targets, order_EV_cargo, <span class="at">drop =</span> <span class="cn">FALSE</span>]),</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Top 5 EV cargo"</span>, <span class="st">"Predicted target genes"</span>, <span class="at">color =</span> <span class="st">"purple"</span>,</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>                          <span class="at">legend_title =</span> <span class="st">"Regulatory potential"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="figures/use_case_3-targets-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="do-the-top-ev-cargo-score-through-their-own-regulatory-links" class="level3">
+<h3 class="anchored" data-anchor-id="do-the-top-ev-cargo-score-through-their-own-regulatory-links">9. Do the top EV cargo score through their own regulatory links?</h3>
+<p>An EV cargo molecule annotated as a transcriptional regulator passes part of its score directly to its own regulatory targets. To measure this, the propagation of each of the top 5 EV cargo is recomputed as in nichenetr (personalised PageRank on the signalling network, damping factor 0.5, top 1% kept), checked against the matrix, and then recomputed without the EV cargo’s own regulatory links.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>allgenes <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">c</span>(lr_sig<span class="sc">$</span>from, lr_sig<span class="sc">$</span>to, gr<span class="sc">$</span>from, gr<span class="sc">$</span>to)))</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>id <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">seq_along</span>(allgenes), allgenes)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>signalling <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">graph_from_adjacency_matrix</span>(</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  Matrix<span class="sc">::</span><span class="fu">sparseMatrix</span>(id[lr_sig<span class="sc">$</span>from], id[lr_sig<span class="sc">$</span>to], <span class="at">x =</span> lr_sig<span class="sc">$</span>weight, <span class="at">dims =</span> <span class="fu">rep</span>(<span class="fu">length</span>(allgenes), <span class="dv">2</span>)),</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">weighted =</span> <span class="cn">TRUE</span>, <span class="at">mode =</span> <span class="st">"directed"</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>grn <span class="ot">&lt;-</span> Matrix<span class="sc">::</span><span class="fu">sparseMatrix</span>(id[gr<span class="sc">$</span>from], id[gr<span class="sc">$</span>to], <span class="at">x =</span> gr<span class="sc">$</span>weight, <span class="at">dims =</span> <span class="fu">rep</span>(<span class="fu">length</span>(allgenes), <span class="dv">2</span>),</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>                            <span class="at">dimnames =</span> <span class="fu">list</span>(allgenes, allgenes))</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>propagate <span class="ot">&lt;-</span> <span class="cf">function</span>(seed) {</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>  restart <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">length</span>(allgenes)); restart[id[seed]] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  scores <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">page_rank</span>(signalling, <span class="at">algo =</span> <span class="st">"prpack"</span>, <span class="at">directed =</span> <span class="cn">TRUE</span>, <span class="at">damping =</span> <span class="fl">0.5</span>, <span class="at">personalized =</span> restart)<span class="sc">$</span>vector</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  scores[scores <span class="sc">&lt;=</span> <span class="fu">quantile</span>(scores, <span class="fl">0.99</span>)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>  scores</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>own_links <span class="ot">&lt;-</span> <span class="fu">lapply</span>(top5, <span class="cf">function</span>(seed) {</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>  ltf <span class="ot">&lt;-</span> <span class="fu">propagate</span>(seed)</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>  full <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(ltf <span class="sc">%*%</span> grn)</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>  ltf_signalling <span class="ot">&lt;-</span> ltf; ltf_signalling[id[seed]] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>  signalling_only <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(ltf_signalling <span class="sc">%*%</span> grn)</span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(full) <span class="ot">&lt;-</span> <span class="fu">names</span>(signalling_only) <span class="ot">&lt;-</span> allgenes</span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a>  genes <span class="ot">&lt;-</span> <span class="fu">rownames</span>(full_columns)</span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">check =</span> <span class="fu">max</span>(<span class="fu">abs</span>(full[genes] <span class="sc">-</span> full_columns[, seed])),</span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">share_in_gene_set =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(signalling_only[geneset_oi]) <span class="sc">/</span> <span class="fu">sum</span>(full[geneset_oi]),</span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a>       <span class="at">signalling_only =</span> signalling_only)</span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(own_links) <span class="ot">&lt;-</span> top5</span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">max_difference_from_matrix =</span> <span class="fu">max</span>(<span class="fu">sapply</span>(own_links, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">"check"</span>)))   <span class="co"># should be 0</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; max_difference_from_matrix 
+#&gt;                          0</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Re-rank with the signalling-only columns of the top 5</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>signalling_matrix <span class="ot">&lt;-</span> EV_cargo_target_matrix</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (seed <span class="cf">in</span> top5) signalling_matrix[, seed] <span class="ot">&lt;-</span> own_links[[seed]]<span class="sc">$</span>signalling_only[<span class="fu">rownames</span>(signalling_matrix)]</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>rescored <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">predict_EV_cargo_activities</span>(geneset_oi, background_expressed_genes, signalling_matrix, EV_cargo)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="sc">-</span>aupr_corrected) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">rank_signalling_only =</span> <span class="fu">row_number</span>())</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>own_links_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">EV_cargo =</span> top5) <span class="sc">%&gt;%</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(EV_cargo_activities <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="at">EV_cargo =</span> test_EV_cargo, rank, is_transcriptional_regulator, gr_out_degree,</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>                                           main_regulatory_source), <span class="at">by =</span> <span class="st">"EV_cargo"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share_of_gene_set_score_from_own_links =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(own_links[EV_cargo], <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">"share_in_gene_set"</span>), <span class="dv">3</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(rescored <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="at">EV_cargo =</span> test_EV_cargo, rank_signalling_only), <span class="at">by =</span> <span class="st">"EV_cargo"</span>)</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>own_links_table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 5 × 7
+#&gt;   EV_cargo  rank is_transcriptional_regul…¹ gr_out_degree main_regulatory_source
+#&gt;   &lt;chr&gt;    &lt;int&gt; &lt;lgl&gt;                              &lt;int&gt; &lt;chr&gt;                 
+#&gt; 1 Slc11a1      1 TRUE                                   2 evex_regulation_expre…
+#&gt; 2 Actb         2 TRUE                                  10 evex_regulation_expre…
+#&gt; 3 Zfp60        3 TRUE                                1115 Remap_5               
+#&gt; 4 Anp32b       4 FALSE                                  0 &lt;NA&gt;                  
+#&gt; 5 Uaca         5 FALSE                                  0 &lt;NA&gt;                  
+#&gt; # ℹ abbreviated name: ¹​is_transcriptional_regulator
+#&gt; # ℹ 2 more variables: share_of_gene_set_score_from_own_links &lt;dbl&gt;,
+#&gt; #   rank_signalling_only &lt;int&gt;</code></pre>
+</div>
+</div>
+</section>
+<section id="signalling-paths-from-slc11a1-to-fn1-and-s100a4" class="level3">
+<h3 class="anchored" data-anchor-id="signalling-paths-from-slc11a1-to-fn1-and-s100a4">10. Signalling paths from SLC11A1 to FN1 and S100A4</h3>
+<p>The predicted targets of the top-ranked EV cargo, SLC11A1, within the gene set (step 8) include glycolytic enzymes (GAPDH, PGK1, ENO1B) and genes of the extracellular matrix and fibroblast activation (FN1, S100A4, COL6A1, VCAN, MMP14, VIM). This agrees with the original study, which reported reduced metabolic activity in the treated fibroblasts and chose 3T3-L1 cells because they produce collagen and can mimic a fibrotic response (Royo et al., 2021). SLC11A1 (also known as NRAMP1) is a metal ion transporter of the phagosome membrane with a well-known role in innate immunity, and the original study also reported the induction of immune-response molecules in the fibroblasts.</p>
+<p>As an example, we infer the signalling paths from SLC11A1 to FN1 (fibronectin) and S100A4 (fibroblast-specific protein 1). <code>get_EV_cargo_signaling_path()</code> needs the EV cargo-to-regulator matrix, loaded with <code>load_EV_cargo_tf_matrix()</code>; its rows are restricted to the genes expressed in the 3T3-L1 cells (plus the EV cargo), so that only expressed transcriptional regulators are selected.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>EV_cargo_oi <span class="ot">&lt;-</span> <span class="st">"Slc11a1"</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>targets_oi <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Fn1"</span>, <span class="st">"S100a4"</span>)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">&lt;-</span> <span class="fu">load_EV_cargo_tf_matrix</span>(<span class="st">"mouse"</span>, <span class="at">cache_dir =</span> cache_dir)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>EV_cargo_tf_matrix <span class="ot">&lt;-</span> EV_cargo_tf_matrix[<span class="fu">rownames</span>(EV_cargo_tf_matrix) <span class="sc">%in%</span> <span class="fu">c</span>(expressed_genes_receiver, EV_cargo_oi),</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>                                         EV_cargo_oi, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>active_signaling_network <span class="ot">&lt;-</span> <span class="fu">get_EV_cargo_signaling_path</span>(<span class="at">EV_cargo_tf_matrix =</span> EV_cargo_tf_matrix,</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>                                                        <span class="at">EV_cargo_all =</span> EV_cargo_oi, <span class="at">targets_all =</span> targets_oi,</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>                                                        <span class="at">top_n_regulators =</span> <span class="dv">4</span>, <span class="at">weighted_networks =</span> weighted_networks,</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>                                                        <span class="at">minmax_scaling =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>active_signaling_network<span class="sc">$</span>sig <span class="sc">%&gt;%</span> <span class="fu">select</span>(from, to)   <span class="co"># signalling interactions</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 59 × 2
+#&gt;    from  to   
+#&gt;    &lt;chr&gt; &lt;chr&gt;
+#&gt;  1 Atm   Ezh2 
+#&gt;  2 Atm   Hif1a
+#&gt;  3 Atm   Jak2 
+#&gt;  4 Atm   Nfkb1
+#&gt;  5 Atm   Stat3
+#&gt;  6 Egfr  Atm  
+#&gt;  7 Egfr  Hif1a
+#&gt;  8 Egfr  Irak1
+#&gt;  9 Egfr  Jak2 
+#&gt; 10 Egfr  Nfkb1
+#&gt; # ℹ 49 more rows</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>active_signaling_network<span class="sc">$</span>gr <span class="sc">%&gt;%</span> <span class="fu">select</span>(from, to)    <span class="co"># gene regulatory interactions</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 9 × 2
+#&gt;   from  to    
+#&gt;   &lt;chr&gt; &lt;chr&gt; 
+#&gt; 1 Atm   Fn1   
+#&gt; 2 Atm   S100a4
+#&gt; 3 Hif1a Fn1   
+#&gt; 4 Hif1a S100a4
+#&gt; 5 Nfkb1 Fn1   
+#&gt; 6 Pcgf2 Fn1   
+#&gt; 7 Pcgf2 S100a4
+#&gt; 8 Stat3 Fn1   
+#&gt; 9 Stat3 S100a4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>graph_min_max <span class="ot">&lt;-</span> <span class="fu">diagrammer_format_signaling_graph</span>(<span class="at">signaling_graph_list =</span> active_signaling_network,</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>                                                   <span class="at">EV_cargo_all =</span> EV_cargo_oi, <span class="at">targets_all =</span> targets_oi,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>                                                   <span class="at">sig_color =</span> <span class="st">"indianred"</span>, <span class="at">gr_color =</span> <span class="st">"steelblue"</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>DiagrammeR<span class="sc">::</span><span class="fu">render_graph</span>(graph_min_max, <span class="at">layout =</span> <span class="st">"tree"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="grViz html-widget html-fill-item" id="htmlwidget-b5bc84ff2870747c4534" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-b5bc84ff2870747c4534">{"x":{"diagram":"digraph {\n\ngraph [layout = \"neato\",\n       outputorder = \"edgesfirst\",\n       bgcolor = \"white\"]\n\nnode [fontname = \"Helvetica\",\n      fontsize = \"10\",\n      shape = \"circle\",\n      fixedsize = \"true\",\n      width = \"0.5\",\n      style = \"filled\",\n      fillcolor = \"aliceblue\",\n      color = \"gray70\",\n      fontcolor = \"gray50\"]\n\nedge [fontname = \"Helvetica\",\n     fontsize = \"8\",\n     len = \"1.5\",\n     color = \"gray80\",\n     arrowsize = \"0.5\"]\n\n  \"1\" [label = \"Atm\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"15.5,9!\"] \n  \"2\" [label = \"Egfr\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"23.5,4!\"] \n  \"3\" [label = \"Ezh2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"28.5,7!\"] \n  \"4\" [label = \"Hif1a\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"24.5,7!\"] \n  \"5\" [label = \"Ifngr2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"14,6!\"] \n  \"6\" [label = \"Il10ra\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"17,7!\"] \n  \"7\" [label = \"Irak1\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"22,6!\"] \n  \"8\" [label = \"Jak2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"14.5,8!\"] \n  \"9\" [label = \"Nfkb1\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"18,3!\"] \n  \"10\" [label = \"Pcgf2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"26,6!\"] \n  \"11\" [label = \"Slc11a1\", style = \"filled\", width = \"0.75\", fillcolor = \"#CD5C5C\", fontcolor = \"white\", pos = \"13,9!\"] \n  \"12\" [label = \"Stat3\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"25,2!\"] \n  \"13\" [label = \"Tlr2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"19,5!\"] \n  \"14\" [label = \"Fn1\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"19,1!\"] \n  \"15\" [label = \"S100a4\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"41,1!\"] \n\"1\"->\"3\" [penwidth = \"1.09870211100392\", color = \"indianred\"] \n\"1\"->\"4\" [penwidth = \"1.26688268041677\", color = \"indianred\"] \n\"1\"->\"8\" [penwidth = \"0.84301245548951\", color = \"indianred\"] \n\"1\"->\"9\" [penwidth = \"0.912243106962639\", color = \"indianred\"] \n\"1\"->\"12\" [penwidth = \"0.832939924811014\", color = \"indianred\"] \n\"2\"->\"1\" [penwidth = \"1.13677067141586\", color = \"indianred\"] \n\"2\"->\"4\" [penwidth = \"1.00520653067647\", color = \"indianred\"] \n\"2\"->\"7\" [penwidth = \"0.756696910983089\", color = \"indianred\"] \n\"2\"->\"8\" [penwidth = \"1.4216553316054\", color = \"indianred\"] \n\"2\"->\"9\" [penwidth = \"0.912243106962639\", color = \"indianred\"] \n\"2\"->\"12\" [penwidth = \"1.53163041169546\", color = \"indianred\"] \n\"2\"->\"13\" [penwidth = \"0.999707048928317\", color = \"indianred\"] \n\"3\"->\"9\" [penwidth = \"0.824426805623444\", color = \"indianred\"] \n\"3\"->\"10\" [penwidth = \"0.92550820055876\", color = \"indianred\"] \n\"3\"->\"12\" [penwidth = \"0.943506058122184\", color = \"indianred\"] \n\"4\"->\"2\" [penwidth = \"0.90246758670265\", color = \"indianred\"] \n\"4\"->\"8\" [penwidth = \"0.814278621225898\", color = \"indianred\"] \n\"4\"->\"9\" [penwidth = \"0.978941431928164\", color = \"indianred\"] \n\"4\"->\"10\" [penwidth = \"0.878891104217023\", color = \"indianred\"] \n\"4\"->\"13\" [penwidth = \"0.962535372350777\", color = \"indianred\"] \n\"5\"->\"6\" [penwidth = \"0.823382495345206\", color = \"indianred\"] \n\"5\"->\"8\" [penwidth = \"1.36515001474422\", color = \"indianred\"] \n\"5\"->\"12\" [penwidth = \"0.803765713752835\", color = \"indianred\"] \n\"6\"->\"5\" [penwidth = \"0.825378057867776\", color = \"indianred\"] \n\"6\"->\"7\" [penwidth = \"1.13746704786864\", color = \"indianred\"] \n\"6\"->\"8\" [penwidth = \"0.947713898851727\", color = \"indianred\"] \n\"6\"->\"9\" [penwidth = \"0.873635016929912\", color = \"indianred\"] \n\"6\"->\"12\" [penwidth = \"1.21817816691676\", color = \"indianred\"] \n\"7\"->\"2\" [penwidth = \"0.75\", color = \"indianred\"] \n\"7\"->\"6\" [penwidth = \"0.94289670527227\", color = \"indianred\"] \n\"7\"->\"9\" [penwidth = \"1.21090717846205\", color = \"indianred\"] \n\"7\"->\"12\" [penwidth = \"1.57556264121296\", color = \"indianred\"] \n\"7\"->\"13\" [penwidth = \"1.27343766419763\", color = \"indianred\"] \n\"8\"->\"2\" [penwidth = \"1.20138831919346\", color = \"indianred\"] \n\"8\"->\"3\" [penwidth = \"1.28994514041649\", color = \"indianred\"] \n\"8\"->\"4\" [penwidth = \"0.803695287510119\", color = \"indianred\"] \n\"8\"->\"5\" [penwidth = \"1.41615807809125\", color = \"indianred\"] \n\"8\"->\"6\" [penwidth = \"1.05372424541662\", color = \"indianred\"] \n\"8\"->\"9\" [penwidth = \"1.09467723463781\", color = \"indianred\"] \n\"8\"->\"12\" [penwidth = \"1.75\", color = \"indianred\"] \n\"9\"->\"2\" [penwidth = \"0.901263506656972\", color = \"indianred\"] \n\"9\"->\"12\" [penwidth = \"1.18916779572254\", color = \"indianred\"] \n\"9\"->\"13\" [penwidth = \"0.969344615820172\", color = \"indianred\"] \n\"10\"->\"3\" [penwidth = \"0.900857165019689\", color = \"indianred\"] \n\"10\"->\"4\" [penwidth = \"0.860836164095326\", color = \"indianred\"] \n\"11\"->\"4\" [penwidth = \"0.803695287510119\", color = \"indianred\"] \n\"11\"->\"5\" [penwidth = \"0.823584545810063\", color = \"indianred\"] \n\"11\"->\"6\" [penwidth = \"0.821622127657308\", color = \"indianred\"] \n\"11\"->\"10\" [penwidth = \"0.757807306630029\", color = \"indianred\"] \n\"11\"->\"13\" [penwidth = \"0.82413600095102\", color = \"indianred\"] \n\"12\"->\"2\" [penwidth = \"1.17978525733097\", color = \"indianred\"] \n\"12\"->\"3\" [penwidth = \"0.945416825439412\", color = \"indianred\"] \n\"12\"->\"4\" [penwidth = \"1.26419453996259\", color = \"indianred\"] \n\"12\"->\"5\" [penwidth = \"0.825378057867776\", color = \"indianred\"] \n\"12\"->\"9\" [penwidth = \"1.18362357107297\", color = \"indianred\"] \n\"13\"->\"2\" [penwidth = \"0.929144309886637\", color = \"indianred\"] \n\"13\"->\"7\" [penwidth = \"1.31229737780973\", color = \"indianred\"] \n\"13\"->\"9\" [penwidth = \"0.983379007589316\", color = \"indianred\"] \n\"13\"->\"12\" [penwidth = \"0.827521646256592\", color = \"indianred\"] \n\"1\"->\"14\" [penwidth = \"0.75\", color = \"steelblue\"] \n\"1\"->\"15\" [penwidth = \"1.3897597947541\", color = \"steelblue\"] \n\"4\"->\"14\" [penwidth = \"1.75\", color = \"steelblue\"] \n\"4\"->\"15\" [penwidth = \"1.5868713638134\", color = \"steelblue\"] \n\"9\"->\"14\" [penwidth = \"1.44720867811619\", color = \"steelblue\"] \n\"10\"->\"14\" [penwidth = \"0.845081762820558\", color = \"steelblue\"] \n\"10\"->\"15\" [penwidth = \"0.843922746546068\", color = \"steelblue\"] \n\"12\"->\"14\" [penwidth = \"1.11248581845705\", color = \"steelblue\"] \n\"12\"->\"15\" [penwidth = \"1.27414238874031\", color = \"steelblue\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>The predicted paths run from SLC11A1 through innate immune and cytokine signalling components (TLR2, IFNGR2, IL10RA, IRAK1, JAK2 and EGFR) to the transcriptional regulators STAT3, NF-κB (NFKB1), HIF1A, ATM and PCGF2, which regulate FN1 and S100A4.</p>
+</section>
+<section id="summary" class="level3">
+<h3 class="anchored" data-anchor-id="summary">11. Summary</h3>
+<ul>
+<li>EV cargo scored: 42 of the 46 unique transcripts of Table S3; gene set of interest: 508 genes; background: 5061 expressed genes.</li>
+<li>Highest AUROC: 0.56 (0.5 = random). Top-ranked EV cargo: Slc11a1 (AUROC 0.557, adjusted p = 0.01).</li>
+<li>EV cargo with p &lt; 0.05: 20 (about 2.1 expected by chance); with adjusted p &lt; 0.05: 12.</li>
+<li>The AUROC values are close to random. With a large gene set made largely of ribosomal protein, housekeeping and extracellular matrix genes, which are well connected in the networks, many EV cargo can pass the random gene set test; the p-values therefore mainly describe the gene set, and the ranking should be read together with the AUROC (see “How EV-Net works”).</li>
+<li>The top-ranked EV cargo do not depend on their own regulatory links (step 9).</li>
+<li>The gene set comes from the GEO count table, which does not reproduce the published differential expression; the results should be interpreted with this in mind.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

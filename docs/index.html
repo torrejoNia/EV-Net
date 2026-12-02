@@ -133,12 +133,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-vignettes">    
         <li>
+    <a class="dropdown-item" href="./vignettes/How_EV-Net_works.html">
+ <span class="dropdown-text">How EV-Net works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./vignettes/Use_case_1_Effect_of_gut_EVs_in_KC_TabulaMurisAtlas.html">
  <span class="dropdown-text">Use case 1</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./vignettes/Use_case_2_Effect_of_LPC_treated_microglia_EVs_on_microglia.html">
  <span class="dropdown-text">Use case 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Use_case_3_Effect_of_MLP29_EVs_on_fibroblasts.html">
+ <span class="dropdown-text">Use case 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Use_case_4_Effect_of_M1_macrophage_EVs_on_melanoma_cells.html">
+ <span class="dropdown-text">Use case 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Build_EV_cargo_target_matrix_mouse.html">
+ <span class="dropdown-text">Building the matrix (mouse)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/Build_EV_cargo_target_matrix_human.html">
+ <span class="dropdown-text">Building the matrix (human)</span></a>
   </li>  
     </ul>
   </li>
@@ -194,7 +214,7 @@ rmarkdown::render("README.Rmd",output_format = "md_document")
 <h3 class="anchored" data-anchor-id="background">Background</h3>
 <p>Extracellular vesicles (EVs) are bilayer vesicles with diameters ranging from 40 to 5,000 nm that act as carriers of diverse bioactive molecules. Their EV cargo includes nucleic acids, proteins, and metabolites. EVs are involved in a wide range of physiological and pathological processes, but their importance is often overlooked in communication network models. To the best of our knowledge, only one bioinformatic tool is currently available to assess EV-mediated CCC, miRTalk (Shao et al., 2025), which focuses specifically on communication driven by EVs-derived miRNAs.</p>
 <p>To address this gap, we developed EV-Net, a computational framework that enables the exploration of the effect of EV cargo in their recipient tissues, using EVs proteomics or RNA-seq datasets. EV-Net was built by adapting NicheNet, an established bioinformatics tool for CCC analysis that relies on ligand-receptor mediated communication (Browaeys et al., 2020). This adaptation involved extending the NicheNet scoring algorithm so that it could be applied not only to ligands but also to other proteins that may be transported as EV cargo. <br><br> <img src="man/figures/NichenetvsEVNet.png" class="img-fluid"> <br><br></p>
-<p>NicheNet utilizes a Personalized PageRank algorithm to generate a ligand-to-target scoring matrix. This algorithm involves random walk restarts using each ligand as a seed node to obtain the scoring for each ligand-target diffusion. In EV-Net, we modified this approach and applied the algorithm using not only ligands as seed nodes, but also transcription factors and intermediary signaling proteins. This modification generated a new protein-to-target matrix comprising 19,790 proteins (spanning ligands, downstream proteins and transcription factors) and 22,521 target genes. This new protein-to-target matrix replaced the original NicheNet ligand-to-target matrix, which only contained 1287 ligands and 22521 target genes.</p>
+<p>NicheNet utilizes a Personalized PageRank algorithm to generate a ligand-to-target scoring matrix. This algorithm involves random walk restarts using each ligand as a seed node to obtain the scoring for each ligand-target diffusion. In EV-Net, we applied the same algorithm using as seed nodes not only ligands, but every node of the ligand-signalling network and every transcriptional regulator (receptors, intermediary signalling proteins and transcriptional regulators). This generated an EV cargo-to-target matrix with 19,790 seeds and 22,521 target genes for mouse (24,845 seeds for human), instead of NicheNet’s ligand-to-target matrix with 1,287 ligands. A non-technical explanation is given in <a href="vignettes/How_EV-Net_works.html">How EV-Net works</a>.</p>
 </section>
 <section id="main-functionalities-of-ev-net" class="level3">
 <h3 class="anchored" data-anchor-id="main-functionalities-of-ev-net">Main functionalities of EV-Net</h3>
@@ -207,7 +227,7 @@ rmarkdown::render("README.Rmd",output_format = "md_document")
 </section>
 <section id="input-and-output" class="level3">
 <h3 class="anchored" data-anchor-id="input-and-output">Input and Output</h3>
-<p>As input, EV-Net takes EV cargo data provided as a list of protein names. These may correspond to differentially abundant proteins derived from EVs proteomics datasets or to differentially expressed transcripts obtained from EVs RNA-seq datasets used as proxy for proteins. For the recipient tissue of interest, users can provide a list of differentially expressed genes derived from pre-processed single-cell or bulk transcriptomic data or a Seurat object containing expression data for the recipient tissue across two conditions or two different cell populations. When a Seurat object is supplied, differential expression analysis can be performed directly within the EV-Net pipeline. Both human and mouse datasets are supported.</p>
+<p>As input, EV-Net takes EV cargo data provided as a list of protein names. These may correspond to differentially abundant proteins derived from EVs proteomics datasets or to differentially expressed transcripts obtained from EVs RNA-seq datasets used as proxy for proteins. For the recipient tissue of interest, users can provide a list of differentially expressed genes derived from pre-processed single-cell or bulk transcriptomic data or obtain them from a Seurat object containing expression data for the recipient tissue across two conditions or two different cell populations, as shown in the use case 1 tutorial. Both human and mouse datasets are supported.</p>
 <p>As output, EV-Net generates a ranked list of EV cargo molecules with the highest regulatory potential on the target genes, defined as the genes that best explain the observed changes in gene expression in the recipient tissue. In addition, the framework identifies candidate target genes that are likely to be regulated by the EV cargo, offering insights into putative EV-mediated regulatory mechanisms. These results are visualized as a regulatory potential matrix, where the prioritized EV cargo are displayed along the y-axis, target genes from the recipient tissue along the x-axis, and regulatory potential is represented by color intensity (Supplementary Figures 1 and 2). Users can further select highly ranked EV cargo molecules and their associated target genes to model signaling pathways (Supplementary Figure 3).</p>
 <p align="center">
 <img src="man/figures/inputdata.png" width="800">
@@ -240,27 +260,14 @@ rmarkdown::render("README.Rmd",output_format = "md_document")
 <p>Read it <a href="https://www.biorxiv.org/content/10.64898/2026.04.02.716053v1">here</a></p>
 <p>NicheNet: Browaeys, R., Saelens, W. &amp; Saeys, Y. NicheNet: modeling intercellular communication by linking ligands to target genes. Nat Methods (2019) doi:10.1038/s41592-019-0667-5</p>
 </section>
-<section id="if-you-have-problems-installing-dependencies" class="level2">
-<h2 class="anchored" data-anchor-id="if-you-have-problems-installing-dependencies">If you have problems installing dependencies</h2>
-<p>Some systems may fail to install <code>ComplexHeatmap</code> and <code>Seurat</code> automatically when installing EV-Net, because they require additional repositories or dependencies.</p>
-<p>Please install them manually first:</p>
+<section id="packages-used-in-the-tutorials" class="level2">
+<h2 class="anchored" data-anchor-id="packages-used-in-the-tutorials">Packages used in the tutorials</h2>
+<p>EV-Net installs Seurat and SeuratObject, so Seurat objects can be used directly. The use-case tutorials use a few more packages, which can be installed with:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install BiocManager if needed</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>) </span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Install ComplexHeatmap from Bioconductor</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"ComplexHeatmap"</span>) </span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Install Seurat and SeuratObject from CRAN</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"SeuratObject"</span>, <span class="st">"Seurat"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"here"</span>, <span class="st">"scales"</span>, <span class="st">"cowplot"</span>, <span class="st">"DiagrammeRsvg"</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"DESeq2"</span>)   <span class="co"># use case 3</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>After that, install <strong>EV-Net</strong>:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"devtools"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">"devtools"</span>) </span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"torrejoNia/EV-Net"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
+<p>Alternatively, <code>devtools::install_github("torrejoNia/EV-Net", dependencies = TRUE)</code> installs EV-Net together with these packages.</p>
 
 
 </section>
