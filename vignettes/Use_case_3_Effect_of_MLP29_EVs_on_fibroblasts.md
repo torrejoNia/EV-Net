@@ -202,24 +202,24 @@ the background genes.
     EV_cargo_activities <- EV_cargo_activities %>% arrange(-aupr_corrected) %>% mutate(rank = row_number())
 
     EV_cargo_activities %>%
-      select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, pval, p_adj, is_gene_regulator, gr_out_degree) %>%
+      select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, pval, p_adj, is_transcriptional_regulator, gr_out_degree) %>%
       mutate(across(c(auroc, aupr, aupr_corrected), ~ round(.x, 4)), across(c(pval, p_adj), ~ signif(.x, 2)))
 
     #> # A tibble: 42 × 9
-    #>     rank test_EV_cargo auroc  aupr aupr_corrected  pval p_adj is_gene_regulator
-    #>    <int> <chr>         <dbl> <dbl>          <dbl> <dbl> <dbl> <lgl>            
-    #>  1     1 Slc11a1       0.557 0.130         0.0292 0.001 0.01  TRUE             
-    #>  2     2 Actb          0.553 0.124         0.0235 0.001 0.01  TRUE             
-    #>  3     3 Zfp60         0.56  0.121         0.0211 0.001 0.01  TRUE             
-    #>  4     4 Anp32b        0.542 0.117         0.0165 0.001 0.01  FALSE            
-    #>  5     5 Uaca          0.539 0.116         0.0157 0.004 0.021 FALSE            
-    #>  6     6 Strip1        0.538 0.116         0.0153 0.002 0.017 FALSE            
-    #>  7     7 D5Ertd579e    0.544 0.115         0.0144 0.003 0.021 FALSE            
-    #>  8     8 Cplx2         0.533 0.115         0.0142 0.004 0.021 FALSE            
-    #>  9     9 Atpaf2        0.533 0.112         0.0119 0.012 0.046 FALSE            
-    #> 10    10 Chka          0.530 0.112         0.0119 0.007 0.033 FALSE            
+    #>     rank test_EV_cargo auroc  aupr aupr_corrected  pval p_adj
+    #>    <int> <chr>         <dbl> <dbl>          <dbl> <dbl> <dbl>
+    #>  1     1 Slc11a1       0.557 0.130         0.0292 0.001 0.01 
+    #>  2     2 Actb          0.553 0.124         0.0235 0.001 0.01 
+    #>  3     3 Zfp60         0.56  0.121         0.0211 0.001 0.01 
+    #>  4     4 Anp32b        0.542 0.117         0.0165 0.001 0.01 
+    #>  5     5 Uaca          0.539 0.116         0.0157 0.004 0.021
+    #>  6     6 Strip1        0.538 0.116         0.0153 0.002 0.017
+    #>  7     7 D5Ertd579e    0.544 0.115         0.0144 0.003 0.021
+    #>  8     8 Cplx2         0.533 0.115         0.0142 0.004 0.021
+    #>  9     9 Atpaf2        0.533 0.112         0.0119 0.012 0.046
+    #> 10    10 Chka          0.530 0.112         0.0119 0.007 0.033
     #> # ℹ 32 more rows
-    #> # ℹ 1 more variable: gr_out_degree <int>
+    #> # ℹ 2 more variables: is_transcriptional_regulator <lgl>, gr_out_degree <int>
 
     c(best_auroc = round(max(EV_cargo_activities$auroc, na.rm = TRUE), 3),
       pval_below_0.05 = sum(EV_cargo_activities$pval < 0.05, na.rm = TRUE),
@@ -273,12 +273,12 @@ set of interest (top 250 targets of each EV cargo).
 
 ### 9. Do the top EV cargo score through their own regulatory links?
 
-An EV cargo molecule annotated as a gene regulator passes part of its
-score directly to its own regulatory targets. To measure this, the
-propagation of each of the top 5 EV cargo is recomputed as in nichenetr
-(personalised PageRank on the signalling network, damping factor 0.5,
-top 1% kept), checked against the matrix, and then recomputed without
-the EV cargo’s own regulatory links.
+An EV cargo molecule annotated as a transcriptional regulator passes
+part of its score directly to its own regulatory targets. To measure
+this, the propagation of each of the top 5 EV cargo is recomputed as in
+nichenetr (personalised PageRank on the signalling network, damping
+factor 0.5, top 1% kept), checked against the matrix, and then
+recomputed without the EV cargo’s own regulatory links.
 
     allgenes <- sort(unique(c(lr_sig$from, lr_sig$to, gr$from, gr$to)))
     id <- setNames(seq_along(allgenes), allgenes)
@@ -319,20 +319,21 @@ the EV cargo’s own regulatory links.
       arrange(-aupr_corrected) %>% mutate(rank_signalling_only = row_number())
 
     own_links_table <- tibble(EV_cargo = top5) %>%
-      left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_gene_regulator, gr_out_degree,
+      left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_transcriptional_regulator, gr_out_degree,
                                                main_regulatory_source), by = "EV_cargo") %>%
       mutate(share_of_gene_set_score_from_own_links = round(sapply(own_links[EV_cargo], `[[`, "share_in_gene_set"), 3)) %>%
       left_join(rescored %>% select(EV_cargo = test_EV_cargo, rank_signalling_only), by = "EV_cargo")
     own_links_table
 
     #> # A tibble: 5 × 7
-    #>   EV_cargo  rank is_gene_regulator gr_out_degree main_regulatory_source    
-    #>   <chr>    <int> <lgl>                     <int> <chr>                     
-    #> 1 Slc11a1      1 TRUE                          2 evex_regulation_expression
-    #> 2 Actb         2 TRUE                         10 evex_regulation_expression
-    #> 3 Zfp60        3 TRUE                       1115 Remap_5                   
-    #> 4 Anp32b       4 FALSE                         0 <NA>                      
-    #> 5 Uaca         5 FALSE                         0 <NA>                      
+    #>   EV_cargo  rank is_transcriptional_regul…¹ gr_out_degree main_regulatory_source
+    #>   <chr>    <int> <lgl>                              <int> <chr>                 
+    #> 1 Slc11a1      1 TRUE                                   2 evex_regulation_expre…
+    #> 2 Actb         2 TRUE                                  10 evex_regulation_expre…
+    #> 3 Zfp60        3 TRUE                                1115 Remap_5               
+    #> 4 Anp32b       4 FALSE                                  0 <NA>                  
+    #> 5 Uaca         5 FALSE                                  0 <NA>                  
+    #> # ℹ abbreviated name: ¹​is_transcriptional_regulator
     #> # ℹ 2 more variables: share_of_gene_set_score_from_own_links <dbl>,
     #> #   rank_signalling_only <int>
 

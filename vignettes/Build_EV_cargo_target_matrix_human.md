@@ -10,7 +10,7 @@ seed-to-signalling-node matrix, which is multiplied by the gene
 regulatory matrix to obtain seed-to-target regulatory potential scores.
 The difference with NicheNet is the **set of seeds**: NicheNet uses only
 ligands, whereas EV-Net uses every node of the signalling network and
-every gene regulator, so that any protein or transcript found in EV
+every transcriptional regulator, so that any protein or transcript found in EV
 cargo can be scored.
 
 The chunks are not evaluated when this page is rendered. Sections 0 to 4
@@ -103,7 +103,7 @@ annotations in section 5.
 ### 3. Seeds and parameters
 
 The seeds are every source and target node of the ligand-receptor +
-signalling network plus every gene regulator: these are the molecules
+signalling network plus every transcriptional regulator: these are the molecules
 that can be scored as EV cargo. The object is still called `ligands`, as
 in nichenetr, so that the rest of the code does not need to change.
 
@@ -207,7 +207,7 @@ Save the EV cargo-target matrix.
 
 These chunks are not needed to build the matrix. They check whether,
 when non-ligand nodes are used as seeds, the signal flows downstream
-(towards gene regulators) rather than back towards ligands. A cleaned-up
+(towards transcriptional regulators) rather than back towards ligands. A cleaned-up
 version of these analyses is in
 `additional_experiments/signal_directionality_experiment`.
 

@@ -41,7 +41,7 @@ EV_cargo_target_matrix_files <- list(
 #'
 #' @details The matrices were built with the NicheNet procedure on the NicheNet
 #' v2 networks (Zenodo record 7074291), using every node of the ligand-receptor +
-#' signalling network and every gene regulator as a seed, with
+#' signalling network and every transcriptional regulator as a seed, with
 #' \code{damping_factor = 0.5} and \code{ltf_cutoff = 0.99}. How they were built
 #' is documented in the vignettes "Building the EV cargo-target matrix (mouse)"
 #' and "(human)".
@@ -61,7 +61,7 @@ EV_cargo_target_matrix_files <- list(
 #'
 #' Some columns contain only zeros (106 in each matrix: 0.5\% of the mouse and 0.4\%
 #' of the human columns): these seeds never
-#' reach a gene regulator in the network, so no target genes can be predicted for
+#' reach a transcriptional regulator in the network, so no target genes can be predicted for
 #' them, and they cannot be meaningfully ranked by
 #' \code{\link{predict_EV_cargo_activities}}, which gives them \code{NA} scores
 #' and lists them in a message when they are among the potential EV cargo.
@@ -137,7 +137,7 @@ EV_cargo_tf_matrix_files <- list(
 #' @description \code{load_EV_cargo_tf_matrix} downloads the mouse or human EV
 #' cargo-to-regulator matrix from Zenodo (only the first time), checks its MD5
 #' checksum, stores it in a local cache folder and loads it. This is the matrix that
-#' \code{\link{get_EV_cargo_signaling_path}} needs to find the gene regulators
+#' \code{\link{get_EV_cargo_signaling_path}} needs to find the transcriptional regulators
 #' through which an EV cargo is predicted to act on its target genes.
 #'
 #' @usage
@@ -186,10 +186,10 @@ load_EV_cargo_tf_matrix <- function(organism = c("mouse", "human"),
 #' @title Annotate EV cargo with their role and connectivity in the network
 #'
 #' @description \code{annotate_EV_cargo} Returns, for each EV cargo, its role in the
-#' NicheNet v2 prior knowledge networks (ligand, receptor, gene regulator), its number of
+#' NicheNet v2 prior knowledge networks (ligand, receptor, transcriptional regulator), its number of
 #' links, the evidence behind its gene regulatory links and its number of PubMed
 #' citations. Use it to see why an EV cargo scores high: for example, an EV cargo
-#' annotated as a gene regulator in a single data source can score high through its
+#' annotated as a transcriptional regulator in a single data source can score high through its
 #' own regulatory links rather than through signalling.
 #'
 #' @usage

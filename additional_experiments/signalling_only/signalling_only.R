@@ -4,7 +4,7 @@
 # In the NicheNet model, the score of seed c for target gene t is
 #   sum over regulators k of ltf[c, k] * gr[k, t]
 # where ltf[c, ] is the propagation of c through the signalling network (after
-# ltf_cutoff) and gr the gene regulatory network. If c is itself a gene regulator,
+# ltf_cutoff) and gr the gene regulatory network. If c is itself a transcriptional regulator,
 # its own regulatory links enter through the term ltf[c, c] * gr[c, t]. Setting
 # ltf[c, c] = 0 for each seed removes exactly its own regulatory links and keeps
 # everything that reaches regulators through signalling. (nichenetr's
@@ -95,18 +95,18 @@ for (uc_name in names(use_cases)) {
     left_join(scored %>% transmute(EV_cargo = test_EV_cargo, auroc_signalling_only = auroc,
                                    aupr_corrected_signalling_only = aupr_corrected), by = "EV_cargo") %>%
     arrange(-aupr_corrected_signalling_only) %>% mutate(rank_signalling_only = row_number()) %>%
-    left_join(annotation %>% select(EV_cargo, is_ligand, is_gene_regulator, gr_out_degree, n_regulatory_sources,
+    left_join(annotation %>% select(EV_cargo, is_ligand, is_transcriptional_regulator, gr_out_degree, n_regulatory_sources,
                                     main_regulatory_source, main_source_fraction), by = "EV_cargo") %>%
     mutate(use_case = uc_name, rank_change = rank_signalling_only - rank, .before = 1) %>% arrange(rank)
   results[[uc_name]] <- r
   top10 <- r$EV_cargo[r$rank <= 10]; top10_s <- r$EV_cargo[r$rank_signalling_only <= 10]
   summary[[uc_name]] <- tibble(
-    use_case = uc_name, n_cargo = nrow(r), n_gene_regulators = sum(r$is_gene_regulator),
+    use_case = uc_name, n_cargo = nrow(r), n_transcriptional_regulators = sum(r$is_transcriptional_regulator),
     tutorial_scores_reproduced = same,
     spearman_rank_all = cor(r$rank, r$rank_signalling_only, method = "spearman"),
     top10_kept = length(intersect(top10, top10_s)),
-    top10_regulators_before = sum(r$is_gene_regulator[r$rank <= 10]),
-    top10_regulators_after = sum(r$is_gene_regulator[r$rank_signalling_only <= 10]),
+    top10_regulators_before = sum(r$is_transcriptional_regulator[r$rank <= 10]),
+    top10_regulators_after = sum(r$is_transcriptional_regulator[r$rank_signalling_only <= 10]),
     best_auroc_signalling_only = max(r$auroc_signalling_only, na.rm = TRUE))
 }
 results <- bind_rows(results); summary <- bind_rows(summary)
@@ -116,13 +116,13 @@ options(width = 170)
 cat("\nSummary:\n"); print(as.data.frame(summary))
 cat("\nTop 10 before and after, and the highlighted EV cargo:\n")
 print(as.data.frame(results %>% filter(rank <= 10 | rank_signalling_only <= 10 | EV_cargo %in% c("Scly", "Mtdh", "Sqstm1")) %>%
-                      select(use_case, EV_cargo, rank, rank_signalling_only, is_gene_regulator, gr_out_degree,
+                      select(use_case, EV_cargo, rank, rank_signalling_only, is_transcriptional_regulator, gr_out_degree,
                              main_regulatory_source, auroc, auroc_signalling_only) %>% arrange(use_case, rank)))
 
 ## ---- Figure: rank with vs without own regulatory links ----
 col_reg <- "#f47230"; col_other <- "#257de0"
-plot_df <- results %>% mutate(group = factor(ifelse(is_gene_regulator, "Gene regulator", "Not a gene regulator"),
-                                             c("Not a gene regulator", "Gene regulator")))
+plot_df <- results %>% mutate(group = factor(ifelse(is_transcriptional_regulator, "Transcriptional regulator", "Not a transcriptional regulator"),
+                                             c("Not a transcriptional regulator", "Transcriptional regulator")))
 p <- ggplot(plot_df, aes(rank, rank_signalling_only, colour = group)) +
   geom_abline(slope = 1, intercept = 0, colour = "#9c9c9c", linewidth = 0.4, linetype = "dashed") +
   geom_point(size = 1.8, alpha = 0.8) +
@@ -132,7 +132,7 @@ p <- ggplot(plot_df, aes(rank, rank_signalling_only, colour = group)) +
   facet_wrap(~ use_case, scales = "free") +
   scale_x_continuous(trans = scales::compose_trans("log10", "reverse"), breaks = c(1, 3, 10, 30, 100, 300)) +
   scale_y_continuous(trans = scales::compose_trans("log10", "reverse"), breaks = c(1, 3, 10, 30, 100, 300)) +
-  scale_colour_manual(values = c(`Not a gene regulator` = col_other, `Gene regulator` = col_reg)) +
+  scale_colour_manual(values = c(`Not a transcriptional regulator` = col_other, `Transcriptional regulator` = col_reg)) +
   labs(x = "Rank (EV-Net matrix, log scale)", y = "Rank, own regulatory links removed", colour = NULL,
        title = "Ranking with and without each EV cargo's own regulatory links",
        subtitle = "Points on the dashed line keep their rank; top-ranked EV cargo are at the top right") +

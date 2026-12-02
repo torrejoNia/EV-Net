@@ -1,4 +1,4 @@
-"use_case","rank","test_EV_cargo","auroc","aupr_corrected","is_ligand","is_receptor","is_gene_regulator","lr_sig_out_degree","lr_sig_in_degree","gr_out_degree","n_regulatory_sources","regulatory_evidence","main_regulatory_source","main_source_fraction","ncitations"
+"use_case","rank","test_EV_cargo","auroc","aupr_corrected","is_ligand","is_receptor","is_transcriptional_regulator","lr_sig_out_degree","lr_sig_in_degree","gr_out_degree","n_regulatory_sources","regulatory_evidence","main_regulatory_source","main_source_fraction","ncitations"
 "Use case 1",1,"Ifi35",0.560513694067581,0.0403232614015244,FALSE,FALSE,FALSE,64,69,0,0,NA,NA,NA,29
 "Use case 1",2,"Iars2",0.563926756438723,0.0368158632055909,FALSE,FALSE,FALSE,189,165,0,0,NA,NA,NA,31
 "Use case 1",3,"Gbp2",0.561937035202826,0.0349581025207272,FALSE,FALSE,FALSE,296,291,0,0,NA,NA,NA,29

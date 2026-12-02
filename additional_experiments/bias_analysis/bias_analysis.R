@@ -1,7 +1,7 @@
 # Do EV cargo activity scores reflect network position or popularity? (reviewer 3, point VIII)
 #
 # Relates the use case activity scores (aupr_corrected, as computed in the tutorials) to
-# each EV cargo's annotation: gene regulator status, number of regulatory targets,
+# each EV cargo's annotation: transcriptional regulator status, number of regulatory targets,
 # number of signalling links, number of regulatory data sources and PubMed citations.
 #
 # Run from the root of the EV-Net repository:
@@ -26,20 +26,20 @@ correlations <- acts %>% group_by(use_case) %>% group_modify(~ bind_rows(lapply(
   ct <- suppressWarnings(cor.test(.x$aupr_corrected[ok], .x[[v]][ok], method = "spearman"))
   tibble(annotation = vars[[v]], n = sum(ok), spearman_rho = unname(ct$estimate), p_value = ct$p.value) }))) %>% ungroup()
 
-# 2. Gene regulators vs other EV cargo
+# 2. Transcriptional regulators vs other EV cargo
 regulators <- acts %>% group_by(use_case) %>% summarise(
-  n_cargo = n(), n_regulators = sum(is_gene_regulator),
-  median_aupr_corrected_regulators = median(aupr_corrected[is_gene_regulator], na.rm = TRUE),
-  median_aupr_corrected_others = median(aupr_corrected[!is_gene_regulator], na.rm = TRUE),
-  wilcoxon_p = suppressWarnings(wilcox.test(aupr_corrected[is_gene_regulator], aupr_corrected[!is_gene_regulator])$p.value),
-  regulators_in_top30 = sum(is_gene_regulator[rank <= 30]),
-  expected_in_top30 = round(30 * mean(is_gene_regulator), 1),
-  single_source_regulators_in_top30 = sum(is_gene_regulator[rank <= 30] & n_regulatory_sources[rank <= 30] == 1),
+  n_cargo = n(), n_regulators = sum(is_transcriptional_regulator),
+  median_aupr_corrected_regulators = median(aupr_corrected[is_transcriptional_regulator], na.rm = TRUE),
+  median_aupr_corrected_others = median(aupr_corrected[!is_transcriptional_regulator], na.rm = TRUE),
+  wilcoxon_p = suppressWarnings(wilcox.test(aupr_corrected[is_transcriptional_regulator], aupr_corrected[!is_transcriptional_regulator])$p.value),
+  regulators_in_top30 = sum(is_transcriptional_regulator[rank <= 30]),
+  expected_in_top30 = round(30 * mean(is_transcriptional_regulator), 1),
+  single_source_regulators_in_top30 = sum(is_transcriptional_regulator[rank <= 30] & n_regulatory_sources[rank <= 30] == 1),
   .groups = "drop")
 
 write.csv(correlations, file.path(res_dir, "correlations.csv"), row.names = FALSE)
-write.csv(regulators, file.path(res_dir, "gene_regulators.csv"), row.names = FALSE)
-write.csv(acts %>% select(use_case, rank, test_EV_cargo, auroc, aupr_corrected, is_ligand, is_receptor, is_gene_regulator,
+write.csv(regulators, file.path(res_dir, "transcriptional_regulators.csv"), row.names = FALSE)
+write.csv(acts %>% select(use_case, rank, test_EV_cargo, auroc, aupr_corrected, is_ligand, is_receptor, is_transcriptional_regulator,
                           lr_sig_out_degree, lr_sig_in_degree, gr_out_degree, n_regulatory_sources, regulatory_evidence,
                           main_regulatory_source, main_source_fraction, ncitations),
           file.path(res_dir, "activities_annotated.csv"), row.names = FALSE)
@@ -47,13 +47,13 @@ options(width = 160)
 print(as.data.frame(correlations %>% mutate(across(c(spearman_rho), ~ round(.x, 3)), p_value = signif(p_value, 2))))
 print(as.data.frame(regulators))
 cat("\nTop 10 per use case:\n")
-print(as.data.frame(acts %>% filter(rank <= 10) %>% select(use_case, rank, test_EV_cargo, aupr_corrected, is_ligand, is_gene_regulator,
+print(as.data.frame(acts %>% filter(rank <= 10) %>% select(use_case, rank, test_EV_cargo, aupr_corrected, is_ligand, is_transcriptional_regulator,
                                                          gr_out_degree, n_regulatory_sources, main_regulatory_source, ncitations)))
 
-# Figure: aupr_corrected vs number of regulatory targets, gene regulators vs others
+# Figure: aupr_corrected vs number of regulatory targets, transcriptional regulators vs others
 col_reg <- "#f47230"; col_other <- "#257de0"
-plot_df <- acts %>% mutate(group = ifelse(is_gene_regulator, "Gene regulator", "Not a gene regulator"),
-                           group = factor(group, c("Not a gene regulator", "Gene regulator")))
+plot_df <- acts %>% mutate(group = ifelse(is_transcriptional_regulator, "Transcriptional regulator", "Not a transcriptional regulator"),
+                           group = factor(group, c("Not a transcriptional regulator", "Transcriptional regulator")))
 p <- ggplot(plot_df, aes(gr_out_degree + 1, aupr_corrected, colour = group)) +
   geom_point(size = 1.8, alpha = 0.8) +
   ggrepel::geom_text_repel(data = plot_df %>% filter(rank <= 5), aes(label = test_EV_cargo), size = 3,
@@ -61,7 +61,7 @@ p <- ggplot(plot_df, aes(gr_out_degree + 1, aupr_corrected, colour = group)) +
                            direction = "y", hjust = 0, segment.colour = "#9c9c9c") +
   facet_wrap(~ use_case, scales = "free_y") +
   scale_x_log10() +
-  scale_colour_manual(values = c(`Not a gene regulator` = col_other, `Gene regulator` = col_reg)) +
+  scale_colour_manual(values = c(`Not a transcriptional regulator` = col_other, `Transcriptional regulator` = col_reg)) +
   labs(x = "Regulatory targets + 1 (log scale)", y = "aupr_corrected", colour = NULL,
        title = "EV cargo activity and gene regulatory annotation",
        subtitle = "Top 5 EV cargo per use case labelled") +

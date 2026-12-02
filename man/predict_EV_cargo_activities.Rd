@@ -35,7 +35,7 @@ A tibble giving several EV_cargo activity scores. Following columns in the tibbl
 }
 \details{
 Some EV cargo have no predicted target genes: their column in the
-EV_cargo-target matrix is all zeros (they never reach a gene regulator in the
+EV_cargo-target matrix is all zeros (they never reach a transcriptional regulator in the
 network), or it is constant across the background genes. Their activity cannot
 be estimated, so all their scores are \code{NA} and they are placed last when
 sorting by score. A message lists them.

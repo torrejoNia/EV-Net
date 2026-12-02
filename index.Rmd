@@ -49,7 +49,7 @@ To address this gap, we developed EV-Net, a computational framework that enables
 ![](man/figures/NichenetvsEVNet.png)
 <br><br>
 
-NicheNet utilizes a Personalized PageRank algorithm to generate a ligand-to-target scoring matrix. This algorithm involves random walk restarts using each ligand as a seed node to obtain the scoring for each ligand-target diffusion. In EV-Net, we applied the same algorithm using as seed nodes not only ligands, but every node of the ligand-signalling network and every gene regulator (receptors, intermediary signalling proteins and transcriptional regulators). This generated an EV cargo-to-target matrix with 19,790 seeds and 22,521 target genes for mouse (24,845 seeds for human), instead of NicheNet's ligand-to-target matrix with 1,287 ligands. A non-technical explanation is given in [How EV-Net works](vignettes/How_EV-Net_works.html).
+NicheNet utilizes a Personalized PageRank algorithm to generate a ligand-to-target scoring matrix. This algorithm involves random walk restarts using each ligand as a seed node to obtain the scoring for each ligand-target diffusion. In EV-Net, we applied the same algorithm using as seed nodes not only ligands, but every node of the ligand-signalling network and every transcriptional regulator (receptors, intermediary signalling proteins and transcriptional regulators). This generated an EV cargo-to-target matrix with 19,790 seeds and 22,521 target genes for mouse (24,845 seeds for human), instead of NicheNet's ligand-to-target matrix with 1,287 ligands. A non-technical explanation is given in [How EV-Net works](vignettes/How_EV-Net_works.html).
 
 ### Main functionalities of EV-Net
 

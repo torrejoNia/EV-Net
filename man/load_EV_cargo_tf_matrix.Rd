@@ -27,7 +27,7 @@ scores are set to 0).
 \code{load_EV_cargo_tf_matrix} downloads the mouse or human EV
 cargo-to-regulator matrix from Zenodo (only the first time), checks its MD5
 checksum, stores it in a local cache folder and loads it. This is the matrix that
-\code{\link{get_EV_cargo_signaling_path}} needs to find the gene regulators
+\code{\link{get_EV_cargo_signaling_path}} needs to find the transcriptional regulators
 through which an EV cargo is predicted to act on its target genes.
 }
 \details{

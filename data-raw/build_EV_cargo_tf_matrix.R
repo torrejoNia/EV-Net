@@ -5,7 +5,7 @@
 # this matrix by the gene regulatory network gives the EV cargo-target matrix.
 #
 # Same settings as the deposited EV cargo-target matrices: damping factor 0.5,
-# ltf_cutoff 0.99, every node of the ligand-signalling network and every gene regulator
+# ltf_cutoff 0.99, every node of the ligand-signalling network and every transcriptional regulator
 # as a seed. Stored as a sparse matrix (genes in rows, EV cargo in columns).
 #
 # Run from the root of the repository (single core, low memory; about 1-2 h per organism):

@@ -23,7 +23,7 @@ test_that("get_expressed_genes uses the fraction of cells, several cell types an
 test_that("annotate_EV_cargo returns one row per input, in order", {
   a <- annotate_EV_cargo(c("Ifi35", "Scly", "NOTAGENE"), organism = "mouse")
   expect_equal(a$EV_cargo, c("Ifi35", "Scly", "NOTAGENE"))
-  expect_false(a$is_gene_regulator[1])
+  expect_false(a$is_transcriptional_regulator[1])
   expect_equal(a$main_regulatory_source[2], "harmonizome_CHEA")
   expect_true(is.na(a$is_ligand[3]))
   expect_equal(nrow(EV_cargo_annotation_mouse), 19790)

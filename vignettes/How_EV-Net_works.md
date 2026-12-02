@@ -34,7 +34,7 @@ summarise interactions collected from many public databases:
     interactions;
 -   a **gene regulatory network**, describing which proteins can change
     the expression of which genes. The proteins with outgoing links in
-    this network are called **gene regulators**. They include
+    this network are called **transcriptional regulators**. They include
     transcription factors, but also other proteins whose regulatory
     links come from experiments such as gene perturbations, ChIP data,
     the literature or co-expression.
@@ -77,7 +77,7 @@ of each seed separately, before the regulatory step; it is not a cutoff
 on the final EV cargo–target scores.
 
 **Step 3: from regulators to target genes.** The remaining scores of the
-gene regulators are passed on to their target genes through the gene
+transcriptional regulators are passed on to their target genes through the gene
 regulatory network. A target gene receives a high regulatory potential
 if its regulators lie close downstream of the EV cargo molecule.
 
@@ -86,7 +86,7 @@ from ligands (1,287 in mouse), because it models communication through
 ligand–receptor binding. EVs can also deliver intracellular proteins and
 RNA by membrane fusion or endocytosis. EV-Net therefore starts the same
 random walk from **every molecule in the networks**: every node of the
-signalling network and every gene regulator (19,790 seeds in mouse,
+signalling network and every transcriptional regulator (19,790 seeds in mouse,
 24,845 in human). The algorithm itself is NicheNet’s.
 
 **Settings.** The EV-Net matrices use NicheNet’s default settings
@@ -108,7 +108,7 @@ downstream proteins and receptors, never to ligands (see
 repository).
 
 **EV cargo without predicted targets.** About 0.5% of the seeds (106 in
-mouse and 106 in human) never reach a gene regulator, so they have no
+mouse and 106 in human) never reach a transcriptional regulator, so they have no
 predicted target genes. EV-Net lists them when they are among your EV
 cargo and gives them no score.
 
@@ -224,13 +224,13 @@ Before choosing EV cargo for experimental validation, check:
     others.
 3.  **Why a top EV cargo scores high** (`annotate_EV_cargo()`, or
     `predict_EV_cargo_activities(annotate = "mouse")`). An EV cargo
-    molecule that is itself annotated as a gene regulator passes its
+    molecule that is itself annotated as a transcriptional regulator passes its
     score directly to its own regulatory targets. The annotation shows
-    whether a molecule is a ligand, a receptor or a gene regulator, how
+    whether a molecule is a ligand, a receptor or a transcriptional regulator, how
     many interactions it has, and the type and number of data sources
     behind its regulatory links. For example, SCLY, a cytosolic enzyme,
     has 1,859 regulatory links in the mouse network, all from a single
-    ChIP-derived data source. Half of the mouse gene regulators rest on
+    ChIP-derived data source. Half of the mouse transcriptional regulators rest on
     a single data source.
 4.  **The predicted target genes and signalling paths** of the top EV
     cargo (`get_weighted_EV_cargo_target_links()`,
@@ -312,7 +312,7 @@ Limitations to keep in mind:
 -   **Prior knowledge is incomplete and uneven.** Well-studied genes
     have more known interactions and tend to score somewhat higher (hub
     and popularity bias). Hub correction reduces, but does not remove,
-    this effect. Gene regulator annotations can rest on a single data
+    this effect. Transcriptional regulator annotations can rest on a single data
     source.
 -   **The networks are generic.** They are not specific to the recipient
     cell type and do not distinguish activating from inhibitory
@@ -373,7 +373,7 @@ the seed</td>
 (0.99: only the top 1% are kept)</td>
 </tr>
 <tr>
-<td>Gene regulator</td>
+<td>Transcriptional regulator</td>
 <td>A protein with links to target genes in the gene regulatory
 network</td>
 </tr>

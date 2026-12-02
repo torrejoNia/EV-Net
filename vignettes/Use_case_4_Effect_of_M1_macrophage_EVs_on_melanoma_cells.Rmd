@@ -210,7 +210,7 @@ EV_cargo_activities <- predict_EV_cargo_activities(geneset = geneset_oi,
 EV_cargo_activities <- EV_cargo_activities %>% arrange(-aupr_corrected) %>% mutate(rank = row_number())
 
 EV_cargo_activities %>%
-  select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, is_ligand, is_receptor, is_gene_regulator, gr_out_degree) %>%
+  select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, is_ligand, is_receptor, is_transcriptional_regulator, gr_out_degree) %>%
   mutate(across(c(auroc, aupr, aupr_corrected), ~ round(.x, 3)))
 
 summary(EV_cargo_activities$auroc)
@@ -270,7 +270,7 @@ CD14 is the co-receptor that presents LPS to TLR4. To follow how an EV cargo mol
 is predicted to reach its targets, `get_EV_cargo_signaling_path()` needs the EV
 cargo-to-regulator matrix, loaded with `load_EV_cargo_tf_matrix()` (75 MB for
 human). Its rows are restricted to the genes expressed in the recipient cells (plus
-the EV cargo), so that only expressed gene regulators are selected.
+the EV cargo), so that only expressed transcriptional regulators are selected.
 
 ```{r signalling-path}
 EV_cargo_oi <- "CD14"
@@ -301,7 +301,7 @@ distinguish from an effect of the CD14 protein.
 
 ### 10. Do the top EV cargo score through their own regulatory links?
 
-An EV cargo molecule annotated as a gene regulator passes part of its score directly
+An EV cargo molecule annotated as a transcriptional regulator passes part of its score directly
 to its own regulatory targets. To measure this, the propagation of each of the top 5
 EV cargo is recomputed as in nichenetr (personalised PageRank on the signalling
 network, damping factor 0.5, top 1% kept), checked against the matrix, and then
@@ -344,7 +344,7 @@ rescored <- suppressWarnings(predict_EV_cargo_activities(geneset_oi, background_
   arrange(-aupr_corrected) %>% mutate(rank_signalling_only = row_number())
 
 tibble(EV_cargo = top5) %>%
-  left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_gene_regulator, gr_out_degree,
+  left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_transcriptional_regulator, gr_out_degree,
                                            main_regulatory_source), by = "EV_cargo") %>%
   mutate(share_from_own_links = round(sapply(own_links[EV_cargo], `[[`, "share_in_gene_set"), 3)) %>%
   left_join(rescored %>% select(EV_cargo = test_EV_cargo, rank_signalling_only), by = "EV_cargo") %>%

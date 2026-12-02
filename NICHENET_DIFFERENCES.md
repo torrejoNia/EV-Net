@@ -20,7 +20,7 @@ it adds and what it leaves out.
   ligand-receptor + signalling network, multiplied by the gene regulatory
   network) and NicheNet's default parameters. The difference is the set of
   **seed nodes**: NicheNet uses only ligands, EV-Net uses every node of the
-  signalling network and every gene regulator, so that any protein or transcript
+  signalling network and every transcriptional regulator, so that any protein or transcript
   found in EV cargo can be scored.
 - **Scope.** EV-Net keeps only the functions needed for its workflow: predict
   which EV cargo best explain a gene set in recipient cells, find their target
@@ -70,7 +70,7 @@ in `R/` starts with a header naming the nichenetr file it comes from.
   `data-raw/build_EV_cargo_tf_matrix.R`.
 - `annotate_EV_cargo()` and the bundled tables `EV_cargo_annotation_mouse` and
   `EV_cargo_annotation_human`: for every EV cargo, its role in the networks (ligand,
-  receptor, gene regulator), its number of links, the type and number of data sources
+  receptor, transcriptional regulator), its number of links, the type and number of data sources
   behind its regulatory links, and its PubMed citations. Also available through
   `predict_EV_cargo_activities(annotate = "mouse")`.
 - EV-focused tutorials (`vignettes/Use_case_*.Rmd`).
@@ -123,7 +123,7 @@ The unused `get_weighted_EV_cargo_receptor_links()` was also removed.
 
 **EV cargo without predicted targets.** When an EV cargo's column in the
 EV_cargo-target matrix is constant across the background genes (for example all
-zeros, because the cargo never reaches a gene regulator in the network),
+zeros, because the cargo never reaches a transcriptional regulator in the network),
 nichenetr's `classification_evaluation_continuous_pred()` fills the start of the
 precision-recall curve with precision = 1. The AUPR then comes out at about 0.5,
 far above any informative cargo, so that cargo is ranked first by

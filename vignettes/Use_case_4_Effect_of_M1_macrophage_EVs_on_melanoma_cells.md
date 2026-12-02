@@ -240,7 +240,7 @@ genes (both directions) that are in the matrix.
     EV_cargo_activities <- EV_cargo_activities %>% arrange(-aupr_corrected) %>% mutate(rank = row_number())
 
     EV_cargo_activities %>%
-      select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, is_ligand, is_receptor, is_gene_regulator, gr_out_degree) %>%
+      select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, is_ligand, is_receptor, is_transcriptional_regulator, gr_out_degree) %>%
       mutate(across(c(auroc, aupr, aupr_corrected), ~ round(.x, 3)))
 
     #> # A tibble: 69 × 9
@@ -257,7 +257,7 @@ genes (both directions) that are in the matrix.
     #>  9     9 CD69          0.694 0.097          0.076 FALSE     TRUE       
     #> 10    10 SRGAP2        0.752 0.097          0.076 FALSE     FALSE      
     #> # ℹ 59 more rows
-    #> # ℹ 2 more variables: is_gene_regulator <lgl>, gr_out_degree <int>
+    #> # ℹ 2 more variables: is_transcriptional_regulator <lgl>, gr_out_degree <int>
 
     summary(EV_cargo_activities$auroc)
 
@@ -331,7 +331,7 @@ cargo molecule is predicted to reach its targets,
 `get_EV_cargo_signaling_path()` needs the EV cargo-to-regulator matrix,
 loaded with `load_EV_cargo_tf_matrix()` (75 MB for human). Its rows are
 restricted to the genes expressed in the recipient cells (plus the EV
-cargo), so that only expressed gene regulators are selected.
+cargo), so that only expressed transcriptional regulators are selected.
 
     EV_cargo_oi <- "CD14"
     targets_oi <- c("IL1B", "CXCL8")
@@ -386,8 +386,8 @@ cargo), so that only expressed gene regulators are selected.
                                                        sig_color = "indianred", gr_color = "steelblue")
     DiagrammeR::render_graph(graph_min_max, layout = "tree")
 
-<div class="grViz html-widget html-fill-item" id="htmlwidget-8a3fd7d9cd6b459ee8ab" style="width:2100px;height:1500px;"></div>
-<script type="application/json" data-for="htmlwidget-8a3fd7d9cd6b459ee8ab">{"x":{"diagram":"digraph {\n\ngraph [layout = \"neato\",\n       outputorder = \"edgesfirst\",\n       bgcolor = \"white\"]\n\nnode [fontname = \"Helvetica\",\n      fontsize = \"10\",\n      shape = \"circle\",\n      fixedsize = \"true\",\n      width = \"0.5\",\n      style = \"filled\",\n      fillcolor = \"aliceblue\",\n      color = \"gray70\",\n      fontcolor = \"gray50\"]\n\nedge [fontname = \"Helvetica\",\n     fontsize = \"8\",\n     len = \"1.5\",\n     color = \"gray80\",\n     arrowsize = \"0.5\"]\n\n  \"1\" [label = \"CD14\", style = \"filled\", width = \"0.75\", fillcolor = \"#CD5C5C\", fontcolor = \"white\", pos = \"0,7!\"] \n  \"2\" [label = \"IKBKB\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"6,3!\"] \n  \"3\" [label = \"LY96\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"8,5!\"] \n  \"4\" [label = \"MYD88\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"9.5,4!\"] \n  \"5\" [label = \"NFKB1\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"8.5,2!\"] \n  \"6\" [label = \"TLR4\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"8,6!\"] \n  \"7\" [label = \"CXCL8\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"6.5,1!\"] \n  \"8\" [label = \"IL1B\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"11.5,1!\"] \n\"1\"->\"2\" [penwidth = \"0.919776303958332\", color = \"indianred\"] \n\"1\"->\"3\" [penwidth = \"1.34968294264248\", color = \"indianred\"] \n\"1\"->\"4\" [penwidth = \"1.16493131575024\", color = \"indianred\"] \n\"1\"->\"5\" [penwidth = \"0.75\", color = \"indianred\"] \n\"1\"->\"6\" [penwidth = \"1.41891780356219\", color = \"indianred\"] \n\"2\"->\"5\" [penwidth = \"1.75\", color = \"indianred\"] \n\"3\"->\"2\" [penwidth = \"1.19278285708626\", color = \"indianred\"] \n\"3\"->\"4\" [penwidth = \"1.21880792863887\", color = \"indianred\"] \n\"3\"->\"5\" [penwidth = \"0.75\", color = \"indianred\"] \n\"4\"->\"2\" [penwidth = \"1.17204385877774\", color = \"indianred\"] \n\"4\"->\"5\" [penwidth = \"0.922953005175306\", color = \"indianred\"] \n\"5\"->\"2\" [penwidth = \"1.24723134325453\", color = \"indianred\"] \n\"5\"->\"3\" [penwidth = \"0.762905957105144\", color = \"indianred\"] \n\"6\"->\"2\" [penwidth = \"1.19278285708626\", color = \"indianred\"] \n\"6\"->\"3\" [penwidth = \"1.3597672934954\", color = \"indianred\"] \n\"6\"->\"4\" [penwidth = \"1.55045692710325\", color = \"indianred\"] \n\"6\"->\"5\" [penwidth = \"1.1840161199665\", color = \"indianred\"] \n\"1\"->\"7\" [penwidth = \"0.751539946999429\", color = \"steelblue\"] \n\"1\"->\"8\" [penwidth = \"0.898771443102873\", color = \"steelblue\"] \n\"2\"->\"7\" [penwidth = \"1.01872178307325\", color = \"steelblue\"] \n\"3\"->\"7\" [penwidth = \"0.75\", color = \"steelblue\"] \n\"3\"->\"8\" [penwidth = \"0.754456702871386\", color = \"steelblue\"] \n\"4\"->\"7\" [penwidth = \"0.856119808279211\", color = \"steelblue\"] \n\"4\"->\"8\" [penwidth = \"0.769862279319409\", color = \"steelblue\"] \n\"5\"->\"7\" [penwidth = \"1.75\", color = \"steelblue\"] \n\"5\"->\"8\" [penwidth = \"1.43491313925153\", color = \"steelblue\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-bd0cc992b604fc60fc16" style="width:2100px;height:1500px;"></div>
+<script type="application/json" data-for="htmlwidget-bd0cc992b604fc60fc16">{"x":{"diagram":"digraph {\n\ngraph [layout = \"neato\",\n       outputorder = \"edgesfirst\",\n       bgcolor = \"white\"]\n\nnode [fontname = \"Helvetica\",\n      fontsize = \"10\",\n      shape = \"circle\",\n      fixedsize = \"true\",\n      width = \"0.5\",\n      style = \"filled\",\n      fillcolor = \"aliceblue\",\n      color = \"gray70\",\n      fontcolor = \"gray50\"]\n\nedge [fontname = \"Helvetica\",\n     fontsize = \"8\",\n     len = \"1.5\",\n     color = \"gray80\",\n     arrowsize = \"0.5\"]\n\n  \"1\" [label = \"CD14\", style = \"filled\", width = \"0.75\", fillcolor = \"#CD5C5C\", fontcolor = \"white\", pos = \"0,7!\"] \n  \"2\" [label = \"IKBKB\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"6,3!\"] \n  \"3\" [label = \"LY96\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"8,5!\"] \n  \"4\" [label = \"MYD88\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"9.5,4!\"] \n  \"5\" [label = \"NFKB1\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"8.5,2!\"] \n  \"6\" [label = \"TLR4\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"8,6!\"] \n  \"7\" [label = \"CXCL8\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"6.5,1!\"] \n  \"8\" [label = \"IL1B\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"11.5,1!\"] \n\"1\"->\"2\" [penwidth = \"0.919776303958332\", color = \"indianred\"] \n\"1\"->\"3\" [penwidth = \"1.34968294264248\", color = \"indianred\"] \n\"1\"->\"4\" [penwidth = \"1.16493131575024\", color = \"indianred\"] \n\"1\"->\"5\" [penwidth = \"0.75\", color = \"indianred\"] \n\"1\"->\"6\" [penwidth = \"1.41891780356219\", color = \"indianred\"] \n\"2\"->\"5\" [penwidth = \"1.75\", color = \"indianred\"] \n\"3\"->\"2\" [penwidth = \"1.19278285708626\", color = \"indianred\"] \n\"3\"->\"4\" [penwidth = \"1.21880792863887\", color = \"indianred\"] \n\"3\"->\"5\" [penwidth = \"0.75\", color = \"indianred\"] \n\"4\"->\"2\" [penwidth = \"1.17204385877774\", color = \"indianred\"] \n\"4\"->\"5\" [penwidth = \"0.922953005175306\", color = \"indianred\"] \n\"5\"->\"2\" [penwidth = \"1.24723134325453\", color = \"indianred\"] \n\"5\"->\"3\" [penwidth = \"0.762905957105144\", color = \"indianred\"] \n\"6\"->\"2\" [penwidth = \"1.19278285708626\", color = \"indianred\"] \n\"6\"->\"3\" [penwidth = \"1.3597672934954\", color = \"indianred\"] \n\"6\"->\"4\" [penwidth = \"1.55045692710325\", color = \"indianred\"] \n\"6\"->\"5\" [penwidth = \"1.1840161199665\", color = \"indianred\"] \n\"1\"->\"7\" [penwidth = \"0.751539946999429\", color = \"steelblue\"] \n\"1\"->\"8\" [penwidth = \"0.898771443102873\", color = \"steelblue\"] \n\"2\"->\"7\" [penwidth = \"1.01872178307325\", color = \"steelblue\"] \n\"3\"->\"7\" [penwidth = \"0.75\", color = \"steelblue\"] \n\"3\"->\"8\" [penwidth = \"0.754456702871386\", color = \"steelblue\"] \n\"4\"->\"7\" [penwidth = \"0.856119808279211\", color = \"steelblue\"] \n\"4\"->\"8\" [penwidth = \"0.769862279319409\", color = \"steelblue\"] \n\"5\"->\"7\" [penwidth = \"1.75\", color = \"steelblue\"] \n\"5\"->\"8\" [penwidth = \"1.43491313925153\", color = \"steelblue\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 
 The predicted path runs from CD14 through TLR4, its co-receptor LY96
 (MD-2) and the adaptor MYD88 to NF-κB (NFKB1, IKBKB), which regulates
@@ -399,12 +399,12 @@ from an effect of the CD14 protein.
 
 ### 10. Do the top EV cargo score through their own regulatory links?
 
-An EV cargo molecule annotated as a gene regulator passes part of its
-score directly to its own regulatory targets. To measure this, the
-propagation of each of the top 5 EV cargo is recomputed as in nichenetr
-(personalised PageRank on the signalling network, damping factor 0.5,
-top 1% kept), checked against the matrix, and then recomputed without
-the EV cargo’s own regulatory links.
+An EV cargo molecule annotated as a transcriptional regulator passes
+part of its score directly to its own regulatory targets. To measure
+this, the propagation of each of the top 5 EV cargo is recomputed as in
+nichenetr (personalised PageRank on the signalling network, damping
+factor 0.5, top 1% kept), checked against the matrix, and then
+recomputed without the EV cargo’s own regulatory links.
 
     allgenes <- sort(unique(c(lr_sig$from, lr_sig$to, gr$from, gr$to)))
     id <- setNames(seq_along(allgenes), allgenes)
@@ -445,7 +445,7 @@ the EV cargo’s own regulatory links.
       arrange(-aupr_corrected) %>% mutate(rank_signalling_only = row_number())
 
     tibble(EV_cargo = top5) %>%
-      left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_gene_regulator, gr_out_degree,
+      left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_transcriptional_regulator, gr_out_degree,
                                                main_regulatory_source), by = "EV_cargo") %>%
       mutate(share_from_own_links = round(sapply(own_links[EV_cargo], `[[`, "share_in_gene_set"), 3)) %>%
       left_join(rescored %>% select(EV_cargo = test_EV_cargo, rank_signalling_only), by = "EV_cargo") %>%

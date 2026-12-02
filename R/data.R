@@ -146,7 +146,7 @@
 #'   \item{EV_cargo}{Gene symbol.}
 #'   \item{is_ligand}{Ligand in the NicheNet ligand-receptor network.}
 #'   \item{is_receptor}{Receptor in the NicheNet ligand-receptor network.}
-#'   \item{is_gene_regulator}{Has outgoing links in the gene regulatory network, i.e. is treated as a regulator of target genes (not necessarily a transcription factor).}
+#'   \item{is_transcriptional_regulator}{Has outgoing links in the gene regulatory network, i.e. is treated as a regulator of target genes (not necessarily a transcription factor).}
 #'   \item{lr_sig_out_degree, lr_sig_in_degree}{Number of outgoing and incoming links in the ligand-signalling network.}
 #'   \item{gr_out_degree}{Number of target genes in the gene regulatory network.}
 #'   \item{n_regulatory_sources}{Number of data sources supporting its gene regulatory links.}

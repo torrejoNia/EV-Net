@@ -18,10 +18,10 @@ networks get \code{NA}.
 }
 \description{
 \code{annotate_EV_cargo} Returns, for each EV cargo, its role in the
-NicheNet v2 prior knowledge networks (ligand, receptor, gene regulator), its number of
+NicheNet v2 prior knowledge networks (ligand, receptor, transcriptional regulator), its number of
 links, the evidence behind its gene regulatory links and its number of PubMed
 citations. Use it to see why an EV cargo scores high: for example, an EV cargo
-annotated as a gene regulator in a single data source can score high through its
+annotated as a transcriptional regulator in a single data source can score high through its
 own regulatory links rather than through signalling.
 }
 \examples{

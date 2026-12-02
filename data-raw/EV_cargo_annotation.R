@@ -37,7 +37,7 @@ for (organism in names(files)) {
     EV_cargo = EV_cargo,
     is_ligand = EV_cargo %in% lr_network$from,
     is_receptor = EV_cargo %in% lr_network$to,
-    is_gene_regulator = EV_cargo %in% gr$from,
+    is_transcriptional_regulator = EV_cargo %in% gr$from,
     lr_sig_out_degree = degree(lr_sig, "from"),
     lr_sig_in_degree = degree(lr_sig, "to"),
     gr_out_degree = degree(gr, "from"))

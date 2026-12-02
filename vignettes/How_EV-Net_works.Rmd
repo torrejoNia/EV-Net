@@ -40,7 +40,7 @@ networks summarise interactions collected from many public databases:
   ligand–receptor interactions and intracellular signalling interactions;
 - a **gene regulatory network**, describing which proteins can change the expression
   of which genes. The proteins with outgoing links in this network are called
-  **gene regulators**. They include transcription factors, but also other proteins
+  **transcriptional regulators**. They include transcription factors, but also other proteins
   whose regulatory links come from experiments such as gene perturbations, ChIP
   data, the literature or co-expression.
 
@@ -85,7 +85,7 @@ downstream of the EV cargo molecule.
 ligands (1,287 in mouse), because it models communication through ligand–receptor
 binding. EVs can also deliver intracellular proteins and RNA by membrane fusion or
 endocytosis. EV-Net therefore starts the same random walk from **every molecule in
-the networks**: every node of the signalling network and every gene regulator
+the networks**: every node of the signalling network and every transcriptional regulator
 (19,790 seeds in mouse, 24,845 in human). The algorithm itself is NicheNet's.
 
 **Settings.** The EV-Net matrices use NicheNet's default settings (damping factor
@@ -104,13 +104,13 @@ downstream proteins and receptors, never to ligands (see
 `additional_experiments/signal_directionality_experiment` in the repository).
 
 **EV cargo without predicted targets.** About 0.5% of the seeds (106 in mouse and
-106 in human) never reach a gene regulator, so they have no predicted target genes.
+106 in human) never reach a transcriptional regulator, so they have no predicted target genes.
 EV-Net lists them when they are among your EV cargo and gives them no score.
 
 ### A small example
 
 The code below builds a toy network with a ligand (`L`), its receptor (`R`), three
-signalling proteins (`S1`, `S2`, `Cargo`) and two gene regulators (`TF1`, `TF2`)
+signalling proteins (`S1`, `S2`, `Cargo`) and two transcriptional regulators (`TF1`, `TF2`)
 that regulate four target genes. `Cargo` is an intracellular protein delivered by
 EVs.
 
@@ -200,12 +200,12 @@ Before choosing EV cargo for experimental validation, check:
    small p-value does not by itself mean that an EV cargo stands out from the others.
 3. **Why a top EV cargo scores high** (`annotate_EV_cargo()`, or
    `predict_EV_cargo_activities(annotate = "mouse")`). An EV cargo molecule that is
-   itself annotated as a gene regulator passes its score directly to its own
+   itself annotated as a transcriptional regulator passes its score directly to its own
    regulatory targets. The annotation shows whether a molecule is a ligand, a
-   receptor or a gene regulator, how many interactions it has, and the type and
+   receptor or a transcriptional regulator, how many interactions it has, and the type and
    number of data sources behind its regulatory links. For example, SCLY, a
    cytosolic enzyme, has 1,859 regulatory links in the mouse network, all from a
-   single ChIP-derived data source. Half of the mouse gene regulators rest on a
+   single ChIP-derived data source. Half of the mouse transcriptional regulators rest on a
    single data source.
 4. **The predicted target genes and signalling paths** of the top EV cargo
    (`get_weighted_EV_cargo_target_links()`, `get_EV_cargo_signaling_path()`): do
@@ -245,7 +245,7 @@ Limitations to keep in mind:
 
 - **Prior knowledge is incomplete and uneven.** Well-studied genes have more known
   interactions and tend to score somewhat higher (hub and popularity bias). Hub
-  correction reduces, but does not remove, this effect. Gene regulator annotations
+  correction reduces, but does not remove, this effect. Transcriptional regulator annotations
   can rest on a single data source.
 - **The networks are generic.** They are not specific to the recipient cell type and
   do not distinguish activating from inhibitory interactions.
@@ -268,7 +268,7 @@ Limitations to keep in mind:
 | Random walk with restart | A walk through the network that follows interactions at random and regularly jumps back to the seed; it measures how easily a signal reaches each protein |
 | Damping factor | The probability that the walk continues rather than jumping back to the seed |
 | `ltf_cutoff` | The fraction of each seed's propagation scores that are set to zero (0.99: only the top 1% are kept) |
-| Gene regulator | A protein with links to target genes in the gene regulatory network |
+| Transcriptional regulator | A protein with links to target genes in the gene regulatory network |
 | Regulatory potential | The score of an EV cargo molecule for a target gene in the EV cargo-target matrix |
 | Gene set of interest | The genes that change in the recipient tissue |
 | Background genes | All genes expressed in the recipient tissue |

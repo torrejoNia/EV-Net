@@ -47,6 +47,6 @@ test_that("annotate adds the network annotation columns", {
   m <- d$matrix; colnames(m)[1:2] <- c("Scly", "Tnf")
   res <- suppressWarnings(suppressMessages(
     predict_EV_cargo_activities(d$geneset, d$background, m, colnames(m), annotate = "mouse")))
-  expect_true(all(c("is_gene_regulator", "gr_out_degree", "main_regulatory_source") %in% names(res)))
-  expect_true(res$is_gene_regulator[res$test_EV_cargo == "Scly"])
+  expect_true(all(c("is_transcriptional_regulator", "gr_out_degree", "main_regulatory_source") %in% names(res)))
+  expect_true(res$is_transcriptional_regulator[res$test_EV_cargo == "Scly"])
 })

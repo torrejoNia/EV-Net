@@ -182,7 +182,7 @@ EV_cargo_activities <- predict_EV_cargo_activities(geneset = geneset_oi,
 EV_cargo_activities <- EV_cargo_activities %>% arrange(-aupr_corrected) %>% mutate(rank = row_number())
 
 EV_cargo_activities %>%
-  select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, pval, p_adj, is_gene_regulator, gr_out_degree) %>%
+  select(rank, test_EV_cargo, auroc, aupr, aupr_corrected, pval, p_adj, is_transcriptional_regulator, gr_out_degree) %>%
   mutate(across(c(auroc, aupr, aupr_corrected), ~ round(.x, 4)), across(c(pval, p_adj), ~ signif(.x, 2)))
 
 c(best_auroc = round(max(EV_cargo_activities$auroc, na.rm = TRUE), 3),
@@ -226,7 +226,7 @@ print(make_heatmap_ggplot(t(active_EV_cargo_target_links[order_targets, order_EV
 
 ### 9. Do the top EV cargo score through their own regulatory links?
 
-An EV cargo molecule annotated as a gene regulator passes part of its score directly
+An EV cargo molecule annotated as a transcriptional regulator passes part of its score directly
 to its own regulatory targets. To measure this, the propagation of each of the top 5
 EV cargo is recomputed as in nichenetr (personalised PageRank on the signalling
 network, damping factor 0.5, top 1% kept), checked against the matrix, and then
@@ -269,7 +269,7 @@ rescored <- suppressWarnings(predict_EV_cargo_activities(geneset_oi, background_
   arrange(-aupr_corrected) %>% mutate(rank_signalling_only = row_number())
 
 own_links_table <- tibble(EV_cargo = top5) %>%
-  left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_gene_regulator, gr_out_degree,
+  left_join(EV_cargo_activities %>% select(EV_cargo = test_EV_cargo, rank, is_transcriptional_regulator, gr_out_degree,
                                            main_regulatory_source), by = "EV_cargo") %>%
   mutate(share_of_gene_set_score_from_own_links = round(sapply(own_links[EV_cargo], `[[`, "share_in_gene_set"), 3)) %>%
   left_join(rescored %>% select(EV_cargo = test_EV_cargo, rank_signalling_only), by = "EV_cargo")

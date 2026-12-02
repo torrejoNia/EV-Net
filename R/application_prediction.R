@@ -34,7 +34,7 @@
 #' @return A tibble giving several EV_cargo activity scores. Following columns in the tibble: $test_EV_cargo, $auroc, $aupr, $aupr_corrected and $pearson. When \code{n_iter > 0}, also $pval (random gene set p-value of $aupr_corrected) and $p_adj (Benjamini-Hochberg adjusted p-value). With \code{annotate}, also the columns of \code{\link{annotate_EV_cargo}}.
 #'
 #' @details Some EV cargo have no predicted target genes: their column in the
-#' EV_cargo-target matrix is all zeros (they never reach a gene regulator in the
+#' EV_cargo-target matrix is all zeros (they never reach a transcriptional regulator in the
 #' network), or it is constant across the background genes. Their activity cannot
 #' be estimated, so all their scores are \code{NA} and they are placed last when
 #' sorting by score. A message lists them.

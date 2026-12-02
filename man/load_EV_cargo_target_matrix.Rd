@@ -29,7 +29,7 @@ checksum, stores it in a local cache folder and loads it.
 \details{
 The matrices were built with the NicheNet procedure on the NicheNet
 v2 networks (Zenodo record 7074291), using every node of the ligand-receptor +
-signalling network and every gene regulator as a seed, with
+signalling network and every transcriptional regulator as a seed, with
 \code{damping_factor = 0.5} and \code{ltf_cutoff = 0.99}. How they were built
 is documented in the vignettes "Building the EV cargo-target matrix (mouse)"
 and "(human)".
@@ -49,7 +49,7 @@ free memory with \code{gc()}.
 
 Some columns contain only zeros (106 in each matrix: 0.5\\% of the mouse and 0.4\\%
 of the human columns): these seeds never
-reach a gene regulator in the network, so no target genes can be predicted for
+reach a transcriptional regulator in the network, so no target genes can be predicted for
 them, and they cannot be meaningfully ranked by
 \code{\link{predict_EV_cargo_activities}}, which gives them \code{NA} scores
 and lists them in a message when they are among the potential EV cargo.

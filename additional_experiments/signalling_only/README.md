@@ -4,13 +4,13 @@ Which EV cargo remain top-ranked when they are scored only through signalling, w
 their own gene regulatory links? (Reviewer 3, point VIII; Anaïs Baudot, comment C35.)
 
 In the NicheNet model, the score of an EV cargo c for a target gene t sums, over all
-gene regulators k, the propagation score of c to k (`ltf[c, k]`, after `ltf_cutoff`)
-times the regulatory link from k to t. If c is itself annotated as a gene regulator,
+transcriptional regulators k, the propagation score of c to k (`ltf[c, k]`, after `ltf_cutoff`)
+times the regulatory link from k to t. If c is itself annotated as a transcriptional regulator,
 its own regulatory links enter through `ltf[c, c]`. Setting `ltf[c, c] = 0` for each
 EV cargo removes exactly its own regulatory links and keeps everything that reaches
 other regulators through signalling. (nichenetr's `remove_direct_links = "ligand"`
 removes the regulatory links of all seeds at once; in EV-Net, where every node is a
-seed, that would remove all gene regulators, so it cannot be used here.)
+seed, that would remove all transcriptional regulators, so it cannot be used here.)
 
 **Result in short:** the rankings barely change for EV cargo that are not gene
 regulators, and the top of use case 1 is stable: Scly does not depend on its 1,859
@@ -26,10 +26,10 @@ figure `results/rank_signalling_only.png` (and `.pdf`).
 
 | | Use case 1 (275 EV cargo) | Use case 2 (34 EV cargo) |
 |---|---|---|
-| Gene regulators | 73 | 12 |
+| Transcriptional regulators | 73 | 12 |
 | Spearman correlation between the two rankings | 0.97 | 0.92 |
 | Top 10 kept | 9 of 10 | 9 of 10 |
-| Gene regulators in the top 10, before / after | 4 / 4 | 6 / 6 |
+| Transcriptional regulators in the top 10, before / after | 4 / 4 | 6 / 6 |
 | Highest AUROC, signalling only | 0.575 | 0.538 |
 
 | EV cargo | Use case | Rank | Rank, own regulatory links removed | Regulatory links |
@@ -50,7 +50,7 @@ score.
 - The rebuilt columns (nichenetr `construct_ligand_tf_matrix()` and
   `construct_tf_target_matrix()`, damping 0.5, `ltf_cutoff` 0.99) are identical to the
   deposited EV-Net matrix (maximum difference 0 over 22,521 genes and 304 EV cargo).
-- EV cargo that are not gene regulators have identical scores with and without the
+- EV cargo that are not transcriptional regulators have identical scores with and without the
   change, as expected.
 - Use case 1 reproduces the tutorial scores exactly. In use case 2, the tutorial's
   background contains 365 duplicated genes (from the recipient table), which shifts its
