@@ -77,35 +77,110 @@ load_EV_cargo_target_matrix <- function(organism = c("mouse", "human"),
                                         cache_dir = tools::R_user_dir("EVNet", which = "cache"),
                                         timeout = 14400) {
   organism <- match.arg(organism)
-  info <- EV_cargo_target_matrix_files[[organism]]
-  path <- file.path(cache_dir, info$file)
-
-  # Download only when the file is missing or incomplete
-  if (!file.exists(path) || file.size(path) != info$size) {
-    dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
-    message("Downloading the ", organism, " EV cargo-target matrix (",
-            round(info$size / 1e9, 1), " GB) from Zenodo (doi:", info$doi, ") to ", cache_dir)
-    old_options <- options(timeout = max(timeout, getOption("timeout")))
-    on.exit(options(old_options), add = TRUE)
-    tmp <- paste0(path, ".part")
-    status <- tryCatch(utils::download.file(info$url, tmp, mode = "wb"),
-                       error = function(e) { message(conditionMessage(e)); 1L })
-    if (status != 0) {
-      unlink(tmp)
-      stop("The download failed. Try again, or download the file manually from ",
-           info$url, " into ", cache_dir)
-    }
-    if (unname(tools::md5sum(tmp)) != info$md5) {
-      unlink(tmp)
-      stop("The downloaded file is incomplete or corrupted (MD5 checksum mismatch). Please try again.")
-    }
-    file.rename(tmp, path)
-  }
-
+  path <- download_EVNet_file(EV_cargo_target_matrix_files[[organism]], "EV cargo-target matrix",
+                              organism, cache_dir, timeout)
   EV_cargo_target_matrix <- readRDS(path)
   message("Loaded the ", organism, " EV cargo-target matrix: ", nrow(EV_cargo_target_matrix),
           " target genes x ", ncol(EV_cargo_target_matrix), " EV cargo.")
   EV_cargo_target_matrix
+}
+
+# Downloads a Zenodo file into cache_dir (only when missing or incomplete), checks its MD5
+# checksum and returns its local path.
+download_EVNet_file <- function(info, what, organism, cache_dir, timeout) {
+  path <- file.path(cache_dir, info$file)
+  if (file.exists(path) && file.size(path) == info$size) return(path)
+  if (is.na(info$url))
+    stop("The ", organism, " ", what, " is not available for download yet. ",
+         "Build it with data-raw/build_EV_cargo_tf_matrix.R and save it as ", file.path(cache_dir, info$file))
+  dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
+  message("Downloading the ", organism, " ", what, " (", round(info$size / 1e6), " MB) from Zenodo (doi:",
+          info$doi, ") to ", cache_dir)
+  old_options <- options(timeout = max(timeout, getOption("timeout")))
+  on.exit(options(old_options), add = TRUE)
+  tmp <- paste0(path, ".part")
+  status <- tryCatch(utils::download.file(info$url, tmp, mode = "wb"),
+                     error = function(e) { message(conditionMessage(e)); 1L })
+  if (status != 0) {
+    unlink(tmp)
+    stop("The download failed. Try again, or download the file manually from ",
+         info$url, " into ", cache_dir)
+  }
+  if (unname(tools::md5sum(tmp)) != info$md5) {
+    unlink(tmp)
+    stop("The downloaded file is incomplete or corrupted (MD5 checksum mismatch). Please try again.")
+  }
+  file.rename(tmp, path)
+  path
+}
+
+# Zenodo files of the EV cargo-to-regulator matrices (CC-BY 4.0).
+EV_cargo_tf_matrix_files <- list(
+  mouse = list(
+    file = "EV_cargo_tf_matrix.rds",
+    url  = "https://zenodo.org/records/24734666/files/EV_cargo_tf_matrix.rds",
+    doi  = "10.5281/zenodo.24734666",
+    size = 36537840,
+    md5  = "ffd9bf4455939887eefbe911aa626659"
+  ),
+  human = list(
+    file = "EV_cargo_tf_matrix_human.rds",
+    url  = "https://zenodo.org/records/24734666/files/EV_cargo_tf_matrix_human.rds",
+    doi  = "10.5281/zenodo.24734666",
+    size = 75428567,
+    md5  = "6315ec182b64f4c676606cac77c0b608"
+  )
+)
+
+#' @title Download and load an EV cargo-to-regulator matrix
+#'
+#' @description \code{load_EV_cargo_tf_matrix} downloads the mouse or human EV
+#' cargo-to-regulator matrix from Zenodo (only the first time), checks its MD5
+#' checksum, stores it in a local cache folder and loads it. This is the matrix that
+#' \code{\link{get_EV_cargo_signaling_path}} needs to find the gene regulators
+#' through which an EV cargo is predicted to act on its target genes.
+#'
+#' @usage
+#' load_EV_cargo_tf_matrix(organism = c("mouse", "human"),
+#'                         cache_dir = tools::R_user_dir("EVNet", which = "cache"),
+#'                         timeout = 3600)
+#'
+#' @inheritParams load_EV_cargo_target_matrix
+#' @param timeout Maximum time in seconds allowed for the download. Default: 3600.
+#'
+#' @return A sparse matrix (\code{dgCMatrix}) with genes in rows and EV cargo in
+#' columns. Each column contains the personalised PageRank scores of one EV cargo on
+#' the ligand-signalling network, after \code{ltf_cutoff} (all but the top 1\% of the
+#' scores are set to 0).
+#'
+#' @details The EV cargo-target matrix is this matrix multiplied by the gene
+#' regulatory network, so both have the same EV cargo and settings
+#' (\code{damping_factor = 0.5}, \code{ltf_cutoff = 0.99}). The matrices are built
+#' with \code{data-raw/build_EV_cargo_tf_matrix.R} and deposited in Zenodo
+#' (\doi{10.5281/zenodo.24734666}).
+#'
+#' \itemize{
+#'   \item Mouse: \code{EV_cargo_tf_matrix.rds}, 37 MB, 22,521 genes x 19,790 EV cargo.
+#'   \item Human: \code{EV_cargo_tf_matrix_human.rds}, 75 MB, 33,354 genes x 24,845 EV cargo.
+#' }
+#'
+#' @examples
+#' \dontrun{
+#' EV_cargo_tf_matrix = load_EV_cargo_tf_matrix(organism = "mouse")
+#' }
+#'
+#' @export
+#'
+load_EV_cargo_tf_matrix <- function(organism = c("mouse", "human"),
+                                    cache_dir = tools::R_user_dir("EVNet", which = "cache"),
+                                    timeout = 3600) {
+  organism <- match.arg(organism)
+  path <- download_EVNet_file(EV_cargo_tf_matrix_files[[organism]], "EV cargo-to-regulator matrix",
+                              organism, cache_dir, timeout)
+  EV_cargo_tf_matrix <- readRDS(path)
+  message("Loaded the ", organism, " EV cargo-to-regulator matrix: ", nrow(EV_cargo_tf_matrix),
+          " genes x ", ncol(EV_cargo_tf_matrix), " EV cargo.")
+  EV_cargo_tf_matrix
 }
 
 #' @title Annotate EV cargo with their role and connectivity in the network

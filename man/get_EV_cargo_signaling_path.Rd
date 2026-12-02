@@ -7,7 +7,7 @@
 get_EV_cargo_signaling_path(EV_cargo_tf_matrix, EV_cargo_all, targets_all, top_n_regulators = 4, weighted_networks, EV_cargo_position = "cols", minmax_scaling = FALSE)
 }
 \arguments{
-\item{EV_cargo_tf_matrix}{A matrix of EV_cargo-regulator probability scores}
+\item{EV_cargo_tf_matrix}{A matrix (dense or sparse) of EV_cargo-to-regulator scores, with regulators in rows and EV_cargo in columns: the propagation scores of each EV_cargo through the ligand-signalling network after \code{ltf_cutoff} (not the EV cargo-target matrix).}
 
 \item{EV_cargo_all}{A character vector of one or more EV_cargo of interest}
 

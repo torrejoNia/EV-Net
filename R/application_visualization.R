@@ -16,7 +16,7 @@
 #' @usage
 #' get_EV_cargo_signaling_path(EV_cargo_tf_matrix, EV_cargo_all, targets_all, top_n_regulators = 4, weighted_networks, EV_cargo_position = "cols", minmax_scaling = FALSE)
 #'
-#' @param EV_cargo_tf_matrix A matrix of EV_cargo-regulator probability scores
+#' @param EV_cargo_tf_matrix A matrix (dense or sparse) of EV_cargo-to-regulator scores, with regulators in rows and EV_cargo in columns: the propagation scores of each EV_cargo through the ligand-signalling network after \code{ltf_cutoff} (not the EV cargo-target matrix).
 #' @param EV_cargo_all A character vector of one or more EV_cargo of interest
 #' @param targets_all A character vector of one or more target genes of interest
 #' @param top_n_regulators The number of top regulators that should be included in the EV_cargo-target signaling network. Top regulators are regulators that score both high for being upstream of the target gene(s) and high for being downstream of the EV_cargo. Default: 4.
@@ -54,8 +54,8 @@ get_EV_cargo_signaling_path = function(EV_cargo_tf_matrix, EV_cargo_all, targets
   if (!is.numeric(weighted_networks$gr$weight))
     stop("gr must contain a column named data source weights")
 
-  if(!is.matrix(EV_cargo_tf_matrix))
-    stop("EV_cargo_tf_matrix should be a matrix")
+  if(!is.matrix(EV_cargo_tf_matrix) && !inherits(EV_cargo_tf_matrix, "Matrix"))
+    stop("EV_cargo_tf_matrix should be a matrix (dense or sparse)")
   if (EV_cargo_position == "cols"){
     if(sum((EV_cargo_all %in% colnames(EV_cargo_tf_matrix)) == FALSE) > 0)
       stop("EV_cargo should be in EV_cargo_tf_matrix")

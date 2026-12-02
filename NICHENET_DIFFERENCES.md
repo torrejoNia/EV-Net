@@ -63,6 +63,11 @@ in `R/` starts with a header naming the nichenetr file it comes from.
   (`vignettes/Build_EV_cargo_target_matrix_mouse.Rmd`, `..._human.Rmd`).
 - `load_EV_cargo_target_matrix()`, which downloads either matrix from Zenodo,
   checks it and keeps it in a local cache.
+- `load_EV_cargo_tf_matrix()`, which downloads the EV cargo-to-regulator matrices
+  (the equivalent of NicheNet's `ligand_tf_matrix`, used by
+  `get_EV_cargo_signaling_path()`; Zenodo
+  [24734666](https://zenodo.org/records/24734666)), built with
+  `data-raw/build_EV_cargo_tf_matrix.R`.
 - `annotate_EV_cargo()` and the bundled tables `EV_cargo_annotation_mouse` and
   `EV_cargo_annotation_human`: for every EV cargo, its role in the networks (ligand,
   receptor, gene regulator), its number of links, the type and number of data sources
