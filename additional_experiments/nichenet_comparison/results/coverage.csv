@@ -1,3 +1,5 @@
-"use_case","cargo_list","nichenet_in_matrix","nichenet_scored","evnet_in_matrix","evnet_scored"
-"Use case 1",284,9,7,275,275
-"Use case 2",37,4,4,34,34
+"use_case","organism","cargo_list","nichenet_in_matrix","nichenet_scored","evnet_in_matrix","evnet_scored","geneset","background"
+"Use case 1","mouse",548,26,22,493,491,1157,10220
+"Use case 2","mouse",37,4,4,34,34,77,8610
+"Use case 3","mouse",46,0,0,42,42,508,5061
+"Use case 4","human",69,9,7,69,69,241,11428

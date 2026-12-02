@@ -14,7 +14,7 @@ use cases, the default setting reproduces the deposited EV-Net matrix exactly (m
 difference 0).
 
 **Result in short:** across damping factors 0.1–0.9 and `ltf_cutoff` 0.9–0.99, the
-rankings stay close to the default ones (median Spearman correlation 0.83–0.90) and
+rankings stay close to the default ones (median Spearman correlation 0.83–0.92) and
 the top-ranked EV cargo stay at the top. Only the most extreme cutoff tested,
 `ltf_cutoff` = 0.999 (keeping 0.1% of each seed's propagation scores), changes the
 rankings substantially. The prediction accuracy (best AUROC) hardly changes with the
@@ -31,7 +31,7 @@ them.
 
 | | `ltf_cutoff` 0.9–0.99, all damping factors: median (minimum) | `ltf_cutoff` 0.999 | NicheNet's optimised values (0.789, 0.926) | Best AUROC across settings (`ltf_cutoff` ≤ 0.99) |
 |---|---|---|---|---|
-| Use case 1 (275 EV cargo) | 0.90 (0.77) | 0.38–0.55 | 0.85 | 0.554–0.574 |
+| Use case 1 (491 EV cargo; Ferreira et al.'s list) | 0.92 (0.77) | 0.26–0.41 | 0.86 | 0.557–0.586 |
 | Use case 2 (34 EV cargo) | 0.83 (0.72) | 0.15–0.47 | 0.87 | 0.521–0.545 |
 | Use case 3 (42 EV cargo) | 0.85 (0.60) | 0.42–0.49 | 0.70 | 0.557–0.566 |
 
@@ -39,8 +39,11 @@ them.
 
 | EV cargo | Use case | Default | NicheNet's optimised values | Best–worst |
 |---|---|---|---|---|
-| Ifi35 | 1 | 1 | 1 | 1–1 |
-| Scly | 1 | 6 | 2 | 2–10 |
+| Dph1 | 1 | 1 | 2 | 1–5 |
+| Plac8 | 1 | 2 | 3 | 2–5 |
+| Paip1 | 1 | 3 | 4 | 2–6 |
+| Psmd5 | 1 | 4 | 36 | 4–47 |
+| Scly | 1 | 8 | 1 | 1–15 |
 | Mtdh | 2 | 1 | 1 | 1–2 |
 | Sqstm1 | 2 | 2 | 2 | 1–13 |
 | Dbnl | 2 | 3 | 3 | 2–3 |
@@ -48,9 +51,11 @@ them.
 | Actb | 3 | 2 | 2 | 2–5 |
 | Zfp60 | 3 | 3 | 21 | 2–35 |
 
-Most top-ranked EV cargo keep their position across settings. Zfp60 (use case 3),
-whose 1,115 regulatory links come from a single ChIP-derived source, is the most
-sensitive: its rank depends on how much of the propagation reaches other regulators.
+Most top-ranked EV cargo keep their position across settings. The most sensitive are
+Zfp60 (use case 3), whose 1,115 regulatory links come from a single ChIP-derived
+source, and Psmd5 (use case 1): their rank depends on how much of the propagation
+reaches other regulators. With NicheNet's optimised values, Scly ranks first in use
+case 1.
 
 ## Reproduce
 
