@@ -2,7 +2,7 @@
 
 How much do the EV cargo rankings depend on the two settings used to build the EV
 cargo-target matrix: the damping factor of the random walk and `ltf_cutoff`?
-(Reviewer 3, points II and VII; Joeri Sleegers, comment C26: compare the outcomes,
+(Reviewer 3, points II and VII; Joeri Sleegers' suggestion to compare the outcomes,
 not the raw matrices.)
 
 For the EV cargo of each mouse use case, the matrix columns are recomputed exactly as

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="539pt" height="644pt" viewBox="0 0 539 644">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 640)">
+<title>%0</title>
+<polygon fill="#ffffff" stroke="transparent" points="-4,4 -4,-640 535,-640 535,4 -4,4"></polygon>
+<!-- 1&#45;&gt;2 -->
+<g id="edge1" class="edge">
+<title>1-&gt;2</title>
+<path fill="none" stroke="#cd5c5c" stroke-width=".9198" d="M255,-581.616C255,-546.3754 255,-485.2242 255,-447.6166"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width=".9198" points="256.7501,-447.2447 255,-442.2447 253.2501,-447.2447 256.7501,-447.2447"></polygon>
+</g>
+<!-- 1&#45;&gt;3 -->
+<g id="edge2" class="edge">
+<title>1-&gt;3</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.3497" d="M245.3187,-583.5818C230.8771,-542.5815 206.3686,-459.2347 216,-388 222.5786,-339.3441 239.4758,-284.825 250.8544,-251.7112"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.3497" points="252.6473,-251.882 252.6308,-246.5846 249.3402,-250.7361 252.6473,-251.882"></polygon>
+</g>
+<!-- 1&#45;&gt;4 -->
+<g id="edge3" class="edge">
+<title>1-&gt;4</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.1649" d="M231.7626,-594.5768C188.9613,-566.0112 102,-497.7866 102,-415 102,-415 102,-415 102,-318 102,-228.7768 205.7526,-164.389 257.8608,-137.6775"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.1649" points="258.7631,-139.1822 262.4334,-135.3623 257.1821,-136.0597 258.7631,-139.1822"></polygon>
+</g>
+<!-- 1&#45;&gt;5 -->
+<g id="edge4" class="edge">
+<title>1-&gt;5</title>
+<path fill="none" stroke="#cd5c5c" stroke-width=".75" d="M280.4536,-599.9085C305.5471,-589.4539 342.588,-569.6759 360,-539 393.9627,-479.1655 385.7886,-394.8851 377.8128,-349.649"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width=".75" points="379.5104,-349.2026 376.894,-344.5964 376.0669,-349.8289 379.5104,-349.2026"></polygon>
+</g>
+<!-- 1&#45;&gt;6 -->
+<g id="edge5" class="edge">
+<title>1-&gt;6</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.4189" d="M270.0757,-586.5024C279.5242,-572.4024 291.7622,-554.1395 301.7567,-539.2245"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.4189" points="303.4513,-539.8394 304.7809,-534.7116 300.5437,-537.891 303.4513,-539.8394"></polygon>
+</g>
+<!-- 1&#45;&gt;7 -->
+<g id="edge18" class="edge">
+<title>1-&gt;7</title>
+<path fill="none" stroke="#4682b4" stroke-width=".7515" d="M228.671,-602.5467C163.5189,-584.838 0,-529.0339 0,-415 0,-415 0,-415 0,-221 0,-120.6836 130.1194,-60.2611 191.1227,-37.4458"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width=".7515" points="192.0135,-38.9826 196.0993,-35.6108 190.8026,-35.6987 192.0135,-38.9826"></polygon>
+</g>
+<!-- 1&#45;&gt;8 -->
+<g id="edge19" class="edge">
+<title>1-&gt;8</title>
+<path fill="none" stroke="#4682b4" stroke-width=".8988" d="M281.7148,-603.6675C350.9802,-588.1278 531,-536.0924 531,-415 531,-415 531,-415 531,-221 531,-155.1739 487.8336,-87.4761 461.2907,-52.071"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width=".8988" points="462.5555,-50.8427 458.1402,-47.9157 459.7665,-52.9573 462.5555,-50.8427"></polygon>
+</g>
+<!-- 2&#45;&gt;5 -->
+<g id="edge6" class="edge">
+<title>2-&gt;5</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.75" d="M272.3418,-394.1911C291.4207,-376.4779 321.6406,-351.3539 343.8046,-334.8718"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.75" points="344.855,-336.2716 347.8448,-331.8985 342.7805,-333.4527 344.855,-336.2716"></polygon>
+</g>
+<!-- 2&#45;&gt;7 -->
+<g id="edge20" class="edge">
+<title>2-&gt;7</title>
+<path fill="none" stroke="#4682b4" stroke-width="1.0187" d="M237.1498,-394.5227C226.8345,-381.3417 214.7853,-363.3028 209,-345 177.1546,-244.2509 200.1392,-116.5778 213.8087,-58.4213"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width="1.0187" points="215.5608,-58.6179 215.0191,-53.3482 212.1564,-57.8055 215.5608,-58.6179"></polygon>
+</g>
+<!-- 3&#45;&gt;2 -->
+<g id="edge7" class="edge">
+<title>3-&gt;2</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.1928" d="M261.0169,-248.2447C259.7478,-283.4169 257.5415,-344.5648 256.1823,-382.2344"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.1928" points="254.4196,-382.5561 255.9881,-387.616 257.9173,-382.6824 254.4196,-382.5561"></polygon>
+</g>
+<!-- 3&#45;&gt;4 -->
+<g id="edge8" class="edge">
+<title>3-&gt;4</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.2188" d="M268.7654,-194.7504C271.9058,-182.5655 275.6628,-167.9883 278.9483,-155.2405"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.2188" points="280.6759,-155.5491 280.2292,-150.2706 277.2867,-154.6756 280.6759,-155.5491"></polygon>
+</g>
+<!-- 3&#45;&gt;5 -->
+<g id="edge9" class="edge">
+<title>3-&gt;5</title>
+<path fill="none" stroke="#cd5c5c" stroke-width=".75" d="M285.3652,-235.4073C305.0315,-250.4099 332.296,-274.218 350.9716,-292.4264"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width=".75" points="349.7975,-293.7264 354.5874,-295.9892 352.2541,-291.2333 349.7975,-293.7264"></polygon>
+</g>
+<!-- 3&#45;&gt;7 -->
+<g id="edge21" class="edge">
+<title>3-&gt;7</title>
+<path fill="none" stroke="#4682b4" stroke-width=".75" d="M256.522,-194.4319C249.2117,-158.9768 236.2853,-96.2837 228.4933,-58.4927"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width=".75" points="230.1996,-58.1014 227.4758,-53.5578 226.7717,-58.8082 230.1996,-58.1014"></polygon>
+</g>
+<!-- 3&#45;&gt;8 -->
+<g id="edge22" class="edge">
+<title>3-&gt;8</title>
+<path fill="none" stroke="#4682b4" stroke-width=".7545" d="M280.518,-201.1103C293.5377,-187.1133 311.3563,-167.9313 327,-151 359.0235,-116.3407 395.9711,-76.1069 418.9112,-51.0974"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width=".7545" points="420.3799,-52.0852 422.4698,-47.2175 417.8004,-49.7195 420.3799,-52.0852"></polygon>
+</g>
+<!-- 4&#45;&gt;2 -->
+<g id="edge10" class="edge">
+<title>4-&gt;2</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.172" d="M265.2635,-140.3132C250.2284,-153.0492 231.4626,-172.2026 223,-194 197.7358,-259.074 223.8423,-341.9395 241.5538,-385.3755"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.172" points="240.0298,-386.2694 243.5607,-390.2185 243.2632,-384.9294 240.0298,-386.2694"></polygon>
+</g>
+<!-- 4&#45;&gt;5 -->
+<g id="edge11" class="edge">
+<title>4-&gt;5</title>
+<path fill="none" stroke="#cd5c5c" stroke-width=".923" d="M297.7681,-148.8691C313.181,-184.4656 341.493,-249.853 358.0357,-288.0585"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width=".923" points="356.5977,-289.1421 360.1904,-293.035 359.8096,-287.7513 356.5977,-289.1421"></polygon>
+</g>
+<!-- 4&#45;&gt;7 -->
+<g id="edge23" class="edge">
+<title>4-&gt;7</title>
+<path fill="none" stroke="#4682b4" stroke-width=".8561" d="M271.9243,-101.5024C262.4758,-87.4024 250.2378,-69.1395 240.2433,-54.2245"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width=".8561" points="241.4563,-52.891 237.2191,-49.7116 238.5487,-54.8394 241.4563,-52.891"></polygon>
+</g>
+<!-- 4&#45;&gt;8 -->
+<g id="edge24" class="edge">
+<title>4-&gt;8</title>
+<path fill="none" stroke="#4682b4" stroke-width=".7699" d="M310.0554,-109.4781C337.6928,-92.0701 383.9635,-62.9256 413.4551,-44.3497"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width=".7699" points="414.7409,-45.6081 418.0389,-41.4625 412.8755,-42.6466 414.7409,-45.6081"></polygon>
+</g>
+<!-- 5&#45;&gt;2 -->
+<g id="edge12" class="edge">
+<title>5-&gt;2</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.2472" d="M353.965,-339.1102C334.9546,-356.8873 304.7463,-381.9685 282.4744,-398.3535"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.2472" points="281.4266,-396.9516 278.4125,-401.308 283.4854,-399.782 281.4266,-396.9516"></polygon>
+</g>
+<!-- 5&#45;&gt;3 -->
+<g id="edge13" class="edge">
+<title>5-&gt;3</title>
+<path fill="none" stroke="#cd5c5c" stroke-width=".7629" d="M348.0383,-303.4781C328.4004,-288.3165 300.9105,-264.2519 282.1282,-246.021"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width=".7629" points="283.2883,-244.7076 278.4927,-242.4569 280.8381,-247.2069 283.2883,-244.7076"></polygon>
+</g>
+<!-- 5&#45;&gt;7 -->
+<g id="edge25" class="edge">
+<title>5-&gt;7</title>
+<path fill="none" stroke="#4682b4" stroke-width="1.75" d="M372.1186,-290.9544C372.6306,-246.5522 367.9661,-157.1378 327,-97 308.614,-70.0096 276.0398,-50.7178 252.0339,-39.3101"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width="1.75" points="252.6254,-37.6552 247.3537,-37.1337 251.1496,-40.8289 252.6254,-37.6552"></polygon>
+</g>
+<!-- 5&#45;&gt;8 -->
+<g id="edge26" class="edge">
+<title>5-&gt;8</title>
+<path fill="none" stroke="#4682b4" stroke-width="1.4349" d="M394.4029,-304.438C412.812,-292.2921 437.1098,-272.6178 448,-248 475.8134,-185.1265 461.2842,-102.0593 450.0452,-57.8262"></path>
+<polygon fill="#4682b4" stroke="#4682b4" stroke-width="1.4349" points="451.7136,-57.2881 448.763,-52.8885 448.3259,-58.1679 451.7136,-57.2881"></polygon>
+</g>
+<!-- 6&#45;&gt;2 -->
+<g id="edge14" class="edge">
+<title>6-&gt;2</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.1928" d="M304.9243,-489.5024C295.4758,-475.4024 283.2378,-457.1395 273.2433,-442.2245"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.1928" points="274.4563,-440.891 270.2191,-437.7116 271.5487,-442.8394 274.4563,-440.891"></polygon>
+</g>
+<!-- 6&#45;&gt;3 -->
+<g id="edge15" class="edge">
+<title>6-&gt;3</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.3598" d="M314.9991,-485.4333C307.1429,-443.8995 291.3252,-361.0811 277,-291 274.43,-278.4274 271.4931,-264.6096 268.9033,-252.5963"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.3598" points="270.5832,-252.0847 267.8167,-247.5671 267.1621,-252.8239 270.5832,-252.0847"></polygon>
+</g>
+<!-- 6&#45;&gt;4 -->
+<g id="edge16" class="edge">
+<title>6-&gt;4</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.5505" d="M338.4617,-491.7911C371.1269,-453.5055 433.6288,-367.386 411,-291 393.0612,-230.4456 341.7599,-174.687 311.0528,-145.4333"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.5505" points="312.2511,-144.1579 307.4137,-141.9986 309.8487,-146.7033 312.2511,-144.1579"></polygon>
+</g>
+<!-- 6&#45;&gt;5 -->
+<g id="edge17" class="edge">
+<title>6-&gt;5</title>
+<path fill="none" stroke="#cd5c5c" stroke-width="1.184" d="M327.2054,-485.7607C330.7899,-472.6302 335.165,-456.486 339,-442 347.3214,-410.567 356.5789,-374.5786 362.987,-349.4986"></path>
+<polygon fill="#cd5c5c" stroke="#cd5c5c" stroke-width="1.184" points="364.6879,-349.9101 364.2295,-344.6326 361.2968,-349.0442 364.6879,-349.9101"></polygon>
+</g>
+<!-- 1 -->
+<g id="node1" class="node">
+<title>1</title>
+<ellipse fill="#cd5c5c" stroke="#b3b3b3" cx="255" cy="-609" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="255" y="-606" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">CD14</text>
+</g>
+<!-- 2 -->
+<g id="node2" class="node">
+<title>2</title>
+<ellipse fill="#7f7f7f" stroke="#b3b3b3" cx="255" cy="-415" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="255" y="-412" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">IKBKB</text>
+</g>
+<!-- 3 -->
+<g id="node3" class="node">
+<title>3</title>
+<ellipse fill="#7f7f7f" stroke="#b3b3b3" cx="262" cy="-221" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="262" y="-218" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">LY96</text>
+</g>
+<!-- 4 -->
+<g id="node4" class="node">
+<title>4</title>
+<ellipse fill="#7f7f7f" stroke="#b3b3b3" cx="287" cy="-124" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="287" y="-121" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">MYD88</text>
+</g>
+<!-- 5 -->
+<g id="node5" class="node">
+<title>5</title>
+<ellipse fill="#7f7f7f" stroke="#b3b3b3" cx="371" cy="-318" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="371" y="-315" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">NFKB1</text>
+</g>
+<!-- 6 -->
+<g id="node6" class="node">
+<title>6</title>
+<ellipse fill="#7f7f7f" stroke="#b3b3b3" cx="320" cy="-512" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="320" y="-509" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">TLR4</text>
+</g>
+<!-- 7 -->
+<g id="node7" class="node">
+<title>7</title>
+<ellipse fill="#4682b4" stroke="#b3b3b3" cx="222" cy="-27" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="222" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">CXCL8</text>
+</g>
+<!-- 8 -->
+<g id="node8" class="node">
+<title>8</title>
+<ellipse fill="#4682b4" stroke="#b3b3b3" cx="441" cy="-27" rx="27" ry="27"></ellipse>
+<text text-anchor="middle" x="441" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">IL1B</text>
+</g>
+</g>
+</svg>

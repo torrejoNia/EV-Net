@@ -337,7 +337,81 @@ recomputed without the EV cargo’s own regulatory links.
     #> # ℹ 2 more variables: share_of_gene_set_score_from_own_links <dbl>,
     #> #   rank_signalling_only <int>
 
-### 10. Summary
+### 10. Signalling paths from SLC11A1 to FN1 and S100A4
+
+The predicted targets of the top-ranked EV cargo, SLC11A1, within the
+gene set (step 8) include glycolytic enzymes (GAPDH, PGK1, ENO1B) and
+genes of the extracellular matrix and fibroblast activation (FN1,
+S100A4, COL6A1, VCAN, MMP14, VIM). This agrees with the original study,
+which reported reduced metabolic activity in the treated fibroblasts and
+chose 3T3-L1 cells because they produce collagen and can mimic a
+fibrotic response (Royo et al., 2021). SLC11A1 (also known as NRAMP1) is
+a metal ion transporter of the phagosome membrane with a well-known role
+in innate immunity, and the original study also reported the induction
+of immune-response molecules in the fibroblasts.
+
+As an example, we infer the signalling paths from SLC11A1 to FN1
+(fibronectin) and S100A4 (fibroblast-specific protein 1).
+`get_EV_cargo_signaling_path()` needs the EV cargo-to-regulator matrix,
+loaded with `load_EV_cargo_tf_matrix()`; its rows are restricted to the
+genes expressed in the 3T3-L1 cells (plus the EV cargo), so that only
+expressed transcriptional regulators are selected.
+
+    EV_cargo_oi <- "Slc11a1"
+    targets_oi <- c("Fn1", "S100a4")
+    EV_cargo_tf_matrix <- load_EV_cargo_tf_matrix("mouse", cache_dir = cache_dir)
+    EV_cargo_tf_matrix <- EV_cargo_tf_matrix[rownames(EV_cargo_tf_matrix) %in% c(expressed_genes_receiver, EV_cargo_oi),
+                                             EV_cargo_oi, drop = FALSE]
+
+    active_signaling_network <- get_EV_cargo_signaling_path(EV_cargo_tf_matrix = EV_cargo_tf_matrix,
+                                                            EV_cargo_all = EV_cargo_oi, targets_all = targets_oi,
+                                                            top_n_regulators = 4, weighted_networks = weighted_networks,
+                                                            minmax_scaling = TRUE)
+    active_signaling_network$sig %>% select(from, to)   # signalling interactions
+
+    #> # A tibble: 59 × 2
+    #>    from  to   
+    #>    <chr> <chr>
+    #>  1 Atm   Ezh2 
+    #>  2 Atm   Hif1a
+    #>  3 Atm   Jak2 
+    #>  4 Atm   Nfkb1
+    #>  5 Atm   Stat3
+    #>  6 Egfr  Atm  
+    #>  7 Egfr  Hif1a
+    #>  8 Egfr  Irak1
+    #>  9 Egfr  Jak2 
+    #> 10 Egfr  Nfkb1
+    #> # ℹ 49 more rows
+
+    active_signaling_network$gr %>% select(from, to)    # gene regulatory interactions
+
+    #> # A tibble: 9 × 2
+    #>   from  to    
+    #>   <chr> <chr> 
+    #> 1 Atm   Fn1   
+    #> 2 Atm   S100a4
+    #> 3 Hif1a Fn1   
+    #> 4 Hif1a S100a4
+    #> 5 Nfkb1 Fn1   
+    #> 6 Pcgf2 Fn1   
+    #> 7 Pcgf2 S100a4
+    #> 8 Stat3 Fn1   
+    #> 9 Stat3 S100a4
+
+    graph_min_max <- diagrammer_format_signaling_graph(signaling_graph_list = active_signaling_network,
+                                                       EV_cargo_all = EV_cargo_oi, targets_all = targets_oi,
+                                                       sig_color = "indianred", gr_color = "steelblue")
+    DiagrammeR::render_graph(graph_min_max, layout = "tree")
+
+<div class="grViz html-widget html-fill-item" id="htmlwidget-a9fce727b33aee5fcca9" style="width:2100px;height:1500px;"></div>
+<script type="application/json" data-for="htmlwidget-a9fce727b33aee5fcca9">{"x":{"diagram":"digraph {\n\ngraph [layout = \"neato\",\n       outputorder = \"edgesfirst\",\n       bgcolor = \"white\"]\n\nnode [fontname = \"Helvetica\",\n      fontsize = \"10\",\n      shape = \"circle\",\n      fixedsize = \"true\",\n      width = \"0.5\",\n      style = \"filled\",\n      fillcolor = \"aliceblue\",\n      color = \"gray70\",\n      fontcolor = \"gray50\"]\n\nedge [fontname = \"Helvetica\",\n     fontsize = \"8\",\n     len = \"1.5\",\n     color = \"gray80\",\n     arrowsize = \"0.5\"]\n\n  \"1\" [label = \"Atm\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"15.5,9!\"] \n  \"2\" [label = \"Egfr\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"23.5,4!\"] \n  \"3\" [label = \"Ezh2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"28.5,7!\"] \n  \"4\" [label = \"Hif1a\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"24.5,7!\"] \n  \"5\" [label = \"Ifngr2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"14,6!\"] \n  \"6\" [label = \"Il10ra\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"17,7!\"] \n  \"7\" [label = \"Irak1\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"22,6!\"] \n  \"8\" [label = \"Jak2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"14.5,8!\"] \n  \"9\" [label = \"Nfkb1\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"18,3!\"] \n  \"10\" [label = \"Pcgf2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"26,6!\"] \n  \"11\" [label = \"Slc11a1\", style = \"filled\", width = \"0.75\", fillcolor = \"#CD5C5C\", fontcolor = \"white\", pos = \"13,9!\"] \n  \"12\" [label = \"Stat3\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"25,2!\"] \n  \"13\" [label = \"Tlr2\", style = \"filled\", width = \"0.75\", fillcolor = \"#7F7F7F\", fontcolor = \"white\", pos = \"19,5!\"] \n  \"14\" [label = \"Fn1\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"19,1!\"] \n  \"15\" [label = \"S100a4\", style = \"filled\", width = \"0.75\", fillcolor = \"#4682B4\", fontcolor = \"white\", pos = \"41,1!\"] \n\"1\"->\"3\" [penwidth = \"1.09870211100392\", color = \"indianred\"] \n\"1\"->\"4\" [penwidth = \"1.26688268041677\", color = \"indianred\"] \n\"1\"->\"8\" [penwidth = \"0.84301245548951\", color = \"indianred\"] \n\"1\"->\"9\" [penwidth = \"0.912243106962639\", color = \"indianred\"] \n\"1\"->\"12\" [penwidth = \"0.832939924811014\", color = \"indianred\"] \n\"2\"->\"1\" [penwidth = \"1.13677067141586\", color = \"indianred\"] \n\"2\"->\"4\" [penwidth = \"1.00520653067647\", color = \"indianred\"] \n\"2\"->\"7\" [penwidth = \"0.756696910983089\", color = \"indianred\"] \n\"2\"->\"8\" [penwidth = \"1.4216553316054\", color = \"indianred\"] \n\"2\"->\"9\" [penwidth = \"0.912243106962639\", color = \"indianred\"] \n\"2\"->\"12\" [penwidth = \"1.53163041169546\", color = \"indianred\"] \n\"2\"->\"13\" [penwidth = \"0.999707048928317\", color = \"indianred\"] \n\"3\"->\"9\" [penwidth = \"0.824426805623444\", color = \"indianred\"] \n\"3\"->\"10\" [penwidth = \"0.92550820055876\", color = \"indianred\"] \n\"3\"->\"12\" [penwidth = \"0.943506058122184\", color = \"indianred\"] \n\"4\"->\"2\" [penwidth = \"0.90246758670265\", color = \"indianred\"] \n\"4\"->\"8\" [penwidth = \"0.814278621225898\", color = \"indianred\"] \n\"4\"->\"9\" [penwidth = \"0.978941431928164\", color = \"indianred\"] \n\"4\"->\"10\" [penwidth = \"0.878891104217023\", color = \"indianred\"] \n\"4\"->\"13\" [penwidth = \"0.962535372350777\", color = \"indianred\"] \n\"5\"->\"6\" [penwidth = \"0.823382495345206\", color = \"indianred\"] \n\"5\"->\"8\" [penwidth = \"1.36515001474422\", color = \"indianred\"] \n\"5\"->\"12\" [penwidth = \"0.803765713752835\", color = \"indianred\"] \n\"6\"->\"5\" [penwidth = \"0.825378057867776\", color = \"indianred\"] \n\"6\"->\"7\" [penwidth = \"1.13746704786864\", color = \"indianred\"] \n\"6\"->\"8\" [penwidth = \"0.947713898851727\", color = \"indianred\"] \n\"6\"->\"9\" [penwidth = \"0.873635016929912\", color = \"indianred\"] \n\"6\"->\"12\" [penwidth = \"1.21817816691676\", color = \"indianred\"] \n\"7\"->\"2\" [penwidth = \"0.75\", color = \"indianred\"] \n\"7\"->\"6\" [penwidth = \"0.94289670527227\", color = \"indianred\"] \n\"7\"->\"9\" [penwidth = \"1.21090717846205\", color = \"indianred\"] \n\"7\"->\"12\" [penwidth = \"1.57556264121296\", color = \"indianred\"] \n\"7\"->\"13\" [penwidth = \"1.27343766419763\", color = \"indianred\"] \n\"8\"->\"2\" [penwidth = \"1.20138831919346\", color = \"indianred\"] \n\"8\"->\"3\" [penwidth = \"1.28994514041649\", color = \"indianred\"] \n\"8\"->\"4\" [penwidth = \"0.803695287510119\", color = \"indianred\"] \n\"8\"->\"5\" [penwidth = \"1.41615807809125\", color = \"indianred\"] \n\"8\"->\"6\" [penwidth = \"1.05372424541662\", color = \"indianred\"] \n\"8\"->\"9\" [penwidth = \"1.09467723463781\", color = \"indianred\"] \n\"8\"->\"12\" [penwidth = \"1.75\", color = \"indianred\"] \n\"9\"->\"2\" [penwidth = \"0.901263506656972\", color = \"indianred\"] \n\"9\"->\"12\" [penwidth = \"1.18916779572254\", color = \"indianred\"] \n\"9\"->\"13\" [penwidth = \"0.969344615820172\", color = \"indianred\"] \n\"10\"->\"3\" [penwidth = \"0.900857165019689\", color = \"indianred\"] \n\"10\"->\"4\" [penwidth = \"0.860836164095326\", color = \"indianred\"] \n\"11\"->\"4\" [penwidth = \"0.803695287510119\", color = \"indianred\"] \n\"11\"->\"5\" [penwidth = \"0.823584545810063\", color = \"indianred\"] \n\"11\"->\"6\" [penwidth = \"0.821622127657308\", color = \"indianred\"] \n\"11\"->\"10\" [penwidth = \"0.757807306630029\", color = \"indianred\"] \n\"11\"->\"13\" [penwidth = \"0.82413600095102\", color = \"indianred\"] \n\"12\"->\"2\" [penwidth = \"1.17978525733097\", color = \"indianred\"] \n\"12\"->\"3\" [penwidth = \"0.945416825439412\", color = \"indianred\"] \n\"12\"->\"4\" [penwidth = \"1.26419453996259\", color = \"indianred\"] \n\"12\"->\"5\" [penwidth = \"0.825378057867776\", color = \"indianred\"] \n\"12\"->\"9\" [penwidth = \"1.18362357107297\", color = \"indianred\"] \n\"13\"->\"2\" [penwidth = \"0.929144309886637\", color = \"indianred\"] \n\"13\"->\"7\" [penwidth = \"1.31229737780973\", color = \"indianred\"] \n\"13\"->\"9\" [penwidth = \"0.983379007589316\", color = \"indianred\"] \n\"13\"->\"12\" [penwidth = \"0.827521646256592\", color = \"indianred\"] \n\"1\"->\"14\" [penwidth = \"0.75\", color = \"steelblue\"] \n\"1\"->\"15\" [penwidth = \"1.3897597947541\", color = \"steelblue\"] \n\"4\"->\"14\" [penwidth = \"1.75\", color = \"steelblue\"] \n\"4\"->\"15\" [penwidth = \"1.5868713638134\", color = \"steelblue\"] \n\"9\"->\"14\" [penwidth = \"1.44720867811619\", color = \"steelblue\"] \n\"10\"->\"14\" [penwidth = \"0.845081762820558\", color = \"steelblue\"] \n\"10\"->\"15\" [penwidth = \"0.843922746546068\", color = \"steelblue\"] \n\"12\"->\"14\" [penwidth = \"1.11248581845705\", color = \"steelblue\"] \n\"12\"->\"15\" [penwidth = \"1.27414238874031\", color = \"steelblue\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+
+The predicted paths run from SLC11A1 through innate immune and cytokine signalling
+components (TLR2, IFNGR2, IL10RA, IRAK1, JAK2 and EGFR) to the transcriptional
+regulators STAT3, NF-κB (NFKB1), HIF1A, ATM and PCGF2, which regulate FN1 and S100A4.
+
+### 11. Summary
 
 -   EV cargo scored: 42 of the 46 unique transcripts of Table S3; gene
     set of interest: 508 genes; background: 5061 expressed genes.

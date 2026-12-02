@@ -1,7 +1,7 @@
 # Signalling-only scores
 
 Which EV cargo remain top-ranked when they are scored only through signalling, without
-their own gene regulatory links? (Reviewer 3, point VIII; Anaïs Baudot, comment C35.)
+their own gene regulatory links? (Reviewer 3, point VIII; Anaïs Baudot's suggestion to look for candidates without these biases.)
 
 In the NicheNet model, the score of an EV cargo c for a target gene t sums, over all
 transcriptional regulators k, the propagation score of c to k (`ltf[c, k]`, after `ltf_cutoff`)

@@ -276,7 +276,49 @@ own_links_table <- tibble(EV_cargo = top5) %>%
 own_links_table
 ```
 
-### 10. Summary
+### 10. Signalling paths from SLC11A1 to FN1 and S100A4
+
+The predicted targets of the top-ranked EV cargo, SLC11A1, within the gene set
+(step 8) include glycolytic enzymes (GAPDH, PGK1, ENO1B) and genes of the
+extracellular matrix and fibroblast activation (FN1, S100A4, COL6A1, VCAN, MMP14,
+VIM). This agrees with the original study, which reported reduced metabolic activity
+in the treated fibroblasts and chose 3T3-L1 cells because they produce collagen and
+can mimic a fibrotic response (Royo et al., 2021). SLC11A1 (also known as NRAMP1)
+is a metal ion transporter of the phagosome membrane with a well-known role in innate
+immunity, and the original study also reported the induction of immune-response
+molecules in the fibroblasts.
+
+As an example, we infer the signalling paths from SLC11A1 to FN1 (fibronectin) and
+S100A4 (fibroblast-specific protein 1). `get_EV_cargo_signaling_path()` needs the EV
+cargo-to-regulator matrix, loaded with `load_EV_cargo_tf_matrix()`; its rows are
+restricted to the genes expressed in the 3T3-L1 cells (plus the EV cargo), so that only
+expressed transcriptional regulators are selected.
+
+```{r signalling-path}
+EV_cargo_oi <- "Slc11a1"
+targets_oi <- c("Fn1", "S100a4")
+EV_cargo_tf_matrix <- load_EV_cargo_tf_matrix("mouse", cache_dir = cache_dir)
+EV_cargo_tf_matrix <- EV_cargo_tf_matrix[rownames(EV_cargo_tf_matrix) %in% c(expressed_genes_receiver, EV_cargo_oi),
+                                         EV_cargo_oi, drop = FALSE]
+
+active_signaling_network <- get_EV_cargo_signaling_path(EV_cargo_tf_matrix = EV_cargo_tf_matrix,
+                                                        EV_cargo_all = EV_cargo_oi, targets_all = targets_oi,
+                                                        top_n_regulators = 4, weighted_networks = weighted_networks,
+                                                        minmax_scaling = TRUE)
+active_signaling_network$sig %>% select(from, to)   # signalling interactions
+active_signaling_network$gr %>% select(from, to)    # gene regulatory interactions
+
+graph_min_max <- diagrammer_format_signaling_graph(signaling_graph_list = active_signaling_network,
+                                                   EV_cargo_all = EV_cargo_oi, targets_all = targets_oi,
+                                                   sig_color = "indianred", gr_color = "steelblue")
+DiagrammeR::render_graph(graph_min_max, layout = "tree")
+```
+
+The predicted paths run from SLC11A1 through innate immune and cytokine signalling
+components (TLR2, IFNGR2, IL10RA, IRAK1, JAK2 and EGFR) to the transcriptional
+regulators STAT3, NF-κB (NFKB1), HIF1A, ATM and PCGF2, which regulate FN1 and S100A4.
+
+### 11. Summary
 
 ```{r summary, echo = FALSE}
 best <- EV_cargo_activities[1, ]
